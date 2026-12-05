@@ -4,10 +4,20 @@ export const releases: Release[] = [
   {
     ver: "v2026.11",
     when: { ru: "ноябрь 2026", en: "November 2026" },
+    title: { ru: "10 PR приняты в репозиторий DeepMind", en: "10 PRs merged into DeepMind's repository" },
+    body: {
+      ru: "28 ноября 2026 в google-deepmind/formal-conjectures приняли PR #7757: сходимость ряда Флинт-Хиллс отмечена как решённая, со ссылкой на формальное доказательство из математического релиза OpenAI. 29 ноября приняли PR #7742 с решённым случаем гипотезы Капланского об идемпотентах (характеристика 0) и PR #7759, где гипотеза Баркера отмечена как решённая. Доказательства не мои, моя часть: формулировки случаев на Lean 4 и ссылки на доказательства.",
+      en: "PR #7757 was merged into google-deepmind/formal-conjectures on November 28, 2026: it marks the convergence of the Flint Hills series as solved and links the formal proof from OpenAI's math release. On November 29, PR #7742 (the solved characteristic-zero case of Kaplansky's idempotent conjecture) and PR #7759 (the Barker conjecture marked as solved) were merged. The proofs are not mine; my part is the Lean 4 statements of the cases and the links to the proofs.",
+    },
+    kind: "research",
+  },
+  {
+    ver: "v2026.11",
+    when: { ru: "ноябрь 2026", en: "November 2026" },
     title: { ru: "Гипотеза Капланского принята в DeepMind", en: "Kaplansky's conjecture accepted into DeepMind" },
     body: {
-      ru: "Гипотеза Капланского о прямой конечности групповых алгебр записана в Lean 4 и привязана к формальному опровержению из математического релиза OpenAI (опровержение не моё). PR #7744 принят в google-deepmind/formal-conjectures 23 ноября 2026. Всего принято семь PR.",
-      en: "Kaplansky's direct finiteness conjecture for group algebras stated in Lean 4 and linked to the formal disproof from OpenAI's math release (the disproof is not mine). PR #7744 was merged into google-deepmind/formal-conjectures on November 23, 2026. Seven PRs merged in total.",
+      ru: "Гипотеза Капланского о прямой конечности групповых алгебр записана в Lean 4 и привязана к формальному опровержению из математического релиза OpenAI (опровержение не моё). PR #7744 принят в google-deepmind/formal-conjectures 23 ноября 2026.",
+      en: "Kaplansky's direct finiteness conjecture for group algebras stated in Lean 4 and linked to the formal disproof from OpenAI's math release (the disproof is not mine). PR #7744 was merged into google-deepmind/formal-conjectures on November 23, 2026.",
     },
     kind: "research",
   },

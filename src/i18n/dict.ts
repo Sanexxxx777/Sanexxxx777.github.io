@@ -32,7 +32,7 @@ export const UI = {
     game_alt: "Спящий остров Stonewake над облаками",
 
     /* proof row under the hero buttons: card 1 = hc2, card 2 = liveSystems.length + hero_sys_t (card 3 «2 references» removed 24.11) */
-    hc2_n: "7", hc2_t: "PR приняты в репозиторий DeepMind", hc2_href: proofHref("ru"),
+    hc2_n: "10", hc2_t: "PR приняты в репозиторий DeepMind", hc2_href: proofHref("ru"),
     hero_sys_t: "систем и инструментов в работе",
     hero_contact_aria: "Контакты",
     /* primary CTA opens a Telegram chat with this text prefilled (konsilium 24.11: conversation, not another page) */
@@ -75,7 +75,7 @@ export const UI = {
 
     fmath_kicker: "Google DeepMind · formal-conjectures",
     fmath_title: "Мой код принят в репозиторий Google DeepMind",
-    fmath_lede: "Шесть формализаций по задачам Эрдёша, Грина и Капланского написаны на Lean 4, прошли ревью мейнтейнеров Google DeepMind и вошли в их открытый репозиторий formal-conjectures; ещё один вмёрженный PR ссылается на чужое доказательство, всего семь. Формальные доказательства проверяет ядро Lean: 0 sorry, чистые аксиомы. Рядом эволюционный поиск, повторивший численную границу уровня AlphaEvolve. ∎",
+    fmath_lede: "В открытый репозиторий Google DeepMind formal-conjectures приняли 10 PR. Шесть из них формализации на Lean 4 по задачам Эрдёша, Грина и Капланского, один привязывает чужое формальное опровержение, ещё три отмечают задачи, решённые чужими формальными доказательствами. Формальные доказательства проверяет ядро Lean: 0 sorry, чистые аксиомы. Рядом эволюционный поиск, повторивший численную границу уровня AlphaEvolve. ∎",
     fmath_subs: "Вклады",
     fmath_prov: "Каждая карточка ведёт на PR или репозиторий: проверяется за минуту.",
 
@@ -162,7 +162,7 @@ export const UI = {
     game_txt: "My portfolio as a game: a stone golem wakes an island and finds my projects along the way.",
     game_go: "Play",
     game_alt: "The sleeping island of Stonewake above the clouds",
-    hc2_n: "7", hc2_t: "PRs merged into DeepMind's repository", hc2_href: proofHref("en"),
+    hc2_n: "10", hc2_t: "PRs merged into DeepMind's repository", hc2_href: proofHref("en"),
     hero_sys_t: "live systems and tools",
     hero_contact_aria: "Contact",
     hero_tg_text: "Hi Aleksandr! My task: ",
@@ -202,7 +202,7 @@ export const UI = {
 
     fmath_kicker: "Google DeepMind · formal-conjectures",
     fmath_title: "My code is in Google DeepMind's repository",
-    fmath_lede: "Six formalizations of Erdos, Green and Kaplansky problems written in Lean 4, reviewed by Google DeepMind maintainers and merged into their open formal-conjectures repository; one more merged PR links an external proof, seven in total. Lean checks the formal proofs: 0 sorry, clean axioms. Next to it, an evolutionary search that reproduced a numerical bound at AlphaEvolve level. ∎",
+    fmath_lede: "Google DeepMind merged 10 PRs into its open formal-conjectures repository. Six are Lean 4 formalizations of Erdos, Green and Kaplansky problems, one links an external formal disproof, and three mark problems solved by other people's formal proofs. Lean checks the formal proofs: 0 sorry, clean axioms. Next to it, an evolutionary search that reproduced a numerical bound at AlphaEvolve level. ∎",
     fmath_subs: "Contributions",
     fmath_prov: "Every card links to the PR or the repository: verifiable in a minute.",
 
@@ -271,16 +271,16 @@ export const UI = {
 export const META = {
   ru: {
     title: "Александр Шульгин — ИИ и бэкенд-инженер",
-    desc: "ИИ и бэкенд-инженер: боты, автоматизация, ИИ-агенты, торговые системы. 7 пул-реквестов приняты в Google DeepMind, 8 систем работают без присмотра.",
+    desc: "ИИ и бэкенд-инженер: боты, автоматизация, ИИ-агенты, торговые системы. 10 пул-реквестов приняты в Google DeepMind, 8 систем работают без присмотра.",
     ogt: "Александр Шульгин — код под любую задачу",
-    ogd: "Боты, автоматизация, ИИ-агенты, торговые системы. 7 PR приняты в Google DeepMind, 8 систем работают без присмотра, только проверяемые ссылки.",
+    ogd: "Боты, автоматизация, ИИ-агенты, торговые системы. 10 PR приняты в Google DeepMind, 8 систем работают без присмотра, только проверяемые ссылки.",
     locale: "ru_RU",
   },
   en: {
     title: "Aleksandr Shulgin - AI & backend engineer",
-    desc: "AI and backend engineer: bots, automation, AI agents, trading systems. 7 PRs merged into Google DeepMind, 8 systems running unattended.",
+    desc: "AI and backend engineer: bots, automation, AI agents, trading systems. 10 PRs merged into Google DeepMind, 8 systems running unattended.",
     ogt: "Aleksandr Shulgin - Code for any task",
-    ogd: "Bots, automation, AI agents, trading systems. 7 PRs merged into Google DeepMind, 8 systems running unattended, verifiable links only.",
+    ogd: "Bots, automation, AI agents, trading systems. 10 PRs merged into Google DeepMind, 8 systems running unattended, verifiable links only.",
     locale: "en_US",
   },
 } as const;

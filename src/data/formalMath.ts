@@ -91,6 +91,36 @@ export const formalItems: FormalItem[] = [
     link: "https://github.com/google-deepmind/formal-conjectures/pull/7744",
   },
   {
+    code: "FH",
+    title: { ru: "Ряд Флинт-Хиллс", en: "Flint Hills series" },
+    desc: {
+      ru: "Сходимость ряда Флинт-Хиллс отмечена как решённая, со ссылкой на формальное доказательство из математического релиза OpenAI (доказательство не моё). Ряд Куксон-Хиллс остаётся открытым.",
+      en: "Marks the convergence of the Flint Hills series as solved, linked to the formal proof in OpenAI's math release (the proof is not mine). The Cookson Hills series stays open.",
+    },
+    status: { ru: "вмёржено", en: "merged" },
+    link: "https://github.com/google-deepmind/formal-conjectures/pull/7757",
+  },
+  {
+    code: "KI",
+    title: { ru: "Капланский — идемпотенты", en: "Kaplansky - idempotents (char 0)" },
+    desc: {
+      ru: "Записан решённый случай гипотезы Капланского об идемпотентах, характеристика 0, со ссылкой на формальное доказательство из релиза OpenAI (доказательство не моё). Общая гипотеза остаётся открытой.",
+      en: "Records the solved characteristic-zero case of Kaplansky's idempotent conjecture, linked to the formal proof in OpenAI's math release (the proof is not mine). The general conjecture stays open.",
+    },
+    status: { ru: "вмёржено", en: "merged" },
+    link: "https://github.com/google-deepmind/formal-conjectures/pull/7742",
+  },
+  {
+    code: "B",
+    title: { ru: "Гипотеза Баркера", en: "Barker conjecture" },
+    desc: {
+      ru: "Гипотеза Баркера отмечена как решённая и разбита на два случая: нечётная длина (Турин и Сторер, новое доказательство Шмидта и Вилмса) и чётная, которая следует из результата о циркулянтных матрицах Адамара в релизе OpenAI (доказательства не мои).",
+      en: "Marks the Barker conjecture as solved and splits it into two cases: odd length (Turyn and Storer, with the newer Schmidt and Willms proof) and even length, which follows from the circulant Hadamard result in OpenAI's math release (the proofs are not mine).",
+    },
+    status: { ru: "вмёржено", en: "merged" },
+    link: "https://github.com/google-deepmind/formal-conjectures/pull/7759",
+  },
+  {
     code: "AE",
     title: { ru: "Эволюционный поиск", en: "Evolutionary search" },
     desc: {
