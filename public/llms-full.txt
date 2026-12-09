@@ -8,7 +8,7 @@ Describe what you need in plain words and get back a system that runs without me
 
 ## Evidence (verifiable)
 
-- **10**: PRs merged into DeepMind
+- **6**: Formalizations merged into DeepMind
 - **M1-M5**: min-overlap values proved
 - **99.5%**: match to the SOTA bound
 - **0 sorry**: Lean kernel, clean axioms
@@ -20,9 +20,9 @@ Describe what you need in plain words and get back a system that runs without me
 - **E418 Erdos 418 - odd noncototients** - The Odd Noncototient Conjecture (numbers not representable as n - phi(n)) stated in Lean 4 in Mathlib terms. A problem statement in the open repository, not a proof. Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/4361
 - **E885 Erdos 885 - common factor differences** - The k = 4 case: four numbers whose factor-difference sets D(n) = {|a-b| : n = ab} share four common elements. The witness came from a computer search, and Lean checks all 16 factorizations. A formalization of a known result (Bremner, 2019). Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/6509
 - **K Kaplansky - direct finiteness** - Kaplansky's direct finiteness conjecture for group algebras (ab = 1 implies ba = 1) stated in Lean 4 with characteristic 0 and 2 variants, linked to OpenAI's formal disproof (the disproof is not mine). Ring theory. Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/7744
-- **FH feat(Wikipedia/FlintCooksonHills): mark the Flint Hills series as solved** - Marks the convergence of the Flint Hills series as solved, linked to the formal proof in OpenAI's math release (the proof is not mine). The Cookson Hills series stays open. Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/7757
-- **KI feat(Wikipedia/Kaplansky): link the characteristic-zero idempotent conjecture** - Records the solved characteristic-zero case of Kaplansky's idempotent conjecture, linked to the formal proof in OpenAI's math release (the proof is not mine). The general conjecture stays open. Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/7742
-- **B feat(Arxiv/2104.00502): mark the Barker conjecture as solved** - Marks the Barker conjecture as solved and splits it into two cases: odd length (Turyn and Storer, with the newer Schmidt and Willms proof) and even length, which follows from the circulant Hadamard result in OpenAI's math release (the proofs are not mine). Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/7759
+- **FH Flint Hills series** - Marks the convergence of the Flint Hills series as solved, linked to the formal proof in OpenAI's math release (the proof is not mine). The Cookson Hills series stays open. Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/7757
+- **KI Kaplansky - idempotents (char 0)** - Records the solved characteristic-zero case of Kaplansky's idempotent conjecture, linked to the formal proof in OpenAI's math release (the proof is not mine). The general conjecture stays open. Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/7742
+- **B Barker conjecture** - Marks the Barker conjecture as solved and splits it into two cases: odd length (Turyn and Storer, with the newer Schmidt and Willms proof) and even length, which follows from the circulant Hadamard result in OpenAI's math release (the proofs are not mine). Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/7759
 - **AE Evolutionary search** - OpenEvolve (the open-source AlphaEvolve) on the Erdos minimum-overlap: from a weak start to the numerical SOTA bound in ~10 iterations, on two independent backends. Status: public. https://github.com/Sanexxxx777/erdos-openevolve
 - **CB Computational bounds** - Problem 385: sieve to 10^12, beyond the published checks in OEIS (10^8) and on the problem forum (10^11), with both known exceptions rediscovered by direct search. Problem 273: no covering with moduli p-1<=57, the LRAT certificate checked by the formally verified cake_lpr checker. Terence Tao called the 385 computation "genuine and well-cross-checked". Status: public. https://github.com/Sanexxxx777/erdos-computational-bounds
 
@@ -314,6 +314,7 @@ Live: https://shulgin.is-a.dev/store/agents/
 
 ## Timeline
 
+- v2026.12 (December 2026): Qwerty Switcher 0.11.12: Telegram and a quiet menu bar. Double Shift now works in Telegram: it converts the selected word and the word before the caret, and the clipboard survives it. The menu bar hint no longer pops up in the middle of the screen: there is none in normal mode, and a pause reason appears under the icon and fades in a couple of seconds.
 - v2026.11 (November 2026): 10 PRs merged into DeepMind's repository. PR #7757 was merged into google-deepmind/formal-conjectures on November 28, 2026: it marks the convergence of the Flint Hills series as solved and links the formal proof from OpenAI's math release. On November 29, PR #7742 (the solved characteristic-zero case of Kaplansky's idempotent conjecture) and PR #7759 (the Barker conjecture marked as solved) were merged. The proofs are not mine; my part is the Lean 4 statements of the cases and the links to the proofs.
 - v2026.11 (November 2026): Kaplansky's conjecture accepted into DeepMind. Kaplansky's direct finiteness conjecture for group algebras stated in Lean 4 and linked to the formal disproof from OpenAI's math release (the disproof is not mine). PR #7744 was merged into google-deepmind/formal-conjectures on November 23, 2026.
 - v2026.10 (October 2026): Qwerty Switcher 0.11.5: sound no longer stalls typing. Found in a field log: when the audio output was slow to start, the switch sound froze key interception for 10 seconds. Sound now plays on its own thread and is skipped until the device responds. Keys typed during a correction are analysed too, and a comma pressed just before Shift no longer turns into a period. 1310 automated checks.
@@ -391,4 +392,4 @@ Release v0.2.0 (September 2026) added the `proof` skill: an evidence ladder - de
 
 https://shulgin.is-a.dev/store/: ready-made products only: Qwerty Switcher (a free macOS keyboard-layout switcher, no subscription) and Living Mascot (source code of a living canvas character, $19). Custom work lives on /hire/, video on /video/, plain-language services for small businesses on /store/prosto/.
 
-Generated from src/data on 2026-12-05; do not edit by hand.
+Generated from src/data on 2026-12-09; do not edit by hand.

@@ -2,6 +2,16 @@ import type { Release } from "./types";
 
 export const releases: Release[] = [
   {
+    ver: "v2026.12",
+    when: { ru: "декабрь 2026", en: "December 2026" },
+    title: { ru: "Qwerty Switcher 0.11.12: Telegram и тихая строка меню", en: "Qwerty Switcher 0.11.12: Telegram and a quiet menu bar" },
+    body: {
+      ru: "Double Shift теперь работает в Telegram: переводит выделенное слово и слово перед курсором, а буфер обмена после него не пропадает. Подсказка у значка в строке меню больше не всплывает посреди экрана: в обычном режиме её нет, а причина паузы показывается под значком и исчезает через пару секунд.",
+      en: "Double Shift now works in Telegram: it converts the selected word and the word before the caret, and the clipboard survives it. The menu bar hint no longer pops up in the middle of the screen: there is none in normal mode, and a pause reason appears under the icon and fades in a couple of seconds.",
+    },
+    kind: "prod",
+  },
+  {
     ver: "v2026.11",
     when: { ru: "ноябрь 2026", en: "November 2026" },
     title: { ru: "10 PR приняты в репозиторий DeepMind", en: "10 PRs merged into DeepMind's repository" },
