@@ -26,7 +26,7 @@ def test_first_screen(open_page, path, lang, name, width):
     assert pg.locator('[data-cta="hero-case-link"]').get_attribute("href") == "https://me4tut.ru/"
     tiles = pg.locator('[data-cta^="hero-proof-"]')
     assert tiles.count() == 2
-    assert tiles.first.inner_text().strip().startswith("10")
+    assert tiles.first.inner_text().strip().startswith("11")
 
 
 def test_sections_order_and_numbers(open_page):

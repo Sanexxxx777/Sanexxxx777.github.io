@@ -1,6 +1,6 @@
 # Aleksandr Shulgin (shulgin.is-a.dev)
 
-AI and backend engineer: bots, automation, AI agents, trading systems. 10 PRs merged into Google DeepMind, 8 systems running unattended.
+AI and backend engineer: bots, automation, AI agents, trading systems. 11 PRs merged into Google DeepMind, 8 systems running unattended.
 
 ## Evidence
 
@@ -14,6 +14,7 @@ AI and backend engineer: bots, automation, AI agents, trading systems. 10 PRs me
 - [FH Flint Hills series](https://github.com/google-deepmind/formal-conjectures/pull/7757): Marks the convergence of the Flint Hills series as solved, linked to the formal proof in OpenAI's math release (the proof is not mine). The Cookson Hills series stays open. (merged)
 - [KI Kaplansky - idempotents (char 0)](https://github.com/google-deepmind/formal-conjectures/pull/7742): Records the solved characteristic-zero case of Kaplansky's idempotent conjecture, linked to the formal proof in OpenAI's math release (the proof is not mine). The general conjecture stays open. (merged)
 - [B Barker conjecture](https://github.com/google-deepmind/formal-conjectures/pull/7759): Marks the Barker conjecture as solved and splits it into two cases: odd length (Turyn and Storer, with the newer Schmidt and Willms proof) and even length, which follows from the circulant Hadamard result in OpenAI's math release (the proofs are not mine). (merged)
+- [CL Cleanup of statements](https://github.com/google-deepmind/formal-conjectures/pull/9468): Cleanup: removed unused binders in two statements (Mean Value Problem, Erdős 757). (merged)
 - [AE Evolutionary search](https://github.com/Sanexxxx777/erdos-openevolve): OpenEvolve (the open-source AlphaEvolve) on the Erdos minimum-overlap: from a weak start to the numerical SOTA bound in ~10 iterations, on two independent backends. (public)
 - [CB Computational bounds](https://github.com/Sanexxxx777/erdos-computational-bounds): Problem 385: sieve to 10^12, beyond the published checks in OEIS (10^8) and on the problem forum (10^11), with both known exceptions rediscovered by direct search. Problem 273: no covering with moduli p-1<=57, the LRAT certificate checked by the formally verified cake_lpr checker. Terence Tao called the 385 computation "genuine and well-cross-checked". (public)
 

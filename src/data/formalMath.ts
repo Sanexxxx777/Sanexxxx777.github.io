@@ -121,6 +121,16 @@ export const formalItems: FormalItem[] = [
     link: "https://github.com/google-deepmind/formal-conjectures/pull/7759",
   },
   {
+    code: "CL",
+    title: { ru: "Чистка формулировок", en: "Cleanup of statements" },
+    desc: {
+      ru: "Чистка: убраны неиспользуемые переменные в двух формулировках (Mean Value Problem, Эрдёш 757).",
+      en: "Cleanup: removed unused binders in two statements (Mean Value Problem, Erdős 757).",
+    },
+    status: { ru: "вмёржено", en: "merged" },
+    link: "https://github.com/google-deepmind/formal-conjectures/pull/9468",
+  },
+  {
     code: "AE",
     title: { ru: "Эволюционный поиск", en: "Evolutionary search" },
     desc: {

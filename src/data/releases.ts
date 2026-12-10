@@ -12,9 +12,19 @@ export const releases: Release[] = [
     kind: "prod",
   },
   {
+    ver: "v2026.12",
+    when: { ru: "декабрь 2026", en: "December 2026" },
+    title: { ru: "11 PR приняты в репозиторий DeepMind", en: "11 PRs merged into DeepMind's repository" },
+    body: {
+      ru: "9 декабря 2026 в google-deepmind/formal-conjectures приняли PR #9468: убраны неиспользуемые переменные в двух формулировках (Mean Value Problem, Эрдёш 757). Это чистка кода, не новая формализация.",
+      en: "PR #9468 was merged into google-deepmind/formal-conjectures on December 9, 2026: it removes unused binders in two statements (Mean Value Problem, Erdős 757). A cleanup, not a new formalization.",
+    },
+    kind: "research",
+  },
+  {
     ver: "v2026.11",
     when: { ru: "ноябрь 2026", en: "November 2026" },
-    title: { ru: "10 PR приняты в репозиторий DeepMind", en: "10 PRs merged into DeepMind's repository" },
+    title: { ru: "PR #7757, #7742 и #7759 приняты в репозиторий DeepMind", en: "PRs #7757, #7742 and #7759 merged into DeepMind's repository" },
     body: {
       ru: "28 ноября 2026 в google-deepmind/formal-conjectures приняли PR #7757: сходимость ряда Флинт-Хиллс отмечена как решённая, со ссылкой на формальное доказательство из математического релиза OpenAI. 29 ноября приняли PR #7742 с решённым случаем гипотезы Капланского об идемпотентах (характеристика 0) и PR #7759, где гипотеза Баркера отмечена как решённая. Доказательства не мои, моя часть: формулировки случаев на Lean 4 и ссылки на доказательства.",
       en: "PR #7757 was merged into google-deepmind/formal-conjectures on November 28, 2026: it marks the convergence of the Flint Hills series as solved and links the formal proof from OpenAI's math release. On November 29, PR #7742 (the solved characteristic-zero case of Kaplansky's idempotent conjecture) and PR #7759 (the Barker conjecture marked as solved) were merged. The proofs are not mine; my part is the Lean 4 statements of the cases and the links to the proofs.",
