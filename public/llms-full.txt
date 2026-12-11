@@ -8,7 +8,7 @@ Describe what you need in plain words and get back a system that runs without me
 
 ## Evidence (verifiable)
 
-- **6**: Formalizations merged into DeepMind
+- **7**: Formalizations merged into DeepMind
 - **M1-M5**: min-overlap values proved
 - **99.5%**: match to the SOTA bound
 - **0 sorry**: Lean kernel, clean axioms
@@ -24,6 +24,7 @@ Describe what you need in plain words and get back a system that runs without me
 - **KI Kaplansky - idempotents (char 0)** - Records the solved characteristic-zero case of Kaplansky's idempotent conjecture, linked to the formal proof in OpenAI's math release (the proof is not mine). The general conjecture stays open. Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/7742
 - **B Barker conjecture** - Marks the Barker conjecture as solved and splits it into two cases: odd length (Turyn and Storer, with the newer Schmidt and Willms proof) and even length, which follows from the circulant Hadamard result in OpenAI's math release (the proofs are not mine). Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/7759
 - **CL Cleanup of statements** - Cleanup: removed unused binders in two statements (Mean Value Problem, Erdős 757). Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/9468
+- **PT Periodic tiling in the plane** - An open problem of Greenfeld and Tao (Question 10.2): does the continuous periodic tiling conjecture hold in the plane? Stated in Lean 4 together with solved variants: the discrete conjecture is false (Greenfeld-Tao) and holds in dimension at most 2 (Newman, Bhattacharya). The proofs are not mine. Status: merged. https://github.com/google-deepmind/formal-conjectures/pull/10035
 - **AE Evolutionary search** - OpenEvolve (the open-source AlphaEvolve) on the Erdos minimum-overlap: from a weak start to the numerical SOTA bound in ~10 iterations, on two independent backends. Status: public. https://github.com/Sanexxxx777/erdos-openevolve
 - **CB Computational bounds** - Problem 385: sieve to 10^12, beyond the published checks in OEIS (10^8) and on the problem forum (10^11), with both known exceptions rediscovered by direct search. Problem 273: no covering with moduli p-1<=57, the LRAT certificate checked by the formally verified cake_lpr checker. Terence Tao called the 385 computation "genuine and well-cross-checked". Status: public. https://github.com/Sanexxxx777/erdos-computational-bounds
 
@@ -316,7 +317,8 @@ Live: https://shulgin.is-a.dev/store/agents/
 ## Timeline
 
 - v2026.12 (December 2026): Qwerty Switcher 0.11.12: Telegram and a quiet menu bar. Double Shift now works in Telegram: it converts the selected word and the word before the caret, and the clipboard survives it. The menu bar hint no longer pops up in the middle of the screen: there is none in normal mode, and a pause reason appears under the icon and fades in a couple of seconds.
-- v2026.12 (December 2026): 11 PRs merged into DeepMind's repository. PR #9468 was merged into google-deepmind/formal-conjectures on December 9, 2026: it removes unused binders in two statements (Mean Value Problem, Erdős 757). A cleanup, not a new formalization.
+- v2026.12 (December 2026): 12 PRs merged into DeepMind's repository. PR #10035 was merged into google-deepmind/formal-conjectures on December 10, 2026: Greenfeld and Tao's open problem on periodic tiling in the plane, stated in Lean 4 together with its solved variants. The proofs of the variants are not mine; my part is the Lean 4 statements.
+- v2026.12 (December 2026): PR #9468 merged into DeepMind's repository. PR #9468 was merged into google-deepmind/formal-conjectures on December 9, 2026: it removes unused binders in two statements (Mean Value Problem, Erdős 757). A cleanup, not a new formalization.
 - v2026.11 (November 2026): PRs #7757, #7742 and #7759 merged into DeepMind's repository. PR #7757 was merged into google-deepmind/formal-conjectures on November 28, 2026: it marks the convergence of the Flint Hills series as solved and links the formal proof from OpenAI's math release. On November 29, PR #7742 (the solved characteristic-zero case of Kaplansky's idempotent conjecture) and PR #7759 (the Barker conjecture marked as solved) were merged. The proofs are not mine; my part is the Lean 4 statements of the cases and the links to the proofs.
 - v2026.11 (November 2026): Kaplansky's conjecture accepted into DeepMind. Kaplansky's direct finiteness conjecture for group algebras stated in Lean 4 and linked to the formal disproof from OpenAI's math release (the disproof is not mine). PR #7744 was merged into google-deepmind/formal-conjectures on November 23, 2026.
 - v2026.10 (October 2026): Qwerty Switcher 0.11.5: sound no longer stalls typing. Found in a field log: when the audio output was slow to start, the switch sound froze key interception for 10 seconds. Sound now plays on its own thread and is skipped until the device responds. Keys typed during a correction are analysed too, and a comma pressed just before Shift no longer turns into a period. 1310 automated checks.
@@ -356,7 +358,7 @@ Open to AI/LLM and Python backend roles. About two years of hands-on work: my ow
 
 ## Evidence page
 
-https://shulgin.is-a.dev/proof/: public work that can be checked by link. It starts with three cards, each stating the author's part, what it shows and how to check it: the google-deepmind/formal-conjectures contribution (11 merged PRs, including six Lean 4 formalizations and a link to someone else's formal disproof), the open-source Agent Graph Inspector with its live demo, and the horsesfarm.ru site with an editor for its owner. Below: the merged pull requests, open repositories, live sites, how agent pipelines are measured, and a note on what is deliberately absent (trading systems, bots and NDA work).
+https://shulgin.is-a.dev/proof/: public work that can be checked by link. It starts with three cards, each stating the author's part, what it shows and how to check it: the google-deepmind/formal-conjectures contribution (12 merged PRs, including seven Lean 4 formalizations and a link to someone else's formal disproof), the open-source Agent Graph Inspector with its live demo, and the horsesfarm.ru site with an editor for its owner. Below: the merged pull requests, open repositories, live sites, how agent pipelines are measured, and a note on what is deliberately absent (trading systems, bots and NDA work).
 
 ## Engineering case: Agent Graph Inspector
 
@@ -364,11 +366,11 @@ https://shulgin.is-a.dev/cases/agent-graph-inspector/: how a multi-agent run is 
 
 ## Hire me
 
-https://shulgin.is-a.dev/hire/: custom development (backend, integrations and AI) for founders and businesses, EN/RU. Opens with delivered client work: two sites with their owners' reviews (horsesfarm.ru, me4tut.ru), Telegram and MAX bots for a travel agency that send requests and client chats straight into amoCRM with no middleman service, and the author's own content factory. Four kinds of work: bots and automation (including trading bots), integrations and backend (including direct integrations that replace per-operation middleman services), AI inside workflows (including a harness for AI coding agents), repairing and finishing prototypes or inherited code. Fixed-scope packages with from-prices (Telegram bot, workflow automation, AI chat widget, vibe-code rescue, landing page, data scraping, and more), then the figures: x13 order submit speed-up in the author's own trading system (290-596 ms to 18-41 ms, March 2026), 11 merged PRs in google-deepmind/formal-conjectures, systems running in production. A message composer on the page prepares the request locally and opens Telegram or email; nothing is sent to a server.
+https://shulgin.is-a.dev/hire/: custom development (backend, integrations and AI) for founders and businesses, EN/RU. Opens with delivered client work: two sites with their owners' reviews (horsesfarm.ru, me4tut.ru), Telegram and MAX bots for a travel agency that send requests and client chats straight into amoCRM with no middleman service, and the author's own content factory. Four kinds of work: bots and automation (including trading bots), integrations and backend (including direct integrations that replace per-operation middleman services), AI inside workflows (including a harness for AI coding agents), repairing and finishing prototypes or inherited code. Fixed-scope packages with from-prices (Telegram bot, workflow automation, AI chat widget, vibe-code rescue, landing page, data scraping, and more), then the figures: x13 order submit speed-up in the author's own trading system (290-596 ms to 18-41 ms, March 2026), 12 merged PRs in google-deepmind/formal-conjectures, systems running in production. A message composer on the page prepares the request locally and opens Telegram or email; nothing is sent to a server.
 
 ## CV
 
-https://shulgin.is-a.dev/cv/: a short CV, EN/RU, printable (Cmd+P gives white A4 pages with links spelled out). Engineer: AI and Python backend, GMT+10, remote or relocation (EU, Asia, UAE), full-time, contract or freelance. About two years of hands-on work, self-taught, building with AI tools. Four selected works (trading infrastructure with results only, Content Factory, Agent Graph Inspector, Qwerty Switcher), 11 merged PRs in google-deepmind/formal-conjectures (including six Lean 4 formalizations and #4379, which links an external formal disproof), open-source repositories, delivered client sites and services, experience, stack and languages.
+https://shulgin.is-a.dev/cv/: a short CV, EN/RU, printable (Cmd+P gives white A4 pages with links spelled out). Engineer: AI and Python backend, GMT+10, remote or relocation (EU, Asia, UAE), full-time, contract or freelance. About two years of hands-on work, self-taught, building with AI tools. Four selected works (trading infrastructure with results only, Content Factory, Agent Graph Inspector, Qwerty Switcher), 12 merged PRs in google-deepmind/formal-conjectures (including seven Lean 4 formalizations and #4379, which links an external formal disproof), open-source repositories, delivered client sites and services, experience, stack and languages.
 
 ## Free site check
 
@@ -394,4 +396,4 @@ Release v0.2.0 (September 2026) added the `proof` skill: an evidence ladder - de
 
 https://shulgin.is-a.dev/store/: ready-made products only: Qwerty Switcher (a free macOS keyboard-layout switcher, no subscription) and Living Mascot (source code of a living canvas character, $19). Custom work lives on /hire/, video on /video/, plain-language services for small businesses on /store/prosto/.
 
-Generated from src/data on 2026-12-10; do not edit by hand.
+Generated from src/data on 2026-12-11; do not edit by hand.

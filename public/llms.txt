@@ -1,6 +1,6 @@
 # Aleksandr Shulgin (shulgin.is-a.dev)
 
-AI and backend engineer: bots, automation, AI agents, trading systems. 11 PRs merged into Google DeepMind, 8 systems running unattended.
+AI and backend engineer: bots, automation, AI agents, trading systems. 12 PRs merged into Google DeepMind, 8 systems running unattended.
 
 ## Evidence
 
@@ -15,6 +15,7 @@ AI and backend engineer: bots, automation, AI agents, trading systems. 11 PRs me
 - [KI Kaplansky - idempotents (char 0)](https://github.com/google-deepmind/formal-conjectures/pull/7742): Records the solved characteristic-zero case of Kaplansky's idempotent conjecture, linked to the formal proof in OpenAI's math release (the proof is not mine). The general conjecture stays open. (merged)
 - [B Barker conjecture](https://github.com/google-deepmind/formal-conjectures/pull/7759): Marks the Barker conjecture as solved and splits it into two cases: odd length (Turyn and Storer, with the newer Schmidt and Willms proof) and even length, which follows from the circulant Hadamard result in OpenAI's math release (the proofs are not mine). (merged)
 - [CL Cleanup of statements](https://github.com/google-deepmind/formal-conjectures/pull/9468): Cleanup: removed unused binders in two statements (Mean Value Problem, Erdős 757). (merged)
+- [PT Periodic tiling in the plane](https://github.com/google-deepmind/formal-conjectures/pull/10035): An open problem of Greenfeld and Tao (Question 10.2): does the continuous periodic tiling conjecture hold in the plane? Stated in Lean 4 together with solved variants: the discrete conjecture is false (Greenfeld-Tao) and holds in dimension at most 2 (Newman, Bhattacharya). The proofs are not mine. (merged)
 - [AE Evolutionary search](https://github.com/Sanexxxx777/erdos-openevolve): OpenEvolve (the open-source AlphaEvolve) on the Erdos minimum-overlap: from a weak start to the numerical SOTA bound in ~10 iterations, on two independent backends. (public)
 - [CB Computational bounds](https://github.com/Sanexxxx777/erdos-computational-bounds): Problem 385: sieve to 10^12, beyond the published checks in OEIS (10^8) and on the problem forum (10^11), with both known exceptions rediscovered by direct search. Problem 273: no covering with moduli p-1<=57, the LRAT certificate checked by the formally verified cake_lpr checker. Terence Tao called the 385 computation "genuine and well-cross-checked". (public)
 

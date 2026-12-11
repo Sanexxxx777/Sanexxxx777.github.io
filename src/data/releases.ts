@@ -14,7 +14,17 @@ export const releases: Release[] = [
   {
     ver: "v2026.12",
     when: { ru: "декабрь 2026", en: "December 2026" },
-    title: { ru: "11 PR приняты в репозиторий DeepMind", en: "11 PRs merged into DeepMind's repository" },
+    title: { ru: "12 PR приняты в репозиторий DeepMind", en: "12 PRs merged into DeepMind's repository" },
+    body: {
+      ru: "10 декабря 2026 в google-deepmind/formal-conjectures приняли PR #10035: открытая задача Гринфельда и Тао о периодической мозаике на плоскости записана на Lean 4 вместе с решёнными вариантами. Доказательства вариантов не мои, моя часть: формулировки на Lean 4.",
+      en: "PR #10035 was merged into google-deepmind/formal-conjectures on December 10, 2026: Greenfeld and Tao's open problem on periodic tiling in the plane, stated in Lean 4 together with its solved variants. The proofs of the variants are not mine; my part is the Lean 4 statements.",
+    },
+    kind: "research",
+  },
+  {
+    ver: "v2026.12",
+    when: { ru: "декабрь 2026", en: "December 2026" },
+    title: { ru: "PR #9468 принят в репозиторий DeepMind", en: "PR #9468 merged into DeepMind's repository" },
     body: {
       ru: "9 декабря 2026 в google-deepmind/formal-conjectures приняли PR #9468: убраны неиспользуемые переменные в двух формулировках (Mean Value Problem, Эрдёш 757). Это чистка кода, не новая формализация.",
       en: "PR #9468 was merged into google-deepmind/formal-conjectures on December 9, 2026: it removes unused binders in two statements (Mean Value Problem, Erdős 757). A cleanup, not a new formalization.",

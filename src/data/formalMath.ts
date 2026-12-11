@@ -3,7 +3,7 @@ import type { Bi, Meta } from "./types";
 /* Formal-math line: Lean proofs @ DeepMind + the OpenEvolve search, folded into
    one flagship-style block (so they are not repeated as standalone project cards). */
 export const formalStats: Meta[] = [
-  { v: "6", k: { ru: "Формализации приняты в DeepMind", en: "Formalizations merged into DeepMind" } },
+  { v: "7", k: { ru: "Формализации приняты в DeepMind", en: "Formalizations merged into DeepMind" } },
   { v: "M1-M5", k: { ru: "Значения min-overlap доказаны", en: "min-overlap values proved" } },
   { v: "99.5%", k: { ru: "Совпадение с SOTA-границей", en: "match to the SOTA bound" } },
   { v: "0 sorry", k: { ru: "Ядро Lean, аксиомы чисты", en: "Lean kernel, clean axioms" } },
@@ -129,6 +129,16 @@ export const formalItems: FormalItem[] = [
     },
     status: { ru: "вмёржено", en: "merged" },
     link: "https://github.com/google-deepmind/formal-conjectures/pull/9468",
+  },
+  {
+    code: "PT",
+    title: { ru: "Периодическая мозаика на плоскости", en: "Periodic tiling in the plane" },
+    desc: {
+      ru: "Открытая задача Гринфельда и Тао (вопрос 10.2): верна ли непрерывная гипотеза о периодической мозаике на плоскости. Записана на Lean 4 вместе с решёнными вариантами: дискретная гипотеза ложна (Гринфельд и Тао), а в размерности не выше 2 верна (Ньюман, Бхаттачарья). Доказательства не мои.",
+      en: "An open problem of Greenfeld and Tao (Question 10.2): does the continuous periodic tiling conjecture hold in the plane? Stated in Lean 4 together with solved variants: the discrete conjecture is false (Greenfeld-Tao) and holds in dimension at most 2 (Newman, Bhattacharya). The proofs are not mine.",
+    },
+    status: { ru: "вмёржено", en: "merged" },
+    link: "https://github.com/google-deepmind/formal-conjectures/pull/10035",
   },
   {
     code: "AE",
