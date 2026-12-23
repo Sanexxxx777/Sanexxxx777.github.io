@@ -5,11 +5,12 @@
    - narrower: a <details> burger in the right block (no JS, the bar keeps its 56px)
    Bilingual pages (RU/EN switch, [data-ru]/[data-en] CSS, a script swapping [data-href-ru])
    get both labels and both hrefs; one-language pages get their <html lang> only.
-   The tab list mirrors src/components/Topbar.tsx: a tab added there goes here too.
+   The tab list mirrors src/components/Header.tsx: a tab added there goes here too.
    A page whose header does not match the expected shape fails the build (no silent miss). */
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { daylight } from "./daylight.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -48,9 +49,8 @@ function tab(t, cls, mode, cur) {
   const blank = t.newTab ? ` target="_blank" rel="noopener"` : "";
   const here = cur === t.id ? ` aria-current="page"` : "";
   const beta = t.beta ? ` <span class="brand-bar__beta">${text(t.beta, mode)}</span>` : "";
-  /* «Игра»: the arcade key in the tab row (attract mode + «+1 XP», brand.css .brand-bar__game), the head alone in the sheet */
   if (t.id === "game" && cls === "brand-bar__tab")
-    return `<a class="${cls} brand-bar__game" href="${href}"${swap}${blank}${here} data-cta="nav-${t.id}">${GLYPH}${text(t, mode)}${beta}<span class="brand-bar__xp" aria-hidden="true">+1 XP</span></a>`;
+    return `<a class="${cls} brand-bar__game" href="${href}"${swap}${blank}${here} data-cta="nav-${t.id}">${GLYPH}${text(t, mode)}${beta}</a>`;
   const glyph = t.id === "game" ? GLYPH : "";
   return `<a class="${cls}" href="${href}"${swap}${blank}${here} data-cta="nav-${t.id}">${text(t, mode)}${beta}${glyph}</a>`;
 }
@@ -76,7 +76,8 @@ function stamp(html, rel) {
   /* the logo is «Главная» too: the RU home is /ru/, the bare / is the English page */
   const home = TABS[0].href;
   const logo = mode === "both" ? `href="${home.ru}" data-href-ru="${home.ru}" data-href-en="${home.en}"` : `href="${home[mode]}"`;
-  html = html.replace(/(<a class="brand-bar__logo") href="\/"/, `$1 ${logo}`);
+  html = html.replace(/(<a class="brand-bar__logo") href="\/"/, `$1 ${logo}`)
+    .replace(/SHULGIN\.IS-A<span class="brand-bar__dot">\.<\/span>/, text({ ru: "Александр Шульгин", en: "Aleksandr Shulgin" }, mode));
 
   /* phones (<=620px) hide the bar's «Заказать», so the sheet opens with a copy of it (as on the main page) */
   const hire = html.match(/<a class="brand-bar__hire"[^>]*>(?:<span[^>]*>[^<]*<\/span>|[^<])*<\/a>/);
@@ -114,7 +115,8 @@ let count = 0;
 for (const file of pages(dist)) {
   const html = readFileSync(file, "utf8");
   if (!html.includes(`<header class="brand-bar">`)) continue;
-  writeFileSync(file, stamp(html, relative(dist, file)));
+  const rel = relative(dist, file);
+  writeFileSync(file, stamp(rel === "check/index.html" ? daylight(html) : html, rel));
   count++;
 }
 /* 9 static pages since /lab/ (35 pages) was closed 12.11.2026; a drop below = a page lost its header */

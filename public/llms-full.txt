@@ -2,7 +2,7 @@
 
 AI & BACKEND ENGINEER · GMT+10 · AVAILABLE FOR ROLES AND PROJECTS
 
-Code for any task.
+I build websites, bots and software that run on their own.
 
 Describe what you need in plain words and get back a system that runs without me: bots, automation, AI agents, trading systems.
 
@@ -335,10 +335,10 @@ Live: https://shulgin.is-a.dev/store/agents/
 
 ## How I work
 
-- Agree on done first: Before I write code we agree on what done means: inputs, outputs, limits and how we will check it.
-- I run it in prod, not in a demo: A task is done when it's in production. Not "runs locally" but actually holds traffic, survives restarts, recovers from network drops.
-- I measure, not guess: "Feels slow" is not an argument. Benchmark, profiler, numbers. No measurable gain means the optimization isn't needed.
-- Handover, not hostage: You get the code, the access and a short runbook: what runs where, how to restart it, what each alert means.
+- Agree on done first: Before I write code we agree on what done means: what goes in, what comes out, the limits and how we check it.
+- I hand over what works: A task is done when the software runs on your side: it holds the load, a restart and a dropped connection.
+- I measure: When something feels slow, I take the numbers first. If the numbers do not improve, there is no reason to rework it.
+- Everything stays with you: You get the code, the access and a short guide: what runs where, how to restart it and what each alert means.
 
 ## Stack
 
@@ -396,4 +396,4 @@ Release v0.2.0 (September 2026) added the `proof` skill: an evidence ladder - de
 
 https://shulgin.is-a.dev/store/: ready-made products only: Qwerty Switcher (a free macOS keyboard-layout switcher, no subscription) and Living Mascot (source code of a living canvas character, $19). Custom work lives on /hire/, video on /video/, plain-language services for small businesses on /store/prosto/.
 
-Generated from src/data on 2026-12-11; do not edit by hand.
+Generated from src/data on 2026-12-23; do not edit by hand.

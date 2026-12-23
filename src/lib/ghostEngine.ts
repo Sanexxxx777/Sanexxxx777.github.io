@@ -16,7 +16,7 @@ export function createGhostEmotions(canvas, opts) {
   let wanderT = 0, wanderX = 0, wanderY = -0.35, lastPointer = 0;
   let driftT = 1400, driftX = 0, driftY = 0, driftTX = 0, driftTY = 0;
   let blink = 0, lastBlink = 0, nextBlink = 2500;
-  let sparks = [], hearts = [], crumbs = [];
+  let hearts = [], crumbs = [];
   let emote = null;
   let nextIdle = 4000 + Math.random() * 6000;
   let angryUntil = 0, angryHeat = 0;
@@ -440,7 +440,7 @@ export function createGhostEmotions(canvas, opts) {
     halo.addColorStop(0, 'rgba(' + (gcol[0] | 0) + ',' + (gcol[1] | 0) + ',' + (gcol[2] | 0) + ',' + (0.14 + wAngry * heat * 0.05) + ')');
     halo.addColorStop(1, 'rgba(' + (gcol[0] | 0) + ',' + (gcol[1] | 0) + ',' + (gcol[2] | 0) + ',0)');
     ctx.fillStyle = halo;
-    ctx.fillRect(cx - R * 1.8, cyB - 6 - R * 1.8, R * 3.6, R * 3.6);
+    if (opts.halo !== false) ctx.fillRect(cx - R * 1.8, cyB - 6 - R * 1.8, R * 3.6, R * 3.6);
     ctx.restore();
 
     // проекция каждой вершины один раз (раньше — по четыре раза на каждый квад)

@@ -4,8 +4,8 @@ import App from "./App";
 import { META, type Lang } from "./i18n/dict";
 import { setRenderLang } from "./i18n/I18nContext";
 
-/* Build-time only (vite build --ssr, driven by scripts/prerender.mjs). Renders the FULL layout
-   (no `location` on the server, see lib/layout.ts) in the given language. */
+/* Build-time only (vite build --ssr, driven by scripts/prerender.mjs). Renders the page
+   (no `location` on the server) in the given language. */
 export function render(lang: Lang): string {
   setRenderLang(lang);
   return renderToString(<App />);

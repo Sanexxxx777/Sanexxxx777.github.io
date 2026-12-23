@@ -17,9 +17,9 @@
 <link rel="stylesheet" href="/brand/brand.css">
 <style>
   :root{
-    color-scheme: dark;
-    --bg:#0a0a0b; --ink:#f2f0ee; --dim:#8d8a86; --line:#26262a;
-    --coral:#ee4e4e; --coral-hi:#d94343; --card:#111113; --black:#000; --on-coral:#fff;
+    color-scheme: light;
+    --bg:#e9edf1; --ink:#12171f; --dim:#46505e; --line:#c2cad3;
+    --coral:#ff5a43; --coral-hi:#ff7a66; --card:#ffffff; --black:#000; --on-coral:#12171f;
     font-size: clamp(0.94rem, 0.9rem + 0.2vw, 1.06rem);
   }
   *{box-sizing:border-box}
@@ -27,65 +27,61 @@
   .wrap{max-width:68rem;margin:0 auto;padding:2rem max(1.1rem, 4vw) 4rem}
   h1{margin:0;font-size:2.4rem;text-wrap:balance;overflow-wrap:break-word}
   :focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-  h2{font-family:var(--f-mono);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--dim);margin:4rem 0 1.5rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line)}
-  h2 b{color:var(--coral);font-weight:inherit}
-  h3{font-family:var(--f-display);font-size:1.6rem;text-transform:uppercase;line-height:1.1;margin:0 0 0.75rem}
+  h2{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.12;color:var(--ink);margin:3.8rem 0 1.3rem}
+  h3{font-family:var(--f-display);font-size:1.6rem;line-height:1.1;margin:0 0 0.75rem}
   p{margin:0}
 
   /* hero */
   .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-  .eyebrow{font-family:var(--f-mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--coral);margin-bottom:1rem}
+  .eyebrow{font-size:0.94rem;color:var(--accent);margin-bottom:1rem}
   .hero-media{margin:1.75rem 0}
-  .frame{position:relative;border:1px solid var(--line);background:var(--black);aspect-ratio:1/1}
-    .frame::before,.frame::after{content:"";position:absolute;width:0.9rem;height:0.9rem;border:2px solid var(--coral);pointer-events:none}
-  .frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-  .frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
-  .counter{font-family:var(--f-mono);font-size:0.62rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--dim);opacity:0.8;margin-top:0.5rem;font-variant-numeric:tabular-nums}
+  .frame{position:relative;border-radius:14px;overflow:hidden;background:var(--black);aspect-ratio:1/1}
+  .counter{font-size:0.94rem;color:var(--dim);opacity:0.8;margin-top:0.5rem;font-variant-numeric:tabular-nums}
   .c-static{display:none}
   .lede{color:var(--dim);max-width:34rem;font-size:1.05rem}
-  .price{font-family:var(--f-mono);font-size:0.85rem;color:var(--ink);margin-top:1.5rem;padding:0.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:34rem}
+  .price{font-size:0.94rem;color:var(--ink);margin-top:1.5rem;padding:0.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:34rem}
   .hero-cta{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem}
-  .hero-cta a{text-align:center;padding-inline:1.1rem;font-size:0.75rem}
+  .hero-cta a{text-align:center;padding-inline:1.1rem;font-size:0.94rem}
 
   /* 01 cards */
   .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
-  .card{border:1px solid var(--line);background:var(--card);padding:1.5rem}
+  .card{border:0;background:var(--card);padding:1.5rem;border-radius:14px;overflow:hidden}
   .card p{color:var(--dim)}
-  .card table{width:100%;border-collapse:collapse;margin:1.25rem 0 0.75rem;font-family:var(--f-mono);font-size:0.78rem}
-  .card th{font-weight:400;text-align:left;text-transform:uppercase;letter-spacing:0.08em;color:var(--dim);font-size:0.65rem}
+  .card table{width:100%;border-collapse:collapse;margin:1.25rem 0 0.75rem;font-size:0.94rem}
+  .card th{font-weight:400;text-align:left;color:var(--dim);font-size:0.94rem}
   .card th,.card td{padding:0.5rem 0.5rem 0.5rem 0;border-bottom:1px solid var(--line);white-space:nowrap}
   .card td:last-child,.card th:last-child{text-align:right;padding-right:0}
-  .card td:last-child{color:var(--coral)}
-  .cnote{font-size:0.85rem;margin-top:0.75rem}
+  .card td:last-child{color:var(--accent)}
+  .cnote{font-size:0.94rem;margin-top:0.75rem}
   .cnote + .cnote{margin-top:0.4rem}
 
   /* 02 samples */
   .intro{color:var(--dim);max-width:42rem;margin:0 0 1.5rem}
   .samples{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem 1.5rem}
-  .film{position:relative;display:block;width:100%;padding:0;margin:0;border:1px solid var(--line);background:var(--black);aspect-ratio:16/9;cursor:pointer;overflow:hidden;color:inherit;font:inherit}
+  .film{border-radius:12px;position:relative;display:block;width:100%;padding:0;margin:0;border:1px solid var(--line);background:var(--black);aspect-ratio:16/9;cursor:pointer;overflow:hidden;color:inherit;font:inherit}
   .sample--sq .film{aspect-ratio:1/1}
   .frame video,.film img{display:block;width:100%;height:100%;object-fit:cover}
   .film:hover{border-color:var(--coral)}
-  .play{position:absolute;left:0;bottom:0;width:3rem;height:3rem;display:grid;place-items:center;background:var(--coral);color:var(--on-coral)}
+  .play{position:absolute;left:1rem;bottom:1rem;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:var(--on-coral)}
   .film:hover .play{background:var(--coral-hi)}
   .film.is-player{cursor:default}
   .film.is-player:hover{border-color:var(--line)}
   .film video{display:block;width:100%;height:100%;object-fit:contain;background:var(--black)}
   .cap{margin-top:0.75rem}
   .cap b{display:block;font-weight:600}
-  .capline{display:block;color:var(--dim);font-size:0.9rem}
-  .tag{display:inline-block;font-family:var(--f-mono);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);border:1px solid var(--line);padding:0.1rem 0.45rem;margin-bottom:0.45rem}
+  .capline{display:block;color:var(--dim);font-size:0.94rem}
+  .tag{display:inline-block;font-size:0.94rem;color:var(--dim);border:1px solid var(--line);padding:0.1rem 0.45rem;margin-bottom:0.45rem}
 
   /* 03 steps */
   .steps{list-style:none;margin:0;padding:0;counter-reset:step}
   .steps li{counter-increment:step;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:0.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line);color:var(--dim);max-width:46rem}
-  .steps li::before{content:counter(step, decimal-leading-zero);font-family:var(--f-mono);font-size:0.8rem;color:var(--coral);padding-top:0.15rem}
+  .steps li::before{content:counter(step, decimal-leading-zero);font-size:0.94rem;color:var(--accent);padding-top:0.15rem}
   .steps b{color:var(--ink)}
 
   /* 04 */
   .talk{color:var(--dim);max-width:42rem}
-  .note{color:var(--dim);font-size:0.85rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
-  .cta{display:inline-block;margin-top:1.5rem;font-family:var(--f-mono);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;background:var(--coral);color:var(--on-coral);padding:0.85rem 1.5rem;text-decoration:none}
+  .note{color:var(--dim);font-size:0.94rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+  .cta{display:inline-block;margin-top:1.5rem;font-size:0.94rem;background:var(--coral);color:#12171f;padding:0.85rem 1.5rem;text-decoration:none;border:0;border-radius:11px;box-shadow:0 4px 0 #c93a26;font-weight:560}
   .cta:hover{background:var(--coral-hi)}
 
   [data-en]{display:none}
@@ -150,7 +146,7 @@
         <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="brand-bar__hire" href="https://t.me/Aleksandr_NFA" target="_blank" rel="noopener" data-cta="header-hire"><span data-ru>Заказать ↗</span><span data-en>Services ↗</span></a>
+      <a class="brand-bar__hire" href="https://t.me/Aleksandr_NFA" target="_blank" rel="noopener" data-cta="header-hire"><span data-ru>Заказать</span><span data-en>Services</span></a>
     </div>
   </div>
 </header>
@@ -177,12 +173,12 @@
     <p class="price"><span data-ru>от 4 000 ₽ · от 3 дней</span><span data-en>Pricing on request: tell me the length and formats you need.</span></p>
     <div class="hero-cta">
       <a class="btn" href="https://t.me/Aleksandr_NFA?text=%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA.%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%3A%20%E2%80%A6%20%D0%93%D0%B4%D0%B5%20%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D1%83%3A%20%E2%80%A6%20%D0%94%D0%BB%D0%B8%D0%BD%D0%B0%3A%20%E2%80%A6" data-href-ru="https://t.me/Aleksandr_NFA?text=%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA.%20%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%3A%20%E2%80%A6%20%D0%93%D0%B4%D0%B5%20%D0%BF%D0%BE%D0%BA%D0%B0%D0%B6%D1%83%3A%20%E2%80%A6%20%D0%94%D0%BB%D0%B8%D0%BD%D0%B0%3A%20%E2%80%A6" data-href-en="https://t.me/Aleksandr_NFA?text=I%27d%20like%20a%20video.%20Product%3A%20%E2%80%A6%20Where%20it%20will%20run%3A%20%E2%80%A6%20Length%3A%20%E2%80%A6" target="_blank" rel="noopener" data-cta="video-hero-tg"><span data-ru>Получить расчёт ролика</span><span data-en>Get a quote for a video</span></a>
-      <a class="btn btn--ghost" href="#primery" data-cta="video-hero-examples"><span data-ru>Смотреть примеры ↓</span><span data-en>See examples ↓</span></a>
+      <a class="btn btn--ghost" href="#primery" data-cta="video-hero-examples"><span data-ru>Смотреть примеры</span><span data-en>See examples</span></a>
     </div>
   </section>
 
   <section id="primery">
-    <h2><b>01</b> <span data-ru>Примеры</span><span data-en>Examples</span></h2>
+    <h2><span data-ru>Примеры</span><span data-en>Examples</span></h2>
     <p class="intro">
       <span data-ru>Всё ниже собрано тем же способом: вёрстка, анимация по кадрам, рендер в видео. Нажмите, чтобы посмотреть со звуком.</span>
       <span data-en>Everything below was built the same way: layout, frame-by-frame animation, render to video. Click to play with sound.</span>
@@ -233,7 +229,7 @@
   </section>
 
   <section>
-    <h2><b>02</b> <span data-ru>Что делаю</span><span data-en>What I make</span></h2>
+    <h2><span data-ru>Что делаю</span><span data-en>What I make</span></h2>
     <div class="cards">
       <article class="card">
         <h3><span data-ru>Ролик интерфейса</span><span data-en>UI video</span></h3>
@@ -277,7 +273,7 @@
   </section>
 
   <section>
-    <h2><b>03</b> <span data-ru>Как работаем</span><span data-en>How we work</span></h2>
+    <h2><span data-ru>Как работаем</span><span data-en>How we work</span></h2>
     <ol class="steps">
       <li><span>
         <span data-ru><b>Бриф.</b> Вы пишете, что за продукт и где покажете ролик, и присылаете скриншоты или Figma, логотип и цвета.</span>
@@ -295,7 +291,7 @@
   </section>
 
   <section>
-    <h2><b>04</b> <span data-ru>Обсудить</span><span data-en>Let's talk</span></h2>
+    <h2><span data-ru>Обсудить</span><span data-en>Let's talk</span></h2>
     <p class="talk">
       <span data-ru>Напишите, что за продукт и где покажете ролик. Отвечу, какой пакет подойдёт и сколько времени займёт работа.</span>
       <span data-en>Tell me what the product is and where the video will run. I'll reply with the package that fits and how long it takes.</span>

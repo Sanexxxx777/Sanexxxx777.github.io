@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://shulgin.is-a.dev/cv/">
 <meta property="og:title" content="Резюме · Александр Шульгин, инженер: ИИ и Python-бэкенд">
 <meta property="og:description" content="Системы без присмотра: торговая инфраструктура, контент-платформа, инструменты для агентов. 12 PR приняты в Google DeepMind formal-conjectures.">
-<meta property="og:image" content="https://shulgin.is-a.dev/cv/og.jpg?v=20261124">
+<meta property="og:image" content="https://shulgin.is-a.dev/cv/og.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aleksandr Shulgin: AI and Python backend engineer">
@@ -22,57 +22,56 @@
 <link rel="stylesheet" href="/brand/brand.css">
 <style>
   :root{
-    color-scheme: dark;
-    --bg:#0a0a0b; --ink:#f2f0ee; --dim:#8d8a86; --line:#26262a;
-    --coral:#ee4e4e; --card:#111113; --on-coral:#fff;
+    color-scheme: light;
+    --bg:#e9edf1; --ink:#12171f; --dim:#46505e; --line:#c2cad3;
+    --coral:#ff5a43; --card:#ffffff; --on-coral:#12171f;
     font-size: clamp(0.94rem, 0.9rem + 0.2vw, 1.04rem);
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
   .wrap{max-width:56rem;margin:0 auto;padding:2rem max(1.1rem, 4vw) 4rem}
   :focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-  h1{margin:0;font-family:var(--f-display);font-size:clamp(2.4rem,8vw,3.8rem);line-height:1.02;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
-  h2{font-family:var(--f-mono);font-size:0.78rem;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:var(--dim);margin:2.6rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line)}
-  h2 b{color:var(--coral);font-weight:inherit}
+  h1{margin:0;font-family:var(--f-display);font-size:clamp(2.4rem,8vw,3.8rem);line-height:1.02;text-wrap:balance;overflow-wrap:break-word}
+  h2{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.12;color:var(--ink);margin:3.8rem 0 1.3rem}
   h3{font-family:var(--f-body);font-size:1.02rem;font-weight:600;line-height:1.3;margin:0}
   p{margin:0}
   a{color:inherit}
-  .role{font-family:var(--f-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--coral);margin:0.9rem 0 0}
-  .meta{margin-top:1rem;font-family:var(--f-mono);font-size:0.78rem;color:var(--dim);line-height:1.7}
-  .contacts{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:0.3rem 1.5rem;font-family:var(--f-mono);font-size:0.8rem}
+  .role{font-size:0.94rem;color:var(--accent);margin:0.9rem 0 0}
+  .meta{margin-top:1rem;font-size:0.94rem;color:var(--dim);line-height:1.7}
+  .contacts{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:0.3rem 1.5rem;font-size:0.94rem}
   .contacts li{min-width:0;overflow-wrap:anywhere}
   .contacts span{color:var(--dim);margin-right:0.6em}
   .contacts a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.2em;text-decoration-color:var(--line)}
-  .contacts a:hover{text-decoration-color:var(--coral);color:var(--coral)}
+  .contacts a:hover{text-decoration-color:var(--coral);color:var(--accent)}
   .summary{margin-top:1.6rem;max-width:44rem;font-size:1.04rem}
 
   .entry{padding:1rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
   .entry:first-of-type{padding-top:0}
   .entry p{color:var(--dim);margin-top:0.35rem;font-size:0.95rem}
   .entry .role-line b{color:var(--ink);font-weight:600}
-  .proof{margin-top:0.5rem;font-family:var(--f-mono);font-size:0.76rem;text-transform:uppercase;letter-spacing:0.05em;display:flex;flex-wrap:wrap;gap:0.3rem 1.2rem}
-  .proof a{color:var(--coral);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.2em;text-decoration-color:transparent}
+  .proof{margin-top:0.5rem;font-size:0.94rem;display:flex;flex-wrap:wrap;gap:0.3rem 1.2rem}
+  .proof a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.2em;text-decoration-color:transparent}
   .proof a:hover{text-decoration-color:var(--coral)}
 
   .list{list-style:none;margin:0;padding:0}
-  .list li{padding:0.55rem 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:0.93rem;break-inside:avoid}
+  .list li{padding:0.55rem 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:0.94rem;break-inside:avoid}
   .list li b{color:var(--ink);font-weight:600}
   .list li a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.2em;text-decoration-color:var(--line)}
-  .list li a:hover{text-decoration-color:var(--coral);color:var(--coral)}
-  .note{display:inline-block;margin-left:0.4em;font-family:var(--f-mono);font-size:0.68rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--coral);border:1px solid var(--coral);padding:0 0.35rem;white-space:nowrap}
-  .sub{font-family:var(--f-mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);margin:1.4rem 0 0.4rem}
+  .list li a:hover{text-decoration-color:var(--coral);color:var(--accent)}
+  .note{display:inline-block;margin-left:0.4em;font-size:0.94rem;color:var(--accent);border:1px solid var(--coral);padding:0 0.35rem;white-space:nowrap}
+  .sub{font-size:0.94rem;color:var(--dim);margin:1.4rem 0 0.4rem}
   .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:0.3rem}
-  .stack p{color:var(--dim);font-size:0.93rem}
+  .stack p{color:var(--dim);font-size:0.94rem}
   .stack p b{color:var(--ink);font-weight:600;margin-right:0.5em}
 
   .cta-row{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)}
   .cta-btns{display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center}
-  .cta-btns a{text-align:center;font-size:0.75rem;padding-inline:1.1rem}
-  .mail{font-family:var(--f-mono);font-size:0.8rem;color:var(--dim);margin-top:1rem;display:block;overflow-wrap:anywhere}
+  .cta-btns a{text-align:center;font-size:0.94rem;padding-inline:1.1rem}
+  .mail{font-size:0.94rem;color:var(--dim);margin-top:1rem;display:block;overflow-wrap:anywhere}
   /* tap target ≥24px tall on phones (e2e 24.11) */
   @media (pointer: coarse){ .mail{padding-block:0.3rem} }
 
-  html[lang="ru"] h1{font-family:"Oswald","Arial Narrow",sans-serif}
+  
   [data-en]{display:none}
   html[lang="en"] [data-ru]{display:none}
   html[lang="en"] [data-en]{display:revert}
@@ -82,7 +81,7 @@
   /* ===== print: one white page, no chrome, links spelled out ===== */
   @page{size:A4;margin:10mm 12mm}
   @media print{
-    :root{color-scheme:light;--bg:#fff;--ink:#000;--dim:#333;--line:#bbb;--coral:#000;font-size:8.6pt}
+    :root{color-scheme:light;--bg:#fff;--ink:#000;--dim:#333;--line:#bbb;--coral:#000;--accent:#000;font-size:8.6pt}
     html,body{background:#fff;color:#000}
     body{line-height:1.3}
     .brand-bar,.cta-row{display:none}
@@ -141,7 +140,7 @@
         <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="brand-bar__hire" href="https://t.me/Aleksandr_NFA" target="_blank" rel="noopener" data-cta="header-tg"><span data-ru>Написать ↗</span><span data-en>Message ↗</span></a>
+      <a class="brand-bar__hire" href="https://t.me/Aleksandr_NFA" target="_blank" rel="noopener" data-cta="header-tg"><span data-ru>Написать</span><span data-en>Message</span></a>
     </div>
   </div>
 </header>
@@ -168,7 +167,7 @@
   </header>
 
   <section>
-    <h2><b>01</b> <span data-ru>Избранные работы</span><span data-en>Selected work</span></h2>
+    <h2><span data-ru>Избранные работы</span><span data-en>Selected work</span></h2>
 
     <article class="entry">
       <h3><span data-ru>Торговая инфраструктура</span><span data-en>Trading infrastructure</span></h3>
@@ -180,7 +179,7 @@
         <span data-ru>один, весь цикл: проектирование, код, деплой, эксплуатация.</span>
         <span data-en>solo, full cycle: design, code, deployment, operations.</span>
       </p>
-      <p class="proof"><a href="/#flagship-trading" data-href-ru="/ru/#flagship-trading" data-href-en="/#flagship-trading" data-cta="cv-work-trading"><span data-ru>Результаты на главной ↗</span><span data-en>Results on the home page ↗</span></a></p>
+      <p class="proof"><a href="/#flagship-trading" data-href-ru="/ru/#flagship-trading" data-href-en="/#flagship-trading" data-cta="cv-work-trading"><span data-ru>Результаты на главной</span><span data-en>Results on the home page</span></a></p>
     </article>
 
     <article class="entry">
@@ -193,7 +192,7 @@
         <span data-ru>один, весь цикл: проектирование, код, деплой, эксплуатация.</span>
         <span data-en>solo, full cycle: design, code, deployment, operations.</span>
       </p>
-      <p class="proof"><a href="https://shulgin.is-a.dev/store/factory/" target="_blank" rel="noopener" data-cta="cv-work-factory"><span data-ru>Страница сервиса ↗</span><span data-en>Service page ↗</span></a></p>
+      <p class="proof"><a href="https://shulgin.is-a.dev/store/factory/" target="_blank" rel="noopener" data-cta="cv-work-factory"><span data-ru>Страница сервиса</span><span data-en>Service page</span></a></p>
     </article>
 
     <article class="entry">
@@ -207,8 +206,8 @@
         <span data-en>solo, full cycle: design, code, deployment, operations.</span>
       </p>
       <p class="proof">
-        <a href="https://shulgin.is-a.dev/agent-graph-inspector/demo.html" target="_blank" rel="noopener" data-cta="cv-work-agi-demo"><span data-ru>Демо ↗</span><span data-en>Demo ↗</span></a>
-        <a href="https://github.com/Sanexxxx777/agent-graph-inspector" target="_blank" rel="noopener" data-cta="cv-work-agi-repo"><span data-ru>Код ↗</span><span data-en>Source ↗</span></a>
+        <a href="https://shulgin.is-a.dev/agent-graph-inspector/demo.html" target="_blank" rel="noopener" data-cta="cv-work-agi-demo"><span data-ru>Демо</span><span data-en>Demo</span></a>
+        <a href="https://github.com/Sanexxxx777/agent-graph-inspector" target="_blank" rel="noopener" data-cta="cv-work-agi-repo"><span data-ru>Код</span><span data-en>Source</span></a>
         <a href="/cases/agent-graph-inspector/" data-cta="cv-work-agi-case"><span data-ru>Инженерный разбор (EN)</span><span data-en>Engineering case</span></a>
       </p>
     </article>
@@ -223,12 +222,12 @@
         <span data-ru>один, весь цикл: проектирование, код, деплой, эксплуатация.</span>
         <span data-en>solo, full cycle: design, code, deployment, operations.</span>
       </p>
-      <p class="proof"><a href="https://github.com/Sanexxxx777/QwertySwitcher" target="_blank" rel="noopener" data-cta="cv-work-qwerty"><span data-ru>Исходный код ↗</span><span data-en>Source ↗</span></a></p>
+      <p class="proof"><a href="https://github.com/Sanexxxx777/QwertySwitcher" target="_blank" rel="noopener" data-cta="cv-work-qwerty"><span data-ru>Исходный код</span><span data-en>Source</span></a></p>
     </article>
   </section>
 
   <section>
-    <h2><b>02</b> <span data-ru>Вклад в чужой код и открытый код</span><span data-en>Contributions and open source</span></h2>
+    <h2><span data-ru>Вклад в чужой код и открытый код</span><span data-en>Contributions and open source</span></h2>
     <div class="blk">
     <p class="sub">google-deepmind/formal-conjectures · <span data-ru>12 PR приняты</span><span data-en>12 merged PRs</span></p>
     <ul class="list">
@@ -310,7 +309,7 @@
   </section>
 
   <section>
-    <h2><b>03</b> <span data-ru>Работа для заказчиков</span><span data-en>Client work</span></h2>
+    <h2><span data-ru>Работа для заказчиков</span><span data-en>Client work</span></h2>
     <div class="blk">
     <p class="sub"><span data-ru>Сайты, сданы заказчикам, 2026</span><span data-en>Sites delivered to clients, 2026</span></p>
     <ul class="list">
@@ -342,7 +341,7 @@
   </section>
 
   <section>
-    <h2><b>04</b> <span data-ru>Опыт</span><span data-en>Experience</span></h2>
+    <h2><span data-ru>Опыт</span><span data-en>Experience</span></h2>
     <ul class="list">
       <li><b><span data-ru>2025 – сейчас</span><span data-en>2025 - now</span></b> ·
         <span data-ru>Независимый инженер: свои продукты и торговые системы в продакшне, проекты для заказчиков.</span>
@@ -354,7 +353,7 @@
   </section>
 
   <section>
-    <h2><b>05</b> <span data-ru>Стек и языки</span><span data-en>Stack and languages</span></h2>
+    <h2><span data-ru>Стек и языки</span><span data-en>Stack and languages</span></h2>
     <div class="stack">
       <p><b>Backend / Python</b>Python 3.11+, asyncio / aiohttp, FastAPI, pydantic / typing, pytest</p>
       <p><b>LLM / AI</b>Anthropic / Claude, Gemini API, OpenAI / Codex, Groq, Prompt engineering</p>

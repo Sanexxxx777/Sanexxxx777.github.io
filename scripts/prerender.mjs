@@ -44,6 +44,7 @@ function page(lang) {
   set("property", "og:url", url);
   set("name", "twitter:title", m.ogt);
   set("name", "twitter:description", m.ogd);
+  html = html.replaceAll("/cover.png?v=", "/cover-ru.png?v=");
   html = swap(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`, "canonical");
   return html;
 }

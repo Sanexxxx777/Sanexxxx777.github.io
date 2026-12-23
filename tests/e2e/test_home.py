@@ -1,49 +1,78 @@
-"""The main page does what a buyer and a recruiter need in the first screen."""
+"""The main page does what a buyer and a recruiter need, and its own tricks work."""
+import json
 from urllib.parse import parse_qs, urlparse
 import pytest
-from conftest import scroll_through
+from conftest import WORKER, scroll_through
 
 
-@pytest.mark.parametrize("path,lang,name", [("/", "en", "Aleksandr Shulgin"), ("/ru/", "ru", "Александр Шульгин")])
+@pytest.mark.parametrize("path,name", [("/", "Aleksandr Shulgin"), ("/ru/", "Александр Шульгин")])
 @pytest.mark.parametrize("width", [390, 1440])
-def test_first_screen(open_page, path, lang, name, width):
+def test_first_screen(open_page, path, name, width):
     pg = open_page(path, width=width, height=844 if width == 390 else 900).page
-    hero = pg.locator("#intro")
-    assert name in hero.inner_text()
-    cta = pg.locator('[data-cta="hero-tg"]')
-    assert cta.is_visible()
-    box = cta.bounding_box()
-    vh = pg.viewport_size["height"]
-    assert box["y"] + box["height"] <= vh, "order button is below the first screen"
-    href = cta.get_attribute("href")
-    q = parse_qs(urlparse(href).query)
-    assert href.startswith("https://t.me/Aleksandr_NFA") and q.get("text", [""])[0].strip(), "Telegram link without prefilled text"
-    assert cta.get_attribute("target") == "_blank"
-    # the delivered-site card: real screenshot loaded, owner's words, link to the live site
-    card = pg.locator('[data-cta="hero-case-site"] img')
-    card.scroll_into_view_if_needed()
-    pg.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=card.element_handle(), timeout=15000)
-    assert pg.locator('[data-cta="hero-case-link"]').get_attribute("href") == "https://me4tut.ru/"
-    tiles = pg.locator('[data-cta^="hero-proof-"]')
-    assert tiles.count() == 2
-    assert tiles.first.inner_text().strip().startswith("12")
+    assert name in pg.locator("header.top").inner_text()
+    for cta in ("hero-send", "hero-tg"):
+        box = pg.locator(f'[data-cta="{cta}"]').bounding_box()
+        assert box["y"] + box["height"] <= pg.viewport_size["height"], f"{cta} is below the first screen"
+    href = pg.locator('[data-cta="hero-tg"]').get_attribute("href")
+    assert href.startswith("https://t.me/Aleksandr_NFA") and parse_qs(urlparse(href).query).get("text", [""])[0].strip()
 
 
-def test_sections_order_and_numbers(open_page):
+def test_two_readings(open_page):
+    pg = open_page("/ru/").page
+    desc = pg.locator("#work-qwerty-switcher .cell-desc")
+    assert "ghbdtn" in desc.inner_text()
+    pg.locator('[data-cta="view-eng"]').first.click()
+    assert "CGEventTap" in desc.inner_text() and "ghbdtn" not in desc.inner_text()
+    pg.reload(wait_until="networkidle")
+    assert "CGEventTap" in desc.inner_text(), "the chosen reading is not remembered"
+
+
+def test_layout_fix_and_undo(open_page):
+    pg = open_page("/ru/").page
+    task = pg.locator("#task")
+    task.click()
+    pg.keyboard.type("ghbdtn, ", delay=15)
+    assert task.input_value() == "привет, "
+    pg.locator("#task-note button").click()
+    assert task.input_value() == "ghbdtn, "
+    pg.keyboard.type("нужен сайт на React ", delay=15)
+    assert task.input_value().endswith("нужен сайт на React "), "a correct word was changed"
+
+
+def test_order_from_the_first_screen(open_page):
+    """The request goes to a stub: nothing reaches the live Worker."""
+    pg = open_page("/ru/").page
+    sent = []
+
+    def answer(route):
+        sent.append(json.loads(route.request.post_data or "{}"))
+        route.fulfill(status=200, headers={"access-control-allow-origin": "*"}, content_type="application/json",
+                      body=json.dumps({"ok": True, "id": "T-1", "due": "2027-01-01T10:00:00Z"}))
+    pg.route(WORKER, answer)
+    pg.locator('[data-cta="hero-send"]').click()
+    assert not sent and pg.locator(".composer-msg").inner_text().strip(), "an empty task must be explained, not sent"
+    pg.locator("#task").fill("Нужен бот для записи клиентов")
+    pg.locator("#reply").fill("@test_user")
+    pg.locator('[data-cta="hero-send"]').click()
+    pg.locator(".composer-msg.ok", has_text="T-1").wait_for(timeout=5000)
+    assert len(sent) == 1 and sent[0]["task"] == "Нужен бот для записи клиентов" and sent[0]["contact"] == "@test_user"
+
+
+def test_hold_to_flood(open_page):
+    pg = open_page("/ru/").page
+    btn = pg.locator('[data-cta="flood-hold"]')
+    btn.scroll_into_view_if_needed()
+    btn.hover()
+    pg.mouse.down()
+    assert pg.locator("#flood").get_attribute("data-sink") == "true"
+    pg.mouse.up()
+    assert pg.locator("#flood").get_attribute("data-sink") == "false"
+
+
+def test_works_come_first(open_page):
     pg = open_page("/").page
     ids = pg.evaluate("() => [...document.querySelectorAll('main > section[id]')].map(s => s.id)")
-    assert ids.index("websites") < ids.index("works"), f"client sites must come before works: {ids}"
-    marks = pg.evaluate("() => [...document.querySelectorAll('main > section[id]')].map(s => { const w = s.querySelector('[class*=watermark]'); return w && w.firstChild ? w.firstChild.textContent.trim() : null; })")
-    nums = [int(m) for m in marks if m and m.isdigit()]
-    assert nums == sorted(nums) and len(nums) == len(set(nums)), f"section numbers out of order: {nums}"
-
-
-def test_secondary_button_scrolls_to_sites(open_page):
-    pg = open_page("/", width=390).page
-    pg.locator('[data-cta="hero-works"] button').click()
-    pg.wait_for_timeout(1500)
-    top = pg.evaluate("document.getElementById('websites').getBoundingClientRect().top")
-    assert -50 < top < 200, f"«View work» did not scroll to the sites section (top={top})"
+    assert ids[:2] == ["intro", "works"] and ids[-1] == "contact", ids
 
 
 def test_retired_work_folded_and_opens(open_page):
@@ -51,19 +80,21 @@ def test_retired_work_folded_and_opens(open_page):
     crime = pg.locator("#work-crime")
     assert crime.count() == 1
     assert not crime.is_visible(), "retired work should be folded by default"
-    btn = pg.locator('[data-cta="works-more-closed"]')
-    btn.scroll_into_view_if_needed()
-    btn.click()
-    pg.wait_for_timeout(500)
+    pg.locator('[data-cta="works-more-closed"]').click()
     assert crime.is_visible()
 
 
-def test_deep_link_to_folded_work_opens_it(open_page):
+@pytest.mark.parametrize("anchor", ["work-crime", "site-kratno", "math-E1084", "sub-S1", "websites", "quotes", "releases"])
+def test_deep_links(open_page, anchor):
     pg = open_page("/").page
-    pg.goto(pg.url.split("#")[0] + "#work-crime", wait_until="networkidle")
-    pg.reload(wait_until="networkidle")
+    if not pg.locator(f"#{anchor}").count():
+        pytest.fail(f"#{anchor} is gone: links from other sites break")
+    target = pg.url.split("#")[0] + f"#{anchor}"
+    pg.goto("about:blank")  # a fresh visit from another site, not a jump inside the open page
+    pg.goto(target, wait_until="networkidle")
     pg.wait_for_timeout(1500)
-    assert pg.locator("#work-crime").is_visible()
+    top = pg.evaluate("id => { const e = document.getElementById(id); const b = e.getBoundingClientRect(); return e.getClientRects().length ? b.top : null; }", anchor)
+    assert top is not None and -10 < top < 700, f"#{anchor} is not on the screen (top={top})"
 
 
 def test_language_switch(open_page):
@@ -71,13 +102,12 @@ def test_language_switch(open_page):
     pg.locator('[data-cta="lang-ru"]').first.click()
     pg.wait_for_url("**/ru/**", timeout=10000)
     assert pg.evaluate("document.documentElement.lang") == "ru"
-    assert "Александр Шульгин" in pg.locator("#intro").inner_text()
+    assert "Делаю" in pg.locator("#intro h1").inner_text()
 
 
 def test_mobile_menu(open_page):
     pg = open_page("/", width=390).page
     burger = pg.locator('button[aria-controls="site-sheet"]')
-    assert burger.is_visible()
     burger.click()
     sheet = pg.locator("#site-sheet")
     sheet.wait_for(state="visible")
@@ -86,22 +116,20 @@ def test_mobile_menu(open_page):
     sheet.wait_for(state="detached")
 
 
-def test_nav_targets_exist(open_page):
+def test_nav_works(open_page):
     pg = open_page("/").page
-    for cta in ("nav-works",):
-        pg.locator(f'[data-cta="{cta}"]').first.click()
-        pg.wait_for_timeout(1200)
-        assert pg.evaluate("document.getElementById('works').getBoundingClientRect().top") < 300
+    pg.locator('[data-cta="nav-works"]').first.click()
+    pg.wait_for_timeout(1200)
+    assert -50 < pg.evaluate("document.getElementById('works').getBoundingClientRect().top") < 300
 
 
 def test_quotes_are_real_and_linked(open_page):
     pg = open_page("/ru/").page
     scroll_through(pg)
-    q = pg.locator("#quotes")
-    t = q.inner_text()
-    assert "Сто из десяти" in t and "сайт прям крутой" in t
-    hrefs = q.locator("a").evaluate_all("as => as.map(a => a.href)")
-    assert any("horsesfarm.ru" in h for h in hrefs) and any("me4tut.ru" in h for h in hrefs)
+    for cell, words, site in (("site-mechta-tut", "Сто из десяти", "me4tut.ru"), ("site-horsesfarm", "сайт прям крутой", "horsesfarm.ru")):
+        c = pg.locator(f"#{cell}")
+        assert words in c.inner_text()
+        assert any(site in h for h in c.locator("a").evaluate_all("as => as.map(a => a.href)"))
 
 
 def test_lcp_mobile(open_page):

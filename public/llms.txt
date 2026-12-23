@@ -1,6 +1,6 @@
 # Aleksandr Shulgin (shulgin.is-a.dev)
 
-AI and backend engineer: bots, automation, AI agents, trading systems. 12 PRs merged into Google DeepMind, 8 systems running unattended.
+I build websites, bots and software for businesses. AI and backend engineer: 12 PRs merged into Google DeepMind's repository, 7 systems running unattended.
 
 ## Evidence
 

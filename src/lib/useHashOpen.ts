@@ -1,19 +1,20 @@
 import { useEffect, type RefObject } from "react";
 import { smoothBehavior } from "./scroll";
 
-/* Opens a <details> and scrolls it into view when the URL hash matches its id,
-   both on mount and on hashchange (deep-links from the live-systems map into
-   Work/Websites rows). Shared by WorksList and Websites. */
-export function useHashOpen(ref: RefObject<HTMLDetailsElement | null>, id: string) {
+/* Opens a <details> when the URL hash names it or something inside it, and scrolls there:
+   links from other sites point at single works, proofs and parts of the trading system. */
+export function useHashOpen(ref: RefObject<HTMLDetailsElement | null>) {
   useEffect(() => {
     const check = () => {
-      if (window.location.hash === `#${id}` && ref.current) {
-        ref.current.open = true;
-        ref.current.scrollIntoView({ behavior: smoothBehavior(), block: "start" });
+      const box = ref.current;
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (box && target && box.contains(target)) {
+        box.open = true;
+        target.scrollIntoView({ behavior: smoothBehavior(), block: "start" });
       }
     };
     check();
     window.addEventListener("hashchange", check);
     return () => window.removeEventListener("hashchange", check);
-  }, [ref, id]);
+  }, [ref]);
 }

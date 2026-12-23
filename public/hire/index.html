@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://shulgin.is-a.dev/hire/">
 <meta property="og:title" content="Бэкенд, интеграции и ИИ под вашу задачу">
 <meta property="og:description" content="Боты, интеграции, ИИ-агенты и бэкенд под вашу задачу. 12 моих пул-реквестов приняты в репозиторий Google DeepMind formal-conjectures.">
-<meta property="og:image" content="https://shulgin.is-a.dev/hire/og.jpg?v=20261124">
+<meta property="og:image" content="https://shulgin.is-a.dev/hire/og.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Александр Шульгин: пишу код, которому доверяю свои деньги">
@@ -22,67 +22,66 @@
 <link rel="stylesheet" href="/brand/brand.css">
 <style>
   :root{
-    color-scheme: dark;
-    --bg:#0a0a0b; --ink:#f2f0ee; --dim:#8d8a86; --line:#26262a;
-    --coral:#ee4e4e; --card:#111113; --on-coral:#fff;
+    color-scheme: light;
+    --bg:#e9edf1; --ink:#12171f; --dim:#46505e; --line:#c2cad3;
+    --coral:#ff5a43; --card:#ffffff; --on-coral:#12171f;
     font-size: clamp(0.94rem, 0.9rem + 0.2vw, 1.06rem);
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
   .wrap{max-width:68rem;margin:0 auto;padding:2rem max(1.1rem, 4vw) 4rem}
   :focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-  h1{margin:0;font-family:var(--f-display);font-size:2.6rem;line-height:1.02;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
-  h1 em{font-style:normal;color:var(--coral)}
-  h2{font-family:var(--f-mono);font-size:0.8rem;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:var(--dim);margin:4rem 0 1.5rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line)}
-  h2 b{color:var(--coral);font-weight:inherit}
-  h3{font-family:var(--f-display);font-size:1.3rem;text-transform:uppercase;line-height:1.1;margin:0 0 0.5rem}
+  h1{margin:0;font-family:var(--f-display);font-size:2.6rem;line-height:1.02;text-wrap:balance;overflow-wrap:break-word}
+  h1 em{font-style:normal;color:inherit}
+  h2{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.12;color:var(--ink);margin:3.8rem 0 1.3rem}
+  h3{font-family:var(--f-display);font-size:1.3rem;line-height:1.1;margin:0 0 0.5rem}
   p{margin:0}
   a{color:inherit}
 
-  .eyebrow{font-family:var(--f-mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--coral);margin:1.5rem 0 1rem}
-  .hero-sub{margin:1.1rem 0 0;font-family:var(--f-display);font-size:1.45rem;line-height:1.15;letter-spacing:0.01em;overflow-wrap:break-word;text-wrap:balance}
+  .eyebrow{font-size:0.94rem;color:var(--accent);margin:1.5rem 0 1rem}
+  .hero-sub{margin:1.1rem 0 0;font-family:var(--f-display);font-size:1.45rem;line-height:1.15;overflow-wrap:break-word;text-wrap:balance}
   .lede{color:var(--dim);max-width:40rem;font-size:1.1rem;margin-top:1.25rem}
-  .facts{display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem;margin-top:1.5rem;padding:0.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:0.8rem;color:var(--ink);max-width:40rem}
-  .facts span::before{content:"+ ";color:var(--coral)}
+  .facts{display:flex;flex-wrap:wrap;gap:0.5rem 1.5rem;margin-top:1.5rem;padding:0.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:0.94rem;color:var(--ink);max-width:40rem}
+  .facts span::before{content:"+ ";color:var(--accent)}
   .hero-cta{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem}
-  .hero-cta a{text-align:center;padding-inline:1.1rem;font-size:0.75rem}
+  .hero-cta a{text-align:center;padding-inline:1.1rem;font-size:0.94rem}
 
-  .carry{margin-top:2.25rem;padding:0.8rem 1rem;border:1px solid var(--coral);font-family:var(--f-mono);font-size:0.8rem;line-height:1.5;overflow-wrap:anywhere}
+  .carry{margin-top:2.25rem;padding:0.8rem 1rem;border:1px solid var(--coral);font-size:0.94rem;line-height:1.5;overflow-wrap:anywhere}
   .carry[hidden]{display:none}
-  .carry a{color:var(--coral)}
+  .carry a{color:var(--accent)}
 
-  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;background:var(--bg);border-radius:14px;overflow:hidden}
   .item{background:var(--card);padding:1.25rem 1.5rem;min-width:0}
   .item p{color:var(--dim);font-size:0.95rem}
-  .item .more{display:inline-block;margin-top:0.75rem;font-family:var(--f-mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--coral);text-decoration:none}
+  .item .more{display:inline-block;margin-top:0.75rem;font-size:0.94rem;color:var(--accent);text-decoration:none}
   .item .more:hover{text-decoration:underline}
 
   .cases{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
-  .case{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--card)}
+  .case{display:flex;flex-direction:column;min-width:0;border:0;background:var(--card);border-radius:14px;overflow:hidden}
   .case-shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:var(--bg)}
-  .case-fig{display:flex;align-items:baseline;gap:0.75rem;aspect-ratio:16/10;padding:1rem 1.5rem;border-bottom:1px solid var(--line);background:var(--bg);flex-wrap:wrap;align-content:center}
-  .case-fig b{font-family:var(--f-display);font-size:4.5rem;line-height:1;color:var(--coral);font-variant-numeric:tabular-nums}
-  .case-fig span{font-family:var(--f-mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--dim)}
+  .case-fig{display:flex;align-items:baseline;gap:0.75rem;aspect-ratio:16/10;padding:1rem 1.5rem;background:#dbe1e8;flex-wrap:wrap;align-content:center}
+  .case-fig b{font-family:var(--f-display);font-size:4.5rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .case-fig span{font-size:0.94rem;color:var(--dim)}
   .case-body{display:flex;flex-direction:column;flex:1;padding:1.25rem 1.5rem 1.5rem;min-width:0}
   .case h3{font-size:1.2rem;margin-bottom:0.25rem}
-  .case .dom{font-family:var(--f-mono);font-size:0.75rem;color:var(--dim);margin-bottom:0.75rem}
+  .case .dom{font-size:0.94rem;color:var(--dim);margin-bottom:0.75rem}
   .case p{color:var(--dim);font-size:0.95rem}
-  .case blockquote{margin:1rem 0 0;padding-left:0.9rem;border-left:1px solid var(--coral);color:var(--ink);font-size:0.9rem;line-height:1.5}
-  .case .by{display:block;margin-top:0.5rem;font-family:var(--f-mono);font-size:0.72rem;color:var(--dim);line-height:1.4}
-  .case .open{align-self:flex-start;margin-top:auto;padding-top:1.1rem;font-family:var(--f-mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--coral);text-decoration:none}
+  .case blockquote{margin:1rem 0 0;padding-left:0.9rem;border-left:1px solid var(--coral);color:var(--ink);font-size:0.94rem;line-height:1.5}
+  .case .by{display:block;margin-top:0.5rem;font-size:0.94rem;color:var(--dim);line-height:1.4}
+  .case .open{align-self:flex-start;margin-top:auto;padding-top:1.1rem;font-size:0.94rem;color:var(--accent);text-decoration:none}
   .case .open:hover{text-decoration:underline}
 
-  .pkgs{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--card)}
+  .pkgs{list-style:none;margin:0;padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden}
   .pkgs .pkgs{border:0;border-top:1px solid var(--line)}
   .pkg{display:grid;grid-template-columns:minmax(0,1fr);gap:0.75rem 1.5rem;padding:1.1rem 1.25rem;border-top:1px solid var(--line)}
   .pkgs > .pkg:first-child{border-top:0}
   .pkg h3{font-size:1.05rem;margin-bottom:0.3rem}
-  .pkg p{color:var(--dim);font-size:0.92rem;overflow-wrap:anywhere}
-  .pkg p a,.note-line a{color:var(--coral)}
+  .pkg p{color:var(--dim);font-size:0.94rem;overflow-wrap:anywhere}
+  .pkg p a,.note-line a{color:var(--accent)}
   .pkg-side{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 1rem;min-width:0}
-  .pkg-price{font-family:var(--f-mono);font-size:0.85rem;color:var(--ink);white-space:nowrap}
-  .pkg-term{font-family:var(--f-mono);font-size:0.72rem;color:var(--dim);white-space:nowrap}
-  .pick{padding:0.55rem 1rem;font-size:0.72rem}
+  .pkg-price{font-size:0.94rem;color:var(--ink);white-space:nowrap}
+  .pkg-term{font-size:0.94rem;color:var(--dim);white-space:nowrap}
+  .pick{padding:0.55rem 1rem;font-size:0.94rem}
   /* touch: 44px targets for the package buttons and the standalone card links (they measured 18-35px) */
   @media (pointer:coarse){
     .pick{min-height:44px}
@@ -90,36 +89,36 @@
     .item .more{position:relative}
     .item .more::after{content:"";position:absolute;inset:-14px 0}
   }
-  .more-pk{margin-top:1rem;border:1px solid var(--line);background:var(--card)}
-  .more-pk summary{cursor:pointer;padding:0.9rem 1.25rem;font-family:var(--f-mono);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink)}
-  .more-pk summary:hover{color:var(--coral)}
+  .more-pk{margin-top:1rem;border:0;background:var(--card);border-radius:14px;overflow:hidden}
+  .more-pk summary{cursor:pointer;padding:0.9rem 1.25rem;font-size:0.94rem;color:var(--ink)}
+  .more-pk summary:hover{color:var(--accent)}
   .more-pk[open] summary{border-bottom:1px solid var(--line)}
   .more-pk .pkgs{border:0}
   .note-line{margin-top:1.25rem;color:var(--dim);font-size:0.95rem;max-width:44rem}
   .note-line + .note-line{margin-top:0.6rem}
-  .fine{font-size:0.85rem}
+  .fine{font-size:0.94rem}
 
   .proofs{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
-  .proof{display:block;border:1px solid var(--line);background:var(--card);padding:1.5rem;text-decoration:none;min-width:0}
+  .proof{display:block;border:0;background:var(--card);padding:1.5rem;text-decoration:none;min-width:0;border-radius:14px;overflow:hidden}
   .proof:hover{border-color:var(--coral)}
-  .proof b{display:block;font-family:var(--f-display);font-size:3rem;line-height:1;color:var(--coral);font-variant-numeric:tabular-nums}
+  .proof b{display:block;font-family:var(--f-display);font-size:3rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
   .proof span{display:block;color:var(--dim);margin-top:0.75rem;font-size:0.95rem}
-  .proof i{display:block;font-style:normal;font-family:var(--f-mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink);margin-top:1rem}
+  .proof i{display:block;font-style:normal;font-size:0.94rem;color:var(--ink);margin-top:1rem}
 
   .steps{list-style:none;margin:0;padding:0;counter-reset:step}
   .steps li{counter-increment:step;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:0.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line);color:var(--dim);max-width:46rem}
-  .steps li::before{content:counter(step, decimal-leading-zero);font-family:var(--f-mono);font-size:0.8rem;color:var(--coral);padding-top:0.15rem}
+  .steps li::before{content:counter(step, decimal-leading-zero);font-size:0.94rem;color:var(--accent);padding-top:0.15rem}
   .steps b{color:var(--ink)}
 
   .side{color:var(--dim);max-width:42rem}
-  .side a{color:var(--coral)}
+  .side a{color:var(--accent)}
 
   .brief{max-width:44rem}
   .brief label{display:block;color:var(--dim);margin-bottom:0.6rem}
-  .brief textarea{display:block;width:100%;min-height:9.5rem;resize:vertical;padding:0.9rem 1rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:0;font:inherit;font-size:16px;line-height:1.5}
+  .brief textarea{display:block;width:100%;min-height:9.5rem;resize:vertical;padding:0.9rem 1rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:11px;font:inherit;font-size:16px;line-height:1.5}
   .brief textarea::placeholder{color:var(--dim)}
   .brief textarea:focus{border-color:var(--coral)}
-  .brief input[type=text]{display:block;width:100%;padding:0.8rem 1rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:0;font:inherit;font-size:16px}
+  .brief input[type=text]{display:block;width:100%;padding:0.8rem 1rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:11px;font:inherit;font-size:16px}
   .brief input[type=text]::placeholder{color:var(--dim)}
   .brief input[type=text]:focus{border-color:var(--coral)}
   .brief .brief-contact-label{margin:1rem 0 0.6rem}
@@ -128,13 +127,13 @@
   .brief-cta button.btn{cursor:pointer;line-height:normal}
   .brief-cta button.btn[disabled]{opacity:0.6;cursor:progress}
   .brief-cta{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem}
-  .brief-cta .btn{text-align:center;padding-inline:1.1rem;font-size:0.75rem}
-  .brief-status{min-height:1.4rem;margin-top:0.6rem;font-family:var(--f-mono);font-size:0.75rem;color:var(--coral)}
+  .brief-cta .btn{text-align:center;padding-inline:1.1rem;font-size:0.94rem}
+  .brief-status{min-height:1.4rem;margin-top:0.6rem;font-size:0.94rem;color:var(--accent)}
   .brief .fine{color:var(--dim);margin-top:0.25rem}
-  .mail{display:block;margin-top:0.75rem;font-family:var(--f-mono);font-size:0.8rem;color:var(--dim);user-select:all;overflow-wrap:anywhere}
+  .mail{display:block;margin-top:0.75rem;font-size:0.94rem;color:var(--dim);user-select:all;overflow-wrap:anywhere}
 
   /* у Big Shoulders нет кириллицы: в RU «TELEGRAM-БОТЫ» склеивалось из двух шрифтов, поэтому весь заголовок в Oswald */
-  html[lang="ru"] h1, html[lang="ru"] h3, html[lang="ru"] .hero-sub, html[lang="ru"] .case-fig b{font-family:"Oswald","Arial Narrow",sans-serif}
+  
   /* прячем только «чужой» язык: display самих элементов не трогаем (revert ломал .btn и .proof span) */
   html[lang="ru"] [data-en]{display:none}
   html[lang="en"] [data-ru]{display:none}
@@ -177,7 +176,7 @@
         <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="brand-bar__hire" href="https://t.me/Aleksandr_NFA" target="_blank" rel="noopener" data-cta="header-hire"><span data-ru>Написать ↗</span><span data-en>Message ↗</span></a>
+      <a class="brand-bar__hire" href="https://t.me/Aleksandr_NFA" target="_blank" rel="noopener" data-cta="header-hire"><span data-ru>Написать</span><span data-en>Message</span></a>
     </div>
   </div>
 </header>
@@ -204,7 +203,7 @@
   </section>
 
   <section id="delivered">
-    <h2><b>01</b> <span data-ru>Что уже сдано</span><span data-en>Delivered</span></h2>
+    <h2><span data-ru>Что уже сдано</span><span data-en>Delivered</span></h2>
     <div class="cases">
       <article class="case">
         <img class="case-shot" src="/sites/horsesfarm.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="">
@@ -220,7 +219,7 @@
             <span data-en>"You really did a huge job for me. People say from the outside that the site is really cool. I do not notice such details myself, but they do. Thank you so much."</span>
             <span class="by"><span data-ru>Алёна, владелица конного двора</span><span data-en>Alyona, owner of the horse yard (translated)</span></span>
           </blockquote>
-          <a class="open" href="http://horsesfarm.ru/" target="_blank" rel="noopener" data-cta="hire-case-horsesfarm"><span data-ru>Открыть сайт ↗</span><span data-en>Open the site ↗</span></a>
+          <a class="open" href="http://horsesfarm.ru/" target="_blank" rel="noopener" data-cta="hire-case-horsesfarm"><span data-ru>Открыть сайт</span><span data-en>Open the site</span></a>
         </div>
       </article>
 
@@ -238,7 +237,7 @@
             <span data-en>"Now this is the perfect site, really. A hundred out of ten. Everything is clean, everything is beautiful. I will present it everywhere: Telegram, VK, YouTube, pinned in every video. Thank you for taking it on."</span>
             <span class="by"><span data-ru>Василий, антикафе «Мечта Тут»</span><span data-en>Vasily, Mechta Tut anticafe (translated)</span></span>
           </blockquote>
-          <a class="open" href="https://me4tut.ru/" target="_blank" rel="noopener" data-cta="hire-case-mechta"><span data-ru>Открыть сайт ↗</span><span data-en>Open the site ↗</span></a>
+          <a class="open" href="https://me4tut.ru/" target="_blank" rel="noopener" data-cta="hire-case-mechta"><span data-ru>Открыть сайт</span><span data-en>Open the site</span></a>
         </div>
       </article>
 
@@ -263,14 +262,14 @@
             <span data-ru>Мой контент-завод: одна тема утром становится постами для пяти площадок вечером. Работает каждый день, такой же ставлю под ключ.</span>
             <span data-en>My content factory: one topic in the morning becomes posts for five platforms by evening. It runs every day; I set up the same for clients.</span>
           </p>
-          <a class="open" href="/store/factory/" data-href-ru="/store/factory/" data-href-en="/store/factory/en/" data-cta="hire-case-factory"><span data-ru>Как устроен завод →</span><span data-en>How the factory works →</span></a>
+          <a class="open" href="/store/factory/" data-href-ru="/store/factory/" data-href-en="/store/factory/en/" data-cta="hire-case-factory"><span data-ru>Как устроен завод</span><span data-en>How the factory works</span></a>
         </div>
       </article>
     </div>
   </section>
 
   <section>
-    <h2><b>02</b> <span data-ru>Что беру</span><span data-en>What I take on</span></h2>
+    <h2><span data-ru>Что беру</span><span data-en>What I take on</span></h2>
     <div class="grid">
       <div class="item">
         <h3><span data-ru>Боты и автоматизация</span><span data-en>Bots and automation</span></h3>
@@ -283,7 +282,7 @@
       <div class="item">
         <h3><span data-ru>ИИ в рабочем процессе</span><span data-en>AI inside the workflow</span></h3>
         <p><span data-ru>Разбор документов и писем, агенты, которые доводят задачу до конца и проверяют свой результат, чат-виджет по вашим материалам. Командам, где код уже пишет ИИ-агент, ставлю правила, память и проверки вокруг него.</span><span data-en>Document and email triage, agents that finish a task and check their own result, a chat widget trained on your materials. For teams whose code is already written by an AI agent: rules, memory and checks around it.</span></p>
-        <a class="more" href="/store/agents/" data-cta="hire-take-agents"><span data-ru>Контур для агента ↗</span><span data-en>Agent harness ↗</span></a>
+        <a class="more" href="/store/agents/" data-cta="hire-take-agents"><span data-ru>Контур для агента</span><span data-en>Agent harness</span></a>
       </div>
       <div class="item">
         <h3><span data-ru>Починить и довести</span><span data-en>Repair and finish</span></h3>
@@ -293,7 +292,7 @@
   </section>
 
   <section id="packages">
-    <h2><b>03</b> <span data-ru>Пакеты с ценой «от»</span><span data-en>Fixed-scope packages</span></h2>
+    <h2><span data-ru>Пакеты с ценой «от»</span><span data-en>Fixed-scope packages</span></h2>
     <ul class="pkgs">
       <li class="pkg">
         <div>
@@ -328,7 +327,7 @@
       <li class="pkg">
         <div>
           <h3>Vibe Code Rescue</h3>
-          <p><span data-ru>Проект из Cursor, Lovable или Bolt доводится до продакшна: секреты, авторизация, ошибки, деплой. <a href="/store/case-audit/" data-href-ru="/store/case-audit/" data-href-en="/store/case-audit/en/" data-cta="hire-pkg-rescue-sample">Образец отчёта ↗</a></span><span data-en>A project from Cursor, Lovable or Bolt taken to production: secrets, auth, errors, deploy. <a href="/store/case-audit/en/" data-href-ru="/store/case-audit/" data-href-en="/store/case-audit/en/" data-cta="hire-pkg-rescue-sample">Sample report ↗</a></span></p>
+          <p><span data-ru>Проект из Cursor, Lovable или Bolt доводится до продакшна: секреты, авторизация, ошибки, деплой. <a href="/store/case-audit/" data-href-ru="/store/case-audit/" data-href-en="/store/case-audit/en/" data-cta="hire-pkg-rescue-sample">Образец отчёта</a></span><span data-en>A project from Cursor, Lovable or Bolt taken to production: secrets, auth, errors, deploy. <a href="/store/case-audit/en/" data-href-ru="/store/case-audit/" data-href-en="/store/case-audit/en/" data-cta="hire-pkg-rescue-sample">Sample report</a></span></p>
         </div>
         <div class="pkg-side">
           <span class="pkg-price"><span data-ru>от $119</span><span data-en>from $119</span></span>
@@ -338,7 +337,7 @@
       <li class="pkg">
         <div>
           <h3>Landing Page</h3>
-          <p><span data-ru>Оффер, структура, визуальный язык, адаптив, деплой. Демо: </span><span data-en>Offer, structure, visual language, responsive layout, deploy. Demo: </span><a href="https://shulgin.is-a.dev/kratno-landing-demo" target="_blank" rel="noopener" data-cta="hire-pkg-landing-kratno">Kratno ↗</a> <a href="https://shulgin.is-a.dev/signal-studio-landing-demo" target="_blank" rel="noopener" data-cta="hire-pkg-landing-signal">Signal Studio ↗</a></p>
+          <p><span data-ru>Оффер, структура, визуальный язык, адаптив, деплой. Демо: </span><span data-en>Offer, structure, visual language, responsive layout, deploy. Demo: </span><a href="https://shulgin.is-a.dev/kratno-landing-demo" target="_blank" rel="noopener" data-cta="hire-pkg-landing-kratno">Kratno</a> <a href="https://shulgin.is-a.dev/signal-studio-landing-demo" target="_blank" rel="noopener" data-cta="hire-pkg-landing-signal">Signal Studio</a></p>
         </div>
         <div class="pkg-side">
           <span class="pkg-price"><span data-ru>от $79</span><span data-en>from $79</span></span>
@@ -375,7 +374,7 @@
         <li class="pkg">
           <div>
             <h3><span data-ru>Сайт-кейс из частиц</span><span data-en>Particle Case Study</span></h3>
-            <p><span data-ru>История вашего продукта в пяти главах: сцена из 24 000 частиц пересобирается по мере скролла. </span><span data-en>Your product story in five chapters: a 24,000-particle scene reassembles as the visitor scrolls. </span><a href="/store/case-demo/" data-href-ru="/store/case-demo/" data-href-en="/store/case-demo/en/" data-cta="hire-pkg-case-demo"><span data-ru>Живое демо ↗</span><span data-en>Live demo ↗</span></a></p>
+            <p><span data-ru>История вашего продукта в пяти главах: сцена из 24 000 частиц пересобирается по мере скролла. </span><span data-en>Your product story in five chapters: a 24,000-particle scene reassembles as the visitor scrolls. </span><a href="/store/case-demo/" data-href-ru="/store/case-demo/" data-href-en="/store/case-demo/en/" data-cta="hire-pkg-case-demo"><span data-ru>Живое демо</span><span data-en>Live demo</span></a></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $119</span><span data-en>from $119</span></span>
@@ -436,7 +435,7 @@
         <li class="pkg">
           <div>
             <h3>Agent Harness</h3>
-            <p><span data-ru>Агент уже пишет вам код, но забывает контекст и ломает лишнее. Ставлю контур: правила, память, гейты на необратимое, проверяемая сдача. </span><span data-en>The agent already writes your code, but forgets context and breaks things nobody asked it to touch. I set up the harness: project rules, memory, gates on irreversible actions, verifiable handoff. </span><a href="/store/agents/" data-cta="hire-pkg-agents-page"><span data-ru>Подробнее ↗</span><span data-en>Details ↗</span></a></p>
+            <p><span data-ru>Агент уже пишет вам код, но забывает контекст и ломает лишнее. Ставлю контур: правила, память, гейты на необратимое, проверяемая сдача. </span><span data-en>The agent already writes your code, but forgets context and breaks things nobody asked it to touch. I set up the harness: project rules, memory, gates on irreversible actions, verifiable handoff. </span><a href="/store/agents/" data-cta="hire-pkg-agents-page"><span data-ru>Подробнее</span><span data-en>Details</span></a></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $290</span><span data-en>from $290</span></span>
@@ -446,7 +445,7 @@
         <li class="pkg">
           <div>
             <h3>Content Factory</h3>
-            <p><span data-ru>Персональный контент-завод: одна тема утром, посты на 5 площадках вечером. </span><span data-en>A personal content factory: one topic in the morning, posts on 5 platforms by evening. </span><a href="/store/factory/" data-href-ru="/store/factory/" data-href-en="/store/factory/en/" data-cta="hire-pkg-factory-page"><span data-ru>Подробнее ↗</span><span data-en>Details ↗</span></a></p>
+            <p><span data-ru>Персональный контент-завод: одна тема утром, посты на 5 площадках вечером. </span><span data-en>A personal content factory: one topic in the morning, posts on 5 platforms by evening. </span><a href="/store/factory/" data-href-ru="/store/factory/" data-href-en="/store/factory/en/" data-cta="hire-pkg-factory-page"><span data-ru>Подробнее</span><span data-en>Details</span></a></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $250</span><span data-en>from $250</span></span>
@@ -457,10 +456,10 @@
     </details>
 
     <p class="note-line">
-      <span data-ru>Ролики интерфейса и объясняющие ролики: отдельная страница с примерами и ценами <a href="/video/" data-cta="hire-video">→</a></span>
-      <span data-en>Interface and explainer films: a separate page with examples and prices <a href="/video/" data-cta="hire-video">→</a></span>
+      <span data-ru>Ролики интерфейса и объясняющие ролики: <a href="/video/" data-cta="hire-video">примеры и цены</a></span>
+      <span data-en>Interface and explainer films: <a href="/video/" data-cta="hire-video">examples and prices</a></span>
     </p>
-    <p class="note-line" data-ru>Технический разбор сайта по 152-ФЗ за 500 ₽, первый шаг бесплатно <a href="/check/" data-cta="hire-check">→</a></p>
+    <p class="note-line" data-ru>Технический разбор сайта по 152-ФЗ за 500 ₽. <a href="/check/" data-cta="hire-check">Первый шаг бесплатно</a></p>
     <p class="note-line fine">
       <span data-ru>Точная цена называется после фиксации рамок и не меняется для согласованного объёма.</span>
       <span data-en>The exact price is named once the scope is fixed and does not change for the agreed volume.</span>
@@ -468,31 +467,31 @@
   </section>
 
   <section>
-    <h2><b>04</b> <span data-ru>Чем ещё подтверждено</span><span data-en>What else backs it up</span></h2>
+    <h2><span data-ru>Чем ещё подтверждено</span><span data-en>What else backs it up</span></h2>
     <div class="proofs">
       <a class="proof" href="/ru/#flagship-trading" data-href-ru="/ru/#flagship-trading" data-href-en="/#flagship-trading" data-cta="hire-proof-trading">
         <b>×13</b>
         <span data-ru>Ускорение отправки заявки в моей торговой системе: было 290–596 мс, стало 18–41 мс. Замер марта 2026.</span>
         <span data-en>Order submit speed-up in my trading system: from 290-596 ms down to 18-41 ms. Measured in March 2026.</span>
-        <i><span data-ru>Торговая система ↗</span><span data-en>Trading system ↗</span></i>
+        <i><span data-ru>Торговая система</span><span data-en>Trading system</span></i>
       </a>
       <a class="proof" href="/ru/proof/" data-href-ru="/ru/proof/" data-href-en="/proof/" data-cta="hire-proof-deepmind">
         <b>12</b>
         <span data-ru>Пул-реквестов принято в репозиторий Google DeepMind formal-conjectures. Каждый открывается по ссылке и проверяется за минуту.</span>
         <span data-en>Pull requests merged into Google DeepMind's formal-conjectures repository. Each one opens by link and checks out in a minute.</span>
-        <i><span data-ru>Открытый код ↗</span><span data-en>Open source ↗</span></i>
+        <i><span data-ru>Открытый код</span><span data-en>Open source</span></i>
       </a>
       <a class="proof" href="/ru/#works" data-href-ru="/ru/#works" data-href-en="/#works" data-cta="hire-proof-live">
-        <b>8</b>
+        <b>7</b>
         <span data-ru>Систем сейчас работают в продакшне без присмотра: торговля, контент-завод, сервисы и инструменты.</span>
         <span data-en>Systems running in production right now, unattended: trading, a content factory, services and tools.</span>
-        <i><span data-ru>Все работы ↗</span><span data-en>All work ↗</span></i>
+        <i><span data-ru>Все работы</span><span data-en>All work</span></i>
       </a>
     </div>
   </section>
 
   <section>
-    <h2><b>05</b> <span data-ru>Как работаем</span><span data-en>How we work</span></h2>
+    <h2><span data-ru>Как работаем</span><span data-en>How we work</span></h2>
     <ol class="steps">
       <li><span>
         <span data-ru><b>Задача.</b> Вы пишете, что нужно сделать, своими словами, можно голосовым. Скриншоты и примеры ускоряют дело.</span>
@@ -514,15 +513,15 @@
   </section>
 
   <section>
-    <h2><b>06</b> <span data-ru>Нужен простой сайт</span><span data-en>Need a simple website</span></h2>
+    <h2><span data-ru>Нужен простой сайт</span><span data-en>Need a simple website</span></h2>
     <p class="side">
-      <span data-ru>Для небольшого дела есть отдельная страница простым языком: сайты, боты и автоматизация с ориентирами по цене. <a href="/store/prosto/" data-href-ru="/store/prosto/" data-href-en="/store/prosto/en/" data-cta="hire-prosto">Открыть ↗</a></span>
-      <span data-en>For a small business there is a separate plain-language page: sites, bots and automation with price ranges. <a href="/store/prosto/en/" data-href-ru="/store/prosto/" data-href-en="/store/prosto/en/" data-cta="hire-prosto">Open ↗</a></span>
+      <span data-ru>Для небольшого дела есть отдельная страница простым языком: сайты, боты и автоматизация с ориентирами по цене. <a href="/store/prosto/" data-href-ru="/store/prosto/" data-href-en="/store/prosto/en/" data-cta="hire-prosto">Открыть</a></span>
+      <span data-en>For a small business there is a separate plain-language page: sites, bots and automation with price ranges. <a href="/store/prosto/en/" data-href-ru="/store/prosto/" data-href-en="/store/prosto/en/" data-cta="hire-prosto">Open</a></span>
     </p>
   </section>
 
   <section id="brief" class="brief">
-    <h2><b>07</b> <span data-ru>Описать задачу</span><span data-en>Describe the task</span></h2>
+    <h2><span data-ru>Описать задачу</span><span data-en>Describe the task</span></h2>
     <label for="brief-text"><span data-ru>Что должно получиться, к какому сроку и где это живёт сейчас.</span><span data-en>What the result should be, by when, and where it lives now.</span></label>
     <textarea id="brief-text" rows="6" placeholder="Что должно получиться, ссылка на текущий сайт или систему, к какому сроку" maxlength="2000"></textarea>
     <label for="brief-contact" class="brief-contact-label"><span data-ru>Куда ответить: Telegram @username или почта</span><span data-en>Where to reply: Telegram @username or email</span></label>

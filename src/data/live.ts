@@ -30,7 +30,6 @@ export const liveNodes: LiveNode[] = [
   /* продукты и инструменты, которые работают сейчас */
   { id: "content-factory",   name: { ru: "Content Factory", en: "Content Factory" },              kind: "system",  since: "2026", anchor: "#work-content-factory",        group: "products" },
   { id: "setup-manager",     name: { ru: "Setup Manager", en: "Setup Manager" },                  kind: "system",  since: "2025", anchor: "#work-setup-manager",          group: "products" },
-  { id: "job-search-agents", name: { ru: "AI Job Search Bots", en: "AI Job Search Bots" },        kind: "system",  since: "2026", anchor: "#work-job-search-agents",      group: "products" },
   { id: "living-canvas",     name: { ru: "Living Canvas", en: "Living Canvas" },                  kind: "system",  since: "2026", anchor: "#work-living-canvas",          group: "products" },
   { id: "qwerty",            name: { ru: "Qwerty Switcher", en: "Qwerty Switcher" },              kind: "product", since: "2026", anchor: "#work-qwerty-switcher",        group: "products" },
   { id: "site-check",        name: { ru: "Проверка сайта", en: "Site check" },                    kind: "tool",    since: "2026", anchor: "#work-site-check",             group: "products" },
