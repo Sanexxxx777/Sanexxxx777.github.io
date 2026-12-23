@@ -139,3 +139,19 @@ def test_lcp_mobile(open_page):
         new PerformanceObserver(l => { for (const e of l.getEntries()) v = e.startTime; }).observe({type: 'largest-contentful-paint', buffered: true});
         setTimeout(() => res(v), 1500); })""")
     assert 0 < lcp < 2500, f"LCP {lcp:.0f} ms"
+
+
+def test_headline_is_clean_without_animation(open_page):
+    """Page capturers and savers strip animations: the wrong-layout copy of the headline must stay hidden then."""
+    pg = open_page("/").page
+    pg.add_style_tag(content="*, *::before, *::after { animation: none !important; }")
+    assert set(pg.evaluate("[...document.querySelectorAll('.hw')].map(e => getComputedStyle(e, '::after').opacity)")) == {"0"}
+
+
+def test_home_prices_match_the_order_page(open_page):
+    pg = open_page("/hire/?lang=en").page
+    cards = pg.locator(".pkg").evaluate_all("es => es.map(e => e.textContent)")
+    home = open_page("/").page.locator(".composer-promise").inner_text()
+    for name, price in (("Landing Page", "$79"), ("Telegram Bot", "$119")):
+        assert price in home
+        assert any(name in c and f"from {price}" in c for c in cards), f"{name} is no longer {price} on /hire/"

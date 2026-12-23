@@ -25,7 +25,8 @@ export const home = {
   contact_ph: { ru: "@username или почта", en: "@username or email" },
   send: { ru: "Отправить", en: "Send" },
   or_tg: { ru: "Написать в Telegram", en: "Write on Telegram" },
-  promise: { ru: "Цену и срок называю за день.", en: "You get a price and a timeline within a day." },
+  /* the same "from" prices as on /hire/ (Landing Page, Telegram Bot): change them together */
+  promise: { ru: "Сайт от $79, бот от $119. Точную цену и срок называю за день.", en: "Websites from $79, bots from $119. Exact price and timeline within a day." },
   consent: { ru: "Заявка придёт мне в Telegram.", en: "Your request reaches me on Telegram." },
   consent_link: { ru: "Как храню данные", en: "How I handle data" },
   err_short: { ru: "Опишите задачу хотя бы одной фразой.", en: "Describe the task in at least one sentence." },

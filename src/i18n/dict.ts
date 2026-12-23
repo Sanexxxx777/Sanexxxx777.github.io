@@ -25,7 +25,7 @@ export const UI = {
     hero_tg_text: "Здравствуйте, Александр! Задача: ",
     flag_title: "Маркет-мейкинг на биржах предсказаний",
     flag_lede: "Торговая инфраструктура на двух биржах в штатном режиме без оператора: котирование ликвидности, казначейство, позиции и риск, алерты и ручной стоп. Своя low-latency инфраструктура и контур ресёрча, весь стек на мне.",
-    flood_alt: "Два телефона: сайт до затопления и наполовину под водой",
+    flood_alt: "Страница этого сайта уходит под воду: строки и кнопки отклеиваются и плавают",
 
     c_lead_p: "Открыт к ролям AI/LLM и Python-бэкенд. Около двух лет практики: свои продукты в проде, торговые системы и работа для заказчиков. Незнакомое осваиваю быстро и довожу до прода.",
     cm: {
@@ -55,7 +55,7 @@ export const UI = {
     hero_tg_text: "Hi Aleksandr! My task: ",
     flag_title: "Market-Making on Prediction Markets",
     flag_lede: "Trading infrastructure on two exchanges, running unattended in normal operation: liquidity quoting, treasury, positions and risk, alerts and a manual stop. Custom low-latency infrastructure and a research loop, the whole stack on me.",
-    flood_alt: "Two phones: a site before the flood and half under water",
+    flood_alt: "A page of this site goes under water: lines and buttons come loose and float",
 
     c_lead_p: "Open to AI/LLM and Python backend roles. About two years of hands-on work: my own products in production, trading systems and client projects. I pick up the unfamiliar fast and ship it.",
     cm: {
