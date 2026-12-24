@@ -50,11 +50,11 @@ def test_order_from_the_first_screen(open_page):
                       body=json.dumps({"ok": True, "id": "T-1", "due": "2027-01-01T10:00:00Z"}))
     pg.route(WORKER, answer)
     pg.locator('[data-cta="hero-send"]').click()
-    assert not sent and pg.locator(".composer-msg").inner_text().strip(), "an empty task must be explained, not sent"
+    assert not sent and pg.locator("#intro .composer-msg").inner_text().strip(), "an empty task must be explained, not sent"
     pg.locator("#task").fill("Нужен бот для записи клиентов")
     pg.locator("#reply").fill("@test_user")
     pg.locator('[data-cta="hero-send"]').click()
-    pg.locator(".composer-msg.ok", has_text="T-1").wait_for(timeout=5000)
+    pg.locator("#intro .composer-msg.ok", has_text="T-1").wait_for(timeout=5000)
     assert len(sent) == 1 and sent[0]["task"] == "Нужен бот для записи клиентов" and sent[0]["contact"] == "@test_user"
 
 
@@ -69,10 +69,10 @@ def test_hold_to_flood(open_page):
     assert pg.locator("#flood").get_attribute("data-sink") == "false"
 
 
-def test_works_come_first(open_page):
+def test_services_then_works(open_page):
     pg = open_page("/").page
     ids = pg.evaluate("() => [...document.querySelectorAll('main > section[id]')].map(s => s.id)")
-    assert ids[:2] == ["intro", "works"] and ids[-1] == "contact", ids
+    assert ids[:3] == ["intro", "services", "works"] and ids[-1] == "contact", ids
 
 
 def test_retired_work_folded_and_opens(open_page):
@@ -148,13 +148,95 @@ def test_headline_is_clean_without_animation(open_page):
     assert set(pg.evaluate("[...document.querySelectorAll('.hw')].map(e => getComputedStyle(e, '::after').opacity)")) == {"0"}
 
 
+PACKAGES = {"site": "Landing Page", "bot": "Telegram Bot", "leads": "Workflow Automation", "reports": "Data Scraping", "posts": "Content Factory", "repair": "Vibe Code Rescue"}
+
+
 def test_home_prices_match_the_order_page(open_page):
     pg = open_page("/hire/?lang=en").page
     cards = pg.locator(".pkg").evaluate_all("es => es.map(e => e.textContent)")
-    home = open_page("/").page.locator(".composer-promise").inner_text()
-    for name, price in (("Landing Page", "$79"), ("Telegram Bot", "$119")):
-        assert price in home
-        assert any(name in c and f"from {price}" in c for c in cards), f"{name} is no longer {price} on /hire/"
+    home = open_page("/").page
+    for key, name in PACKAGES.items():
+        price = home.locator(f"#service-{key} .skey-price b").inner_text()
+        assert any(name in c and f"from {price}" in c for c in cards), f"{name} is not {price} on /hire/"
+    film = open_page("/ru/").page.locator("#service-film .skey-price b").inner_text().replace("\u00a0", " ")
+    assert film in open_page("/video/").page.content(), f"the film price {film} is not on /video/"
+
+
+@pytest.mark.parametrize("path", ["/", "/ru/"])
+@pytest.mark.parametrize("width", [390, 1440])
+def test_every_service_key_opens(open_page, path, width):
+    pg = open_page(path, width=width, reduced=True).page
+    ids = pg.locator(".svc-grid .skey").evaluate_all("es => es.map(e => e.id)")
+    assert len(ids) == 8
+    for one in ids:
+        assert pg.locator(f"#{one} img").evaluate("i => i.decode().then(() => i.naturalWidth)") > 0
+        pg.locator(f"#{one}").click()
+        assert pg.evaluate("document.activeElement.id") == "svc-title"
+        box = pg.locator("#svc-title").bounding_box()
+        assert 0 <= box["y"] < pg.viewport_size["height"], (one, box)
+        assert pg.locator(".svc-text li").count() == 3 and pg.locator(".svc-price").inner_text().strip()
+        assert pg.locator(".svc-row .skey").count() == 7
+        pg.keyboard.press("Escape")
+        assert pg.evaluate("document.activeElement.id") == one, "the focus must return to the key"
+
+
+def test_service_with_animation_and_deep_link(open_page):
+    pg = open_page("/ru/").page
+    target = pg.url.split("#")[0] + "#service-leads"
+    pg.goto("about:blank")
+    pg.goto(target, wait_until="networkidle")
+    pg.wait_for_timeout(1500)
+    assert 0 <= pg.locator("#svc-title").bounding_box()["y"] < 600, "a link to one service must land on it"
+    assert "заявка" in pg.locator("#svc-title").inner_text()
+    pg.locator("#service-bot").click()
+    pg.locator("#svc-title", has_text="Бот").wait_for(timeout=3000)
+    pg.locator('[data-cta="service-all"]').click()
+    pg.locator(".svc-grid").wait_for(timeout=3000)
+
+
+def test_i_want_this_fills_the_form(open_page):
+    pg = open_page("/ru/").page
+    pg.locator("#service-bot").click()
+    pg.locator('[data-cta="service-want-bot"]').click()
+    pg.wait_for_timeout(1200)
+    text = pg.locator("#task").input_value()
+    assert text.startswith("Нужен бот") and pg.locator("#task-end").input_value() == text, "both forms hold the same order"
+    assert pg.evaluate("document.activeElement.tagName") == "TEXTAREA"
+    pg.keyboard.type("кофейня")
+    pg.locator('[data-cta="service-want-bot"]').click()
+    assert pg.locator("#task").input_value().endswith("кофейня"), "the visitor's own words were replaced"
+
+
+def test_order_from_the_end_of_the_page(open_page):
+    pg = open_page("/ru/").page
+    sent = []
+
+    def answer(route):
+        sent.append(json.loads(route.request.post_data or "{}"))
+        route.fulfill(status=200, headers={"access-control-allow-origin": "*"}, content_type="application/json",
+                      body=json.dumps({"ok": True, "id": "T-2", "due": "2027-01-01T10:00:00Z"}))
+    pg.route(WORKER, answer)
+    pg.locator("#task").fill("Нужен сайт для кофейни")
+    pg.locator('[data-cta="end-send"]').click()
+    assert not sent and "куда" in pg.locator("#contact .composer-msg").inner_text(), "the missing contact must be explained"
+    pg.locator("#reply-end").fill("@test_user")
+    pg.locator('[data-cta="end-send"]').click()
+    pg.locator("#contact .composer-msg.ok", has_text="T-2").wait_for(timeout=5000)
+    assert len(sent) == 1 and sent[0]["task"] == "Нужен сайт для кофейни"
+
+
+def test_phone_order_key(open_page):
+    pg = open_page("/ru/", width=390).page
+    key = pg.locator('[data-cta="phone-order"]')
+    assert not key.is_visible(), "the first screen has its own form"
+    go = lambda sel: (pg.evaluate("s => document.querySelector(s).scrollIntoView({behavior: 'instant', block: 'start'})", sel), pg.wait_for_timeout(700))
+    go("#works")
+    assert key.is_visible()
+    go("#contact")
+    assert not key.is_visible()
+    wide = open_page("/ru/", width=1440).page
+    wide.evaluate("document.querySelector('#works').scrollIntoView({behavior: 'instant'})")
+    assert not wide.locator('[data-cta="phone-order"]').is_visible()
 
 
 @pytest.mark.parametrize("width", [390, 1440])
@@ -194,12 +276,34 @@ def test_night_shift_ends_inside_the_house(open_page, width):
     pg.wait_for_timeout(1500)
     box = pg.locator("#night h2").bounding_box()
     assert box and box["y"] >= 0 and box["y"] + box["height"] <= 900, box
-    names = pg.locator("#night li").all_inner_texts()
-    assert len(names) == 7, names
+    assert pg.locator("#night .shift-keys .key").count() == 3
     lit = pg.evaluate("""() => { const c = document.querySelector('#night canvas'), x = c.getContext('2d');
         const d = x.getImageData(c.width * 0.2, c.height * 0.2, c.width * 0.6, c.height * 0.6).data; let s = 0;
         for (let i = 0; i < d.length; i += 400) s += d[i]; return s / (d.length / 400); }""")
     assert lit > 25, f"the room is not drawn: {lit}"
+
+
+@pytest.mark.parametrize("width,reduced", [(390, False), (1440, False), (390, True), (1440, True)])
+def test_the_night_can_be_played(open_page, width, reduced):
+    pg = open_page("/ru/", width=width, height=844, reduced=reduced).page
+    asked = []
+    pg.on("request", lambda q: asked.append(q.url) if q.method == "POST" else None)
+    pg.evaluate("window.scrollTo({top: document.querySelector('#night').offsetTop, behavior: 'instant'})")
+    pg.wait_for_timeout(1200)
+    pg.evaluate("window.scrollBy({top: document.querySelector('#night').offsetHeight - innerHeight, behavior: 'instant'})")
+    pg.wait_for_timeout(1200)
+    for n, words in ((1, "Записал"), (2, "9"), (3, "не знаю")):
+        pg.locator(f'[data-cta="night-ask-{n}"]').click()
+        pg.locator("#night .bub.it", has_text=words).wait_for(timeout=4000)
+        low = pg.locator("#night .shift-real").bounding_box()
+        assert low["y"] + low["height"] <= pg.locator(".shift-stage").evaluate("e => e.getBoundingClientRect().bottom") + 1, f"the talk does not fit after question {n}"
+    pg.locator('[data-cta="night-morning"]').click()
+    pg.wait_for_timeout(1900)
+    assert pg.locator("#night .notice li").count() == 3
+    assert reduced or pg.locator(".shift-clock").inner_text() == "08:00"
+    assert not [u for u in asked if "order-intake" in u], "the game must not send anything"
+    pg.locator('[data-cta="night-want"]').click()
+    assert pg.locator("#task-end").input_value().startswith("Хочу, чтобы программа отвечала")
 
 
 def test_night_shift_without_motion_is_one_still_screen(open_page):
@@ -213,7 +317,7 @@ def test_night_shift_without_motion_is_one_still_screen(open_page):
 @pytest.mark.parametrize("width", [320, 360, 390, 430, 540, 820, 1024, 1440])
 def test_the_key_label_never_covers_text_or_form(open_page, path, width):
     pg = open_page(path, width=width, height=900, wait="load").page
-    label, facts, form = (pg.locator(s).bounding_box() for s in (".scene-key span", ".hero-facts", ".composer"))
+    label, facts, form = (pg.locator(s).bounding_box() for s in (".scene-key span", ".hero-facts", "#intro .composer"))
     hit = lambda a, b: a["x"] < b["x"] + b["width"] and b["x"] < a["x"] + a["width"] and a["y"] < b["y"] + b["height"] and b["y"] < a["y"] + a["height"]
     assert not hit(label, facts) and not hit(label, form), (label, facts, form)
     assert label["x"] >= 0 and label["x"] + label["width"] <= width

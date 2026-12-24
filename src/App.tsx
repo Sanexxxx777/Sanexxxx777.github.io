@@ -2,6 +2,9 @@ import { I18nProvider } from "./i18n/I18nContext";
 import { ViewProvider } from "./lib/view";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { Services } from "./components/Services";
+import { OrderKey } from "./components/OrderKey";
+import { OrderProvider } from "./lib/orderForm";
 import { Features } from "./components/Features";
 import { NightShift } from "./components/NightShift";
 import { MoreWork } from "./components/MoreWork";
@@ -14,9 +17,11 @@ export default function App() {
   return (
     <I18nProvider>
       <ViewProvider>
+      <OrderProvider>
         <Header />
         <main>
           <Hero />
+          <Services />
           <Features />
           <NightShift />
           <MoreWork />
@@ -25,6 +30,8 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
+        <OrderKey />
+      </OrderProvider>
       </ViewProvider>
     </I18nProvider>
   );

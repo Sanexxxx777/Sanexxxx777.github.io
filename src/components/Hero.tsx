@@ -1,7 +1,6 @@
 import { useI18n } from "../i18n/I18nContext";
 import { proofHref } from "../i18n/dict";
 import { home } from "../data/home";
-import { liveSystems } from "../data/live";
 import { toEn, toRu } from "../lib/layoutFix";
 import { useRef } from "react";
 import { Composer } from "./Composer";
@@ -22,7 +21,6 @@ function Headline({ text, lang }: { text: string; lang: "ru" | "en" }) {
 
 export function Hero() {
   const { lang } = useI18n();
-  const n = liveSystems.length;
   const scene = useRef<SceneApi | null>(null);
   return (
     <section className="hero" id="intro">
@@ -30,9 +28,9 @@ export function Hero() {
         <p className="hero-role"><b>{home.role[lang]}</b> {home.open[lang]}</p>
         <Headline text={home.h1[lang]} lang={lang} />
         {lang === "ru" ? (
-          <p className="hero-facts">Google DeepMind принял мой код в свой репозиторий <a href={proofHref("ru")} data-cta="hero-proof-math">12 раз</a>. Прямо сейчас без присмотра работают <a href="#works" data-cta="hero-proof-systems">{`${n}\u00a0моих\u00a0систем`}</a>.</p>
+          <p className="hero-facts">Гости антикафе сами считают аренду зала, а заявки турагентства сразу попадают в CRM. Google DeepMind <a href={proofHref("ru")} data-cta="hero-proof-math">12 раз принял мой код</a> в свой репозиторий.</p>
         ) : (
-          <p className="hero-facts">Google DeepMind merged my code into its repository <a href={proofHref("en")} data-cta="hero-proof-math">12 times</a>. Right now <a href="#works" data-cta="hero-proof-systems">{n} of my systems</a> run unattended.</p>
+          <p className="hero-facts">Guests of an anticafe price a room by themselves, requests to a travel agency land straight in its CRM. Google DeepMind has <a href={proofHref("en")} data-cta="hero-proof-math">merged my code 12 times</a>.</p>
         )}
       </div>
       {/* on a phone the scene hangs on the form, elsewhere on the whole first screen */}

@@ -3,7 +3,10 @@ import { home } from "../data/home";
 import { principles } from "../data/principles";
 import { releases } from "../data/releases";
 
-const FRESH = 4;
+/* four fresh lines, only the latest of the DeepMind ones: several of them come in one month */
+const dm = releases.filter((r) => /DeepMind/.test(r.title.en));
+const fresh = releases.filter((r) => !dm.includes(r) || r === dm[0]).slice(0, 4);
+const rest = releases.filter((r) => !fresh.includes(r));
 export function HowAndNews() {
   const { lang } = useI18n();
   const line = (r: (typeof releases)[number], i: number) => (
@@ -19,8 +22,8 @@ export function HowAndNews() {
       </section>
       <section id="releases">
         <h2>{home.news_h[lang]}</h2>
-        <ul className="news">{releases.slice(0, FRESH).map(line)}</ul>
-        <details className="news-all" data-cta="releases-all"><summary>{home.news_all[lang]}</summary><ul className="news">{releases.slice(FRESH).map(line)}</ul></details>
+        <ul className="news">{fresh.map(line)}</ul>
+        <details className="news-all" data-cta="releases-all"><summary>{home.news_all[lang]}</summary><ul className="news">{rest.map(line)}</ul></details>
       </section>
     </div>
   );

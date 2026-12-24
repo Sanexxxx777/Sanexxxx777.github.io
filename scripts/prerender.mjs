@@ -3,7 +3,7 @@
    - dist/index.html      EN, <div id="root"> filled with the rendered app
    - dist/ru/index.html   RU, head swapped to the RU strings from dict.ts META
    No browser: React's renderToString on the SSR bundle (.ssr/entry-server.js). */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -26,6 +26,14 @@ function page(lang) {
   const app = render(lang);
   if (app.length < 5000) throw new Error(`prerender: suspiciously short markup for ${lang} (${app.length})`);
   let html = swap(template, /<div id="root"><\/div>/, `<div id="root">${app}</div>`, "empty #root");
+  /* the letters of the first screen come first: the stylesheet names them too late */
+  const fonts = readdirSync(join(dist, "assets"));
+  const links = (lang === "ru" ? ["cyrillic", "latin"] : ["latin"]).map((set) => {
+    const file = fonts.find((f) => f.startsWith(`geologica-${set}-shrp-normal-`));
+    if (!file) throw new Error(`prerender: font ${set} not found`);
+    return `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${file}" />`;
+  });
+  html = swap(html, /<\/title>/, `</title>\n    ${links.join("\n    ")}`, "</title>");
   if (lang === "en") return html;
 
   const m = META[lang];
@@ -44,6 +52,8 @@ function page(lang) {
   set("property", "og:url", url);
   set("name", "twitter:title", m.ogt);
   set("name", "twitter:description", m.ogd);
+  set("property", "og:image:alt", m.alt);
+  set("name", "twitter:image:alt", m.alt);
   html = html.replaceAll("/cover.png?v=", "/cover-ru.png?v=");
   html = swap(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`, "canonical");
   return html;

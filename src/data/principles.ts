@@ -1,40 +1,25 @@
 import type { Principle } from "./types";
 
+/* How an order goes, step by step. The same promises as on /store/prosto/ and /hire/: change them together. */
 export const principles: Principle[] = [
   {
-    tag: { ru: "Объём", en: "Scope" },
-    num: "01",
-    h: { ru: "Сначала договариваемся о «готово»", en: "Agree on done first" },
-    p: {
-      ru: "До кода договариваемся, что значит «готово»: что на входе, что на выходе, какие ограничения и как проверим.",
-      en: "Before I write code we agree on what done means: what goes in, what comes out, the limits and how we check it.",
-    },
+    tag: { ru: "Разговор", en: "Talk" }, num: "01",
+    h: { ru: "Вы пишете, что мешает", en: "You say what gets in the way" },
+    p: { ru: "Своими словами или голосовым. Техническое задание не нужно.", en: "In your own words or as a voice message. No specification needed." },
   },
   {
-    tag: { ru: "24/7", en: "24/7" },
-    num: "02",
-    h: { ru: "Сдаю работающее", en: "I hand over what works" },
-    p: {
-      ru: "Задача закрыта, когда программа работает у вас: выдерживает нагрузку, перезапуск и обрыв связи.",
-      en: "A task is done when the software runs on your side: it holds the load, a restart and a dropped connection.",
-    },
+    tag: { ru: "Цена", en: "Price" }, num: "02",
+    h: { ru: "За день называю цену и срок", en: "Within a day I name the price and the date" },
+    p: { ru: "Письменно и до начала работы. Если готовый сервис обойдётся дешевле, так и скажу.", en: "In writing, before any work starts. If a ready-made service is cheaper, I will say so." },
   },
   {
-    tag: { ru: "Цифры", en: "Numbers" },
-    num: "03",
-    h: { ru: "Измеряю", en: "I measure" },
-    p: {
-      ru: "Если что-то «кажется медленным», сначала снимаю цифры. Нет прироста в цифрах, значит, и переделывать незачем.",
-      en: "When something feels slow, I take the numbers first. If the numbers do not improve, there is no reason to rework it.",
-    },
+    tag: { ru: "Показ", en: "Demo" }, num: "03",
+    h: { ru: "Вы пробуете рабочую версию", en: "You try a working version" },
+    p: { ru: "На ваших данных, а не на картинке. Говорите, что поправить, пока всё легко менять.", en: "On your data, not in a picture. You say what to change while changes are easy." },
   },
   {
-    tag: { ru: "Передача", en: "Handover" },
-    num: "04",
-    h: { ru: "Отдаю всё вам", en: "Everything stays with you" },
-    p: {
-      ru: "Вы получаете код, доступы и короткую инструкцию: что где работает, как перезапустить и что значит каждое уведомление.",
-      en: "You get the code, the access and a short guide: what runs where, how to restart it and what each alert means.",
-    },
+    tag: { ru: "Запуск", en: "Launch" }, num: "04",
+    h: { ru: "Запускаю и отдаю всё вам", en: "I launch it and hand everything over" },
+    p: { ru: "Код, доступы и домен ваши, к ним короткая инструкция, договор и чек. Ещё месяц правлю тексты, фото и цены без доплаты.", en: "The code, the access and the domain are yours, with a short guide and a receipt. For another month I update texts, photos and prices at no extra cost." },
   },
 ];

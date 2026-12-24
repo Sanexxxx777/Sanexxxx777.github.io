@@ -12,7 +12,7 @@
   --coral-edge: #c93a26;
   --mark:    #bfe0ff;   /* a corrected word */
 
-  --f: "Geologica Variable", "Helvetica Neue", Arial, sans-serif;
+  --f: "Geologica Variable", "Geologica Spare", "Helvetica Neue", Arial, sans-serif;
   --pad: clamp(20px, 4.6vw, 80px);
   --h1: clamp(1.7rem, 4.5vw, 5.4rem);
   --h2: clamp(2.1rem, 4.4vw, 4.2rem);
@@ -21,3 +21,7 @@
   --small: 0.95rem;
   --out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
+/* the spare font takes exactly the room of Geologica, so nothing jumps when the real one arrives */
+@font-face { font-family: "Geologica Spare"; font-weight: 100 599; src: local("Arial"), local("Liberation Sans"); size-adjust: 107%; ascent-override: 91.6%; descent-override: 26.2%; line-gap-override: 0%; }
+@font-face { font-family: "Geologica Spare"; font-weight: 600 900; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 103%; ascent-override: 95.1%; descent-override: 27.2%; line-gap-override: 0%; }

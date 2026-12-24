@@ -23,6 +23,7 @@ import { films } from "../src/data/films";
 import type { Film } from "../src/data/films";
 import { releases } from "../src/data/releases";
 import { principles } from "../src/data/principles";
+import { services } from "../src/data/services";
 
 const ROOT = join(__dirname, "..", "..");
 const SITE = "https://shulgin.is-a.dev";
@@ -146,6 +147,7 @@ function buildLlmsTxt(): string {
         .filter((i) => i.link)
         .map((i) => `- [${i.code} ${i.title.en}](${i.link}): ${i.desc.en} (${i.status.en})`),
     ),
+    section("## Services", services.map((x) => `- ${x.title.en}${x.price ? `, from $${x.price}` : ""}: ${x.text.en}`)),
     section("## Pages", pages.map(([label, url]) => `- [${label}](${url})`)),
     section("## Open source", openSource.map((p) => `- [${p.title}](${p.link}): ${p.desc.en}`)),
     section("## Live sites", liveSites.map((w) => `- [${w.name.en}](${w.href}): ${w.desc.en}`)),
@@ -195,6 +197,7 @@ function buildLlmsFullTxt(): string {
     section("## Websites shipped", [websites.map(websiteBlock).join("\n\n")]),
     section("## Films rendered from code", films.map(filmLine)),
     section("## Timeline", releases.map((r) => `- ${r.ver} (${r.when.en}): ${r.title.en}. ${r.body.en}`)),
+    section("## Services", services.map((x) => `- ${x.title.en}${x.price ? `, from $${x.price}` : ""}: ${x.text.en} ${x.get.map((g) => g.en).join(". ")}.`)),
     section("## How I work", principles.map((p) => `- ${p.h.en}: ${p.p.en}`)),
     section("## Stack", [stackTags.join(", ")]),
 

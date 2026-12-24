@@ -304,15 +304,15 @@ Live: https://shulgin.is-a.dev/store/agents/
 
 ## Films rendered from code
 
-- **Evidence over Claims** (eval, micro1 hackathon, 237 s) - An eval built for the micro1 Eval Hackathon: a pipeline run says COMPLETE, the logs show which tasks failed. Seven 2026 models got every item right; Llama-3.1-8B and Gemma-3-4B scored 2 and 3 %. AI voice-over. https://youtu.be/skbXoKAj4jg
-- **A website, end to end** (service, 13 s) - Three pieces of work, how an order runs, and what the client keeps. Each piece is labelled on screen: the first two are our own reference builds, the third one runs for a real client. https://shulgin.is-a.dev/films/web-turnkey.mp4
 - **Serzhantovo Horse Yard** (client work, 17 s) - A film about the place and the site built for it. The client's own photographs; opening hours and wording checked against the live page, including the rules for approaching the horses. https://shulgin.is-a.dev/films/serzhantovo.mp4
+- **A website, end to end** (service, 13 s) - Three pieces of work, how an order runs, and what the client keeps. Each piece is labelled on screen: the first two are our own reference builds, the third one runs for a real client. https://shulgin.is-a.dev/films/web-turnkey.mp4
+- **Content Factory** (service, 40 s) - A full day of the factory: one topic in the morning, five posts on a schedule by the evening. The interface on screen was drawn for the film rather than screenshotted, so it stays readable at any width. https://shulgin.is-a.dev/films/cf-factory.mp4
+- **Qwerty Switcher** (product, 32 s) - A promo for the macOS layout switcher. A line typed in the wrong layout, the select-delete-switch-retype ritual, and the app doing it for you. Built by the pipeline: seven frames, each on its own blueprint, cut to the phrases of the track. https://shulgin.is-a.dev/films/qwerty.mp4
 - **VPN 25** (our own build, 15 s) - A service we built and run: registration, an account area, the key, renewal. The film shows the work rather than selling a subscription, so it carries no prices. Screens captured from the live site. https://shulgin.is-a.dev/films/vpn25.mp4
 - **Agent Graph Inspector** (tool, open source, 15 s) - One real 25-agent run taken apart: 392 seconds if you add every agent up, 85 on the wall clock. Every number comes from the live demo. https://shulgin.is-a.dev/films/agi.mp4
-- **Open source** (repositories, 13 s) - An index of the public repositories: 32 of our own, 33 stars, 25 under MIT. Two public forks are excluded from the count, and the licence split is shown as it is. https://shulgin.is-a.dev/films/opensource.mp4
-- **Qwerty Switcher** (product, 32 s) - A promo for the macOS layout switcher. A line typed in the wrong layout, the select-delete-switch-retype ritual, and the app doing it for you. Built by the pipeline: seven frames, each on its own blueprint, cut to the phrases of the track. https://shulgin.is-a.dev/films/qwerty.mp4
 - **Kadr** (engine, open source, 34 s) - A clip about the engine that renders every other one here: HTML, CSS and a paused timeline captured frame by frame into MP4. Built end to end on the upstream pipeline: six frames, six parallel workers, assembly and frame checks by machine. https://shulgin.is-a.dev/films/kadr.mp4
-- **Content Factory** (service, 40 s) - A full day of the factory: one topic in the morning, five posts on a schedule by the evening. The interface on screen was drawn for the film rather than screenshotted, so it stays readable at any width. https://shulgin.is-a.dev/films/cf-factory.mp4
+- **Open source** (repositories, 13 s) - An index of the public repositories: 32 of our own, 33 stars, 25 under MIT. Two public forks are excluded from the count, and the licence split is shown as it is. https://shulgin.is-a.dev/films/opensource.mp4
+- **Evidence over Claims** (eval, micro1 hackathon, 237 s) - An eval built for the micro1 Eval Hackathon: a pipeline run says COMPLETE, the logs show which tasks failed. Seven 2026 models got every item right; Llama-3.1-8B and Gemma-3-4B scored 2 and 3 %. AI voice-over. https://youtu.be/skbXoKAj4jg
 
 ## Timeline
 
@@ -333,12 +333,23 @@ Live: https://shulgin.is-a.dev/store/agents/
 - v2026.04 (April 2026): Trading infra: zero-downtime protocol migration. Moved the entire series of trading bots to a new protocol format. Byte-for-byte verification against the reference, a smoke test on every bot before rollout, zero missed trading days.
 - v2026.03 (March 2026): Rust executor - 13x speed-up. Rewrote the order hot path in Rust. Submission dropped from 290-596 ms to 18-41 ms, a 13x gain. Python stayed as the orchestrator, Rust as the hot path.
 
+## Services
+
+- A website you edit yourself, from $79: Visitors see fresh prices and leave a request on the spot. It arrives in your Telegram. A look designed for your business. Sign in with a code from email, no password to remember. The code, the domain and the access stay with you.
+- A bot that takes requests, from $119: Lives in Telegram or another messenger. Asks the client what they need, books a time and hands you a finished request. Questions, booking, a reminder the day before. Broadcasts with consent and an opt-out button. Connection lost? It sends the message again by itself.
+- No request gets lost, from $89: The site, the bot, email and spreadsheets put clients into your CRM on their own. No more copying by hand. A direct link: no middleman charging per operation. The whole chat is in the client's card. How many came and from where, in Telegram.
+- Keeps watch and tells you what matters, from $79: On a schedule the program checks sites, prices or news and sends you only what has changed. A spreadsheet, a file or a message, whichever suits you. Something important happened? It writes right away. Uses public sources only.
+- Posts go out without you, from $250: The program finds a topic, writes in your voice, makes a cover and publishes on schedule. A separate text for every platform. Weak posts are rejected before they go out. You can stop any post in advance.
+- I fix what the AI has built, from $119: Did Cursor, Lovable or Bolt get it to “almost works”? I close the holes, fix the bugs and launch it. A review first: what to save, what is easier to redo. I check sign-in, forms and secret keys. A list of fixes in clear words.
+- A site people want to show a friend: The page answers every move: it sinks, burns from a match or grows into a town of keycaps. The scene and its characters are made for you. Opens fast, on a phone too. Behind the beauty it is clear what you sell.
+- A film about your business, no shooting: Your photos and a couple of paragraphs are enough. I take care of the script, the frames and the editing. For your site, social media and client meetings. Price changed? I edit one line, not the whole film. In English, in Russian or both.
+
 ## How I work
 
-- Agree on done first: Before I write code we agree on what done means: what goes in, what comes out, the limits and how we check it.
-- I hand over what works: A task is done when the software runs on your side: it holds the load, a restart and a dropped connection.
-- I measure: When something feels slow, I take the numbers first. If the numbers do not improve, there is no reason to rework it.
-- Everything stays with you: You get the code, the access and a short guide: what runs where, how to restart it and what each alert means.
+- You say what gets in the way: In your own words or as a voice message. No specification needed.
+- Within a day I name the price and the date: In writing, before any work starts. If a ready-made service is cheaper, I will say so.
+- You try a working version: On your data, not in a picture. You say what to change while changes are easy.
+- I launch it and hand everything over: The code, the access and the domain are yours, with a short guide and a receipt. For another month I update texts, photos and prices at no extra cost.
 
 ## Stack
 

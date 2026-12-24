@@ -1,10 +1,12 @@
 import { useRef } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { features, home, type Feature } from "../data/home";
+import { services } from "../data/services";
 import { subsystems } from "../data/flagship";
 import { formalItems } from "../data/formalMath";
 import { useView, Two } from "../lib/view";
 import { useHashOpen } from "../lib/useHashOpen";
+import { useOrder } from "../lib/orderForm";
 import { Art } from "./Art";
 import { ViewSwitch } from "./ViewSwitch";
 
@@ -68,6 +70,8 @@ function HoldToFlood() {
 function Cell({ f }: { f: Feature }) {
   const { lang } = useI18n();
   const { view } = useView();
+  const { ask } = useOrder();
+  const want = services.find((s) => s.id === f.want);
   const blank = f.link?.blank ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
     <article className={`cell ${f.wide ? "wide" : ""}`} data-tone={f.tone} id={f.id}>
@@ -78,9 +82,10 @@ function Cell({ f }: { f: Feature }) {
         {f.quote && (
           <figure className="said"><blockquote>{f.quote[lang]}</blockquote><figcaption>{f.by?.[lang]}</figcaption></figure>
         )}
-        {(f.link || f.code) && (
+        {(f.link || f.code || want) && (
           <p className="cell-links">
             {f.link && <a className="key" href={f.link.href[lang]} {...blank} data-cta={f.link.cta}>{f.link.text[lang]}</a>}
+            {want && <button type="button" className={`key ${f.link ? "ghosted" : ""}`} onClick={() => ask(want.ask[lang])} data-cta={`want-${f.id}`}>{home.want[lang]}</button>}
             {f.art === "flood" && <HoldToFlood />}
             {f.code && view === "eng" && <a className="plainlink" href={f.code} target="_blank" rel="noopener noreferrer" data-cta={`${f.link?.cta}-code`}>{lang === "ru" ? "Код на GitHub" : "Code on GitHub"}</a>}
           </p>
@@ -98,6 +103,7 @@ function Cell({ f }: { f: Feature }) {
 
 export function Features() {
   const { lang } = useI18n();
+  const { ask } = useOrder();
   return (
     <section id="works" className="works">
       <div className="works-head">
@@ -106,7 +112,7 @@ export function Features() {
       </div>
       <div className="works-bar">
         <ViewSwitch />
-        <a className="key key-main" href={`/hire/?lang=${lang}`} data-cta="sticky-hire">{home.discuss[lang]}</a>
+        <button type="button" className="key key-main" onClick={() => ask("")} data-cta="sticky-hire">{home.discuss[lang]}</button>
       </div>
       {/* old outside links: #websites and #quotes land on the client sites */}
       <span id="websites" className="anchor" /><span id="quotes" className="anchor" />

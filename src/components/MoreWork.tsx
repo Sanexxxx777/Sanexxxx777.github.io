@@ -65,7 +65,7 @@ export function MoreWork() {
             {rows[g].map((r, i) => <div key={r.dom} hidden={i >= LIMIT[g] && !isOpen(g)}><Item r={r} /></div>)}
             {rows[g].length > LIMIT[g] && (
               <button type="button" className="key rows-toggle" aria-expanded={isOpen(g)} onClick={() => toggle(g)} data-cta={`works-more-${g}`}>
-                {isOpen(g) ? home.less[lang] : `${home.all[lang]} ${rows[g].length - LIMIT[g]}${lang === "en" ? " more" : ""}`}
+                {isOpen(g) ? home.less[lang] : lang === "ru" ? `${LIMIT[g] ? home.all.ru : "Показать"} ${rows[g].length - LIMIT[g]}` : `${home.all.en} ${rows[g].length - LIMIT[g]}${LIMIT[g] ? " more" : ""}`}
               </button>
             )}
           </div>

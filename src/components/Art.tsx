@@ -49,8 +49,8 @@ function Speed() {
       {rows.map((r) => (
         <div className={`speed-row ${r.cls}`} key={r.cls}>
           <span className="speed-k">{r.k}</span>
-          <span className="speed-track"><i style={{ left: `${r.from / 6}%`, width: `${(r.to - r.from) / 6}%` }} /></span>
-          <span className="speed-v">{r.from}–{r.to}</span>
+          <span className="speed-track"><i style={{ left: `${r.from / 6}%`, width: `${(r.to - r.from) / 6}%` }} />
+            <span className="speed-v" style={r.cls === "now" ? { left: `${r.to / 6 + 2}%` } : { right: `${102 - r.from / 6}%` }}>{r.from}–{r.to}</span></span>
         </div>
       ))}
       <p className="speed-src">{ru ? "Собственные замеры на своих серверах, март 2026" : "My own measurements on my own servers, March 2026"}</p>
@@ -94,7 +94,8 @@ theorem erdos_1084.variants.upper_d1 :
 
 /* the clip is not requested until the reader comes near, and plays only while it is on screen; under reduced motion it stays a still picture with controls */
 function FloodArt() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const file = lang === "ru" ? "/flood/flood-ru" : "/flood/flood";     // the page in the clip speaks the reader's language
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -105,18 +106,46 @@ function FloodArt() {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.4 });
     io.observe(v);
     return () => { near.disconnect(); io.disconnect(); };
-  }, []);
+  }, [file]);
   return (
     <div className="art flood-art">
-      <video ref={ref} muted loop playsInline preload="none" aria-label={t.flood_alt}>
-        <source src="/flood/flood.webm" type="video/webm" /><source src="/flood/flood.mp4" type="video/mp4" />
+      <video ref={ref} key={file} muted loop playsInline preload="none" aria-label={t.flood_alt}>
+        <source src={`${file}.webm`} type="video/webm" /><source src={`${file}.mp4`} type="video/mp4" />
       </video>
+    </div>
+  );
+}
+
+/* one request from the first message to the card the manager opens; the client is invented and the caption says so */
+function ChatArt() {
+  const { lang } = useI18n();
+  const [ref, seen] = useSeen<HTMLDivElement>();
+  const ru = lang === "ru";
+  const talk = ru
+    ? ["Хочу к морю в феврале", "Сколько вас и на сколько дней?", "Двое, на 10. Бюджет 200 тысяч", "Передал менеджеру. Напишет утром."]
+    : ["Somewhere warm in February", "How many people, how many days?", "Two of us, 10 days, around $2,000", "Passed to a manager. They write in the morning."];
+  const card = ru
+    ? [["Клиент", "Марина"], ["Куда", "к морю"], ["Когда", "февраль, 10 дней"], ["Кто", "2 человека"], ["Бюджет", "200 000 ₽"]]
+    : [["Client", "Marina"], ["Where", "somewhere warm"], ["When", "February, 10 days"], ["Who", "2 people"], ["Budget", "$2,000"]];
+  return (
+    <div ref={ref} className="art chat-art" data-seen={seen}>
+      <div className="talk">
+        <p className="talk-time">23:48</p>
+        {talk.map((m, i) => <p key={m} className={`bub ${i % 2 ? "it" : "me"}`} style={{ "--i": i } as React.CSSProperties}>{m}</p>)}
+      </div>
+      <img className="talk-ghost" src="/scene/keys/2.webp" width={840} height={1029} alt="" loading="lazy" decoding="async" />
+      <dl className="crm">
+        <div className="crm-h"><dt>{ru ? "Новая заявка" : "New request"}</dt><dd>amoCRM</dd></div>
+        {card.map(([k, v], i) => <div key={k} style={{ "--i": i } as React.CSSProperties}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <p className="talk-src">{ru ? "Так выглядит путь заявки. Клиент выдуман." : "The path of one request. The client is invented."}</p>
     </div>
   );
 }
 
 export function Art({ f }: { f: Feature }) {
   const { lang } = useI18n();
+  if (f.art === "chat") return <ChatArt />;
   if (f.art === "keys") return <Keys />;
   if (f.art === "speed") return <Speed />;
   if (f.art === "math") return <MathArt />;

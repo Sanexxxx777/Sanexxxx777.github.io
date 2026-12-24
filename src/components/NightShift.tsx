@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { home } from "../data/home";
-import { liveSystems } from "../data/live";
+import { NightGame } from "./NightGame";
 
 /* One flight driven by the scroll: the day of the first screen turns into night, the camera goes down into a single
    keycap house and stops inside, where the ghosts work. It is a zoom through three registered stills, no video frames:
@@ -21,6 +21,8 @@ export function NightShift() {
   const sec = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const dawn = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState<"night" | "morning">("night");
 
   useEffect(() => {
     const el = sec.current, cv = canvas.current, vid = video.current;
@@ -36,8 +38,9 @@ export function NightShift() {
     const size = () => {
       sw = cv.clientWidth; sh = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2, 2400 / sw);
       cv.width = Math.round(sw * dpr); cv.height = Math.round(sh * dpr); side.width = cv.width; side.height = cv.height;
-      const e = end(); Object.assign(vid.style, { left: ROOM.x * e.k + e.x + "px", top: ROOM.y * e.k + e.y + "px", width: ROOM.w * e.k + "px", height: ROOM.h * e.k + "px" });
-      vid.dataset.edge = sw < 820 ? "bottom" : sh > ROOM.h * e.k + 2 ? "top" : "";
+      const e = end(); const box = { left: ROOM.x * e.k + e.x + "px", top: ROOM.y * e.k + e.y + "px", width: ROOM.w * e.k + "px", height: ROOM.h * e.k + "px" };
+      Object.assign(vid.style, box); const am = dawn.current?.querySelector("img"); if (am) Object.assign(am.style, box);
+      el.dataset.edge = sw < 820 ? "bottom" : sh > ROOM.h * e.k + 2 ? "top" : "";
       p = -1;
     };
     /* start: the whole country. end: the room, its dark wall on the left for the text (on a phone the text goes under it) */
@@ -92,7 +95,6 @@ export function NightShift() {
       ctx.globalAlpha = 1;
       el.style.setProperty("--shade", String(ramp(q, 0.1, 0.2) * (sw < 820 ? 1 - inside : 1)));
       el.dataset.step = q < 0.108 ? "1" : q < 0.29 ? "0" : q < 0.47 ? "2" : q < 0.74 ? "0" : "3";
-      el.style.setProperty("--lit", String(Math.max(0, Math.floor((q - 0.76) / 0.02))));
       const live = q > 0.775;
       if (live !== (vid.dataset.on === "true")) {
         vid.dataset.on = String(live);
@@ -126,22 +128,38 @@ export function NightShift() {
     return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("scroll", wake); };
   }, []);
 
+  /* a letter flies from the key into the room: the point is the start of the conveyor in the picture */
+  const fly = useCallback((from: HTMLElement) => {
+    const vid = video.current, stageEl = vid?.parentElement;
+    if (!vid || !stageEl || sec.current?.dataset.live !== "true") return;
+    const s = stageEl.getBoundingClientRect(), v = vid.getBoundingClientRect(), b = from.getBoundingClientRect();
+    const x0 = b.left - s.left + b.width / 2, y0 = b.top - s.top, x1 = v.left - s.left + v.width * 0.662, y1 = v.top - s.top + v.height * 0.79, k = v.width / 1440;
+    const e = document.createElement("i");
+    e.className = "letter"; stageEl.append(e);
+    const at = (x: number, y: number, sc: number, r: number) => `translate(${x}px, ${y}px) scale(${sc}) rotate(${r}deg)`;
+    e.animate([
+      { transform: at(x0, y0, 0.4, 0), opacity: 0 },
+      { transform: at(x0 + (x1 - x0) * 0.2, y0 - 70, 1, -14), opacity: 1, offset: 0.22, easing: "cubic-bezier(0.4, 0, 0.6, 1)" },
+      { transform: at(x0 + (x1 - x0) * 0.72, Math.min(y0, y1) - 120, 0.95, 12), opacity: 1, offset: 0.66, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)" },
+      { transform: at(x1, y1, Math.max(0.5, 0.9 * k), -6), opacity: 1, offset: 0.93 },
+      { transform: at(x1, y1, Math.max(0.5, 0.9 * k), -6), opacity: 0 },
+    ], { duration: 1150, easing: "ease-out" }).finished.finally(() => e.remove());
+  }, []);
+
   return (
-    <section id="night" className="shift" ref={sec} aria-labelledby="night-h">
+    <section id="night" className="shift" ref={sec} data-stage={stage} aria-labelledby="night-h">
       <div className="shift-stage">
         <picture><source media="(max-width: 820px)" srcSet="/scene/room-m.webp" /><img className="shift-still" src="/scene/room.webp" alt="" loading="lazy" decoding="async" /></picture>
         <canvas ref={canvas} aria-hidden="true" />
         <video ref={video} muted loop playsInline preload="none" aria-hidden="true" />
+        <div className="shift-dawn" ref={dawn} aria-hidden="true">
+          {/* always in the page: its place is set together with the video, the file itself is asked for near the section */}
+          <img srcSet="/scene/room-am-m.webp 1300w, /scene/room-am.webp 2000w" sizes="(max-width: 820px) 1200px, 100vw" alt="" loading="lazy" decoding="async" />
+        </div>
         <div className="shift-shade" aria-hidden="true" />
         <p className="shift-line" data-n="1">{home.night_1[lang]}</p>
         <p className="shift-line" data-n="2">{home.night_2[lang]}</p>
-        <div className="shift-end">
-          <h2 id="night-h">{home.night_h[lang]}</h2>
-          <p>{home.night_p[lang]}</p>
-          <ul>
-            {liveSystems.map((s, i) => <li key={s.id} style={{ "--n": i } as React.CSSProperties}><a href={s.anchor}>{s.name[lang]}</a></li>)}
-          </ul>
-        </div>
+        <NightGame onStage={setStage} fly={fly} />
       </div>
     </section>
   );

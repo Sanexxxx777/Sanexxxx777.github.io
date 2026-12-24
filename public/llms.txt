@@ -19,6 +19,17 @@ I build websites, bots and software for businesses. AI and backend engineer: 12 
 - [AE Evolutionary search](https://github.com/Sanexxxx777/erdos-openevolve): OpenEvolve (the open-source AlphaEvolve) on the Erdos minimum-overlap: from a weak start to the numerical SOTA bound in ~10 iterations, on two independent backends. (public)
 - [CB Computational bounds](https://github.com/Sanexxxx777/erdos-computational-bounds): Problem 385: sieve to 10^12, beyond the published checks in OEIS (10^8) and on the problem forum (10^11), with both known exceptions rediscovered by direct search. Problem 273: no covering with moduli p-1<=57, the LRAT certificate checked by the formally verified cake_lpr checker. Terence Tao called the 385 computation "genuine and well-cross-checked". (public)
 
+## Services
+
+- A website you edit yourself, from $79: Visitors see fresh prices and leave a request on the spot. It arrives in your Telegram.
+- A bot that takes requests, from $119: Lives in Telegram or another messenger. Asks the client what they need, books a time and hands you a finished request.
+- No request gets lost, from $89: The site, the bot, email and spreadsheets put clients into your CRM on their own. No more copying by hand.
+- Keeps watch and tells you what matters, from $79: On a schedule the program checks sites, prices or news and sends you only what has changed.
+- Posts go out without you, from $250: The program finds a topic, writes in your voice, makes a cover and publishes on schedule.
+- I fix what the AI has built, from $119: Did Cursor, Lovable or Bolt get it to “almost works”? I close the holes, fix the bugs and launch it.
+- A site people want to show a friend: The page answers every move: it sinks, burns from a match or grows into a town of keycaps.
+- A film about your business, no shooting: Your photos and a couple of paragraphs are enough. I take care of the script, the frames and the editing.
+
 ## Pages
 
 - [Home](https://shulgin.is-a.dev/)

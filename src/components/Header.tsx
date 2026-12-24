@@ -23,6 +23,7 @@ export function Header() {
   const go = (id: string) => { setOpen(false); scrollToId(id); };
   const items = (
     <>
+      <button type="button" onClick={() => go("services")} data-cta="nav-services">{t.nav.services}</button>
       <button type="button" onClick={() => go("works")} data-cta="nav-works">{t.nav.works}</button>
       <a href={proofHref(lang)} data-cta="nav-proof">{t.nav.proof}</a>
       <a href={`/cv/?lang=${lang}`} data-cta="nav-cv">{t.nav.cv}</a>

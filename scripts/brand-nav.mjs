@@ -17,6 +17,7 @@ const dist = join(root, "dist");
 
 const TABS = [
   { id: "home", ru: "Главная", en: "Home", href: { ru: "/ru/", en: "/" } },
+  { id: "services", ru: "Услуги", en: "Services", href: { ru: "/ru/#services", en: "/#services" } },
   { id: "works", ru: "Работы", en: "Work", href: { ru: "/ru/#works", en: "/#works" } },
   { id: "proof", ru: "Открытый код", en: "Open source", href: { ru: "/ru/proof/", en: "/proof/" } },
   { id: "cv", ru: "Резюме", en: "CV", href: { ru: "/cv/?lang=ru", en: "/cv/?lang=en" } },

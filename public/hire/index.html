@@ -59,9 +59,10 @@
   .cases{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
   .case{display:flex;flex-direction:column;min-width:0;border:0;background:var(--card);border-radius:14px;overflow:hidden}
   .case-shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:var(--bg)}
-  .case-fig{display:flex;align-items:baseline;gap:0.75rem;aspect-ratio:16/10;padding:1rem 1.5rem;background:#dbe1e8;flex-wrap:wrap;align-content:center}
-  .case-fig b{font-family:var(--f-display);font-size:4.5rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-  .case-fig span{font-size:0.94rem;color:var(--dim)}
+  .case-fig{position:relative;aspect-ratio:16/10;background:#8fc3ea;overflow:hidden}
+  .case-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .case-fig b{position:absolute;left:1.1rem;top:0.9rem;font-family:var(--f-display);font-size:3rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .case-fig span{position:absolute;left:1.15rem;top:4rem;max-width:8em;line-height:1.2;font-size:0.94rem;color:var(--ink)}
   .case-body{display:flex;flex-direction:column;flex:1;padding:1.25rem 1.5rem 1.5rem;min-width:0}
   .case h3{font-size:1.2rem;margin-bottom:0.25rem}
   .case .dom{font-size:0.94rem;color:var(--dim);margin-bottom:0.75rem}
@@ -242,7 +243,7 @@
       </article>
 
       <article class="case">
-        <div class="case-fig" aria-hidden="true"><b>600</b><span data-ru>человек в боте MAX</span><span data-en>people in the MAX bot</span></div>
+        <div class="case-fig" aria-hidden="true"><img src="/hire/key2.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><b>600</b><span data-ru>человек в боте MAX</span><span data-en>people in the MAX bot</span></div>
         <div class="case-body">
           <h3><span data-ru>Боты для турагентства</span><span data-en>Bots for a travel agency</span></h3>
           <p class="dom"><span data-ru>Telegram и MAX · сдан заказчику</span><span data-en>Telegram and MAX · handed over</span></p>
@@ -254,7 +255,7 @@
       </article>
 
       <article class="case">
-        <div class="case-fig" aria-hidden="true"><b>5</b><span data-ru>площадок из одной темы</span><span data-en>platforms from one topic</span></div>
+        <div class="case-fig" aria-hidden="true"><img src="/hire/key5.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><b>5</b><span data-ru>площадок из одной темы</span><span data-en>platforms from one topic</span></div>
         <div class="case-body">
           <h3><span data-ru>Контент-завод</span><span data-en>Content factory</span></h3>
           <p class="dom"><span data-ru>моя собственная система</span><span data-en>my own system</span></p>
@@ -296,63 +297,63 @@
     <ul class="pkgs">
       <li class="pkg">
         <div>
-          <h3>Telegram Bot</h3>
-          <p><span data-ru>Бот под ключ: логика диалога, уведомления, деплой. Код принадлежит вам.</span><span data-en>A turnkey bot: conversation logic, notifications, deploy. The code is yours.</span></p>
+          <h3><span data-ru>Бот для Telegram</span><span data-en>Telegram Bot</span></h3>
+          <p><span data-ru>Придумываю разговор, настраиваю уведомления и запускаю. Код принадлежит вам.</span><span data-en>A turnkey bot: conversation logic, notifications, deploy. The code is yours.</span></p>
         </div>
         <div class="pkg-side">
           <span class="pkg-price"><span data-ru>от $119</span><span data-en>from $119</span></span>
-          <button type="button" class="btn btn--ghost pick" data-name-ru="Telegram Bot" data-name-en="Telegram Bot" data-price="119" data-cta="hire-pkg-tgbot"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+          <button type="button" class="btn btn--ghost pick" data-name-ru="Бот для Telegram" data-name-en="Telegram Bot" data-price="119" data-cta="hire-pkg-tgbot"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
         </div>
       </li>
       <li class="pkg">
         <div>
-          <h3>Workflow Automation</h3>
-          <p><span data-ru>Один ручной процесс становится проверяемым pipeline: данные, очистка, LLM, результат в Telegram, отчёт или таблицу.</span><span data-en>One manual process becomes a testable pipeline: data, cleanup, an LLM, a result in Telegram, a report or a spreadsheet.</span></p>
+          <h3><span data-ru>Автоматизация процесса</span><span data-en>Workflow Automation</span></h3>
+          <p><span data-ru>Один ручной процесс становится понятной цепочкой: данные, очистка, нейросеть, результат в Telegram, отчёт или таблицу.</span><span data-en>One manual process becomes a testable pipeline: data, cleanup, an LLM, a result in Telegram, a report or a spreadsheet.</span></p>
         </div>
         <div class="pkg-side">
           <span class="pkg-price"><span data-ru>от $89</span><span data-en>from $89</span></span>
-          <button type="button" class="btn btn--ghost pick" data-name-ru="Workflow Automation" data-name-en="Workflow Automation" data-price="89" data-cta="hire-pkg-automation"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+          <button type="button" class="btn btn--ghost pick" data-name-ru="Автоматизация процесса" data-name-en="Workflow Automation" data-price="89" data-cta="hire-pkg-automation"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
         </div>
       </li>
       <li class="pkg">
         <div>
-          <h3>AI Chat Widget</h3>
+          <h3><span data-ru>Чат с ИИ для сайта</span><span data-en>AI Chat Widget</span></h3>
           <p><span data-ru>Чат-виджет по вашим материалам: отвечает по делу, сложное передаёт человеку.</span><span data-en>A chat widget trained on your materials: answers on point, hands off hard questions to a human.</span></p>
         </div>
         <div class="pkg-side">
           <span class="pkg-price"><span data-ru>от $89</span><span data-en>from $89</span></span>
-          <button type="button" class="btn btn--ghost pick" data-name-ru="AI Chat Widget" data-name-en="AI Chat Widget" data-price="89" data-cta="hire-pkg-ai-widget"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+          <button type="button" class="btn btn--ghost pick" data-name-ru="Чат с ИИ для сайта" data-name-en="AI Chat Widget" data-price="89" data-cta="hire-pkg-ai-widget"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
         </div>
       </li>
       <li class="pkg">
         <div>
-          <h3>Vibe Code Rescue</h3>
-          <p><span data-ru>Проект из Cursor, Lovable или Bolt доводится до продакшна: секреты, авторизация, ошибки, деплой. <a href="/store/case-audit/" data-href-ru="/store/case-audit/" data-href-en="/store/case-audit/en/" data-cta="hire-pkg-rescue-sample">Образец отчёта</a></span><span data-en>A project from Cursor, Lovable or Bolt taken to production: secrets, auth, errors, deploy. <a href="/store/case-audit/en/" data-href-ru="/store/case-audit/" data-href-en="/store/case-audit/en/" data-cta="hire-pkg-rescue-sample">Sample report</a></span></p>
+          <h3><span data-ru>Починка проекта из нейросети</span><span data-en>Vibe Code Rescue</span></h3>
+          <p><span data-ru>Довожу проект из Cursor, Lovable или Bolt до рабочего состояния: прячу ключи, чиню вход и ошибки, запускаю. <a href="/store/case-audit/" data-href-ru="/store/case-audit/" data-href-en="/store/case-audit/en/" data-cta="hire-pkg-rescue-sample">Образец отчёта</a></span><span data-en>A project from Cursor, Lovable or Bolt taken to production: secrets, auth, errors, deploy. <a href="/store/case-audit/en/" data-href-ru="/store/case-audit/" data-href-en="/store/case-audit/en/" data-cta="hire-pkg-rescue-sample">Sample report</a></span></p>
         </div>
         <div class="pkg-side">
           <span class="pkg-price"><span data-ru>от $119</span><span data-en>from $119</span></span>
-          <button type="button" class="btn btn--ghost pick" data-name-ru="Vibe Code Rescue" data-name-en="Vibe Code Rescue" data-price="119" data-cta="hire-pkg-rescue"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+          <button type="button" class="btn btn--ghost pick" data-name-ru="Починка проекта из нейросети" data-name-en="Vibe Code Rescue" data-price="119" data-cta="hire-pkg-rescue"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
         </div>
       </li>
       <li class="pkg">
         <div>
-          <h3>Landing Page</h3>
-          <p><span data-ru>Оффер, структура, визуальный язык, адаптив, деплой. Демо: </span><span data-en>Offer, structure, visual language, responsive layout, deploy. Demo: </span><a href="https://shulgin.is-a.dev/kratno-landing-demo" target="_blank" rel="noopener" data-cta="hire-pkg-landing-kratno">Kratno</a> <a href="https://shulgin.is-a.dev/signal-studio-landing-demo" target="_blank" rel="noopener" data-cta="hire-pkg-landing-signal">Signal Studio</a></p>
+          <h3><span data-ru>Одностраничный сайт</span><span data-en>Landing Page</span></h3>
+          <p><span data-ru>Предложение, структура, внешний вид, версия для телефона, запуск. Примеры: </span><span data-en>Offer, structure, visual language, responsive layout, deploy. Demo: </span><a href="https://shulgin.is-a.dev/kratno-landing-demo" target="_blank" rel="noopener" data-cta="hire-pkg-landing-kratno">Kratno</a>, <a href="https://shulgin.is-a.dev/signal-studio-landing-demo" target="_blank" rel="noopener" data-cta="hire-pkg-landing-signal">Signal Studio</a></p>
         </div>
         <div class="pkg-side">
           <span class="pkg-price"><span data-ru>от $79</span><span data-en>from $79</span></span>
           <span class="pkg-term"><span data-ru>2-4 дня</span><span data-en>2-4 days</span></span>
-          <button type="button" class="btn btn--ghost pick" data-name-ru="Landing Page" data-name-en="Landing Page" data-price="79" data-cta="hire-pkg-landing"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+          <button type="button" class="btn btn--ghost pick" data-name-ru="Одностраничный сайт" data-name-en="Landing Page" data-price="79" data-cta="hire-pkg-landing"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
         </div>
       </li>
       <li class="pkg">
         <div>
-          <h3>Data Scraping</h3>
-          <p><span data-ru>Сбор данных по расписанию: скрипт, CSV, таблица или база, алерты при изменениях. Только публичные источники.</span><span data-en>Scheduled data collection: a script, CSV, a spreadsheet or database, alerts on changes. Public sources only.</span></p>
+          <h3><span data-ru>Сбор данных и отчёты</span><span data-en>Data Scraping</span></h3>
+          <p><span data-ru>Программа по расписанию собирает данные в таблицу или базу и пишет, когда что-то изменилось. Только открытые источники.</span><span data-en>Scheduled data collection: a script, CSV, a spreadsheet or database, alerts on changes. Public sources only.</span></p>
         </div>
         <div class="pkg-side">
           <span class="pkg-price"><span data-ru>от $79</span><span data-en>from $79</span></span>
-          <button type="button" class="btn btn--ghost pick" data-name-ru="Data Scraping" data-name-en="Data Scraping" data-price="79" data-cta="hire-pkg-scraping"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+          <button type="button" class="btn btn--ghost pick" data-name-ru="Сбор данных и отчёты" data-name-en="Data Scraping" data-price="79" data-cta="hire-pkg-scraping"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
         </div>
       </li>
     </ul>
@@ -362,13 +363,13 @@
       <ul class="pkgs">
         <li class="pkg">
           <div>
-            <h3><span data-ru>Interactive Mascot</span><span data-en>Interactive Mascot</span></h3>
-            <p><span data-ru>Оживляю персонажа или собираю code-native образ: 4-6 состояний, реакции на интерфейс, mobile, reduced-motion.</span><span data-en>I animate a character or build a code-native one: 4-6 states, interface reactions, mobile, reduced motion.</span></p>
+            <h3><span data-ru>Живой персонаж</span><span data-en>Interactive Mascot</span></h3>
+            <p><span data-ru>Оживляю персонажа или рисую его кодом: 4-6 состояний, реакции на действия посетителя, работает и на телефоне.</span><span data-en>I animate a character or build a code-native one: 4-6 states, interface reactions, mobile, reduced motion.</span></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $49</span><span data-en>from $49</span></span>
             <span class="pkg-term"><span data-ru>2-4 дня</span><span data-en>2-4 days</span></span>
-            <button type="button" class="btn btn--ghost pick" data-name-ru="Interactive Mascot" data-name-en="Interactive Mascot" data-price="49" data-cta="hire-pkg-mascot"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+            <button type="button" class="btn btn--ghost pick" data-name-ru="Живой персонаж" data-name-en="Interactive Mascot" data-price="49" data-cta="hire-pkg-mascot"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
           </div>
         </li>
         <li class="pkg">
@@ -384,72 +385,72 @@
         </li>
         <li class="pkg">
           <div>
-            <h3>Motion Polish</h3>
-            <p><span data-ru>Доводка 5-8 микровзаимодействий на вашем сайте: hover, scroll-reveal, переходы. До и после фиксируется видео.</span><span data-en>Polish for 5-8 micro-interactions on your site: hover, scroll reveals, transitions. Before and after is captured on video.</span></p>
+            <h3><span data-ru>Доводка анимации</span><span data-en>Motion Polish</span></h3>
+            <p><span data-ru>Доводка 5-8 микровзаимодействий на вашем сайте: наведение, появление при прокрутке, переходы. До и после фиксируется видео.</span><span data-en>Polish for 5-8 micro-interactions on your site: hover, scroll reveals, transitions. Before and after is captured on video.</span></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $59</span><span data-en>from $59</span></span>
-            <button type="button" class="btn btn--ghost pick" data-name-ru="Motion Polish" data-name-en="Motion Polish" data-price="59" data-cta="hire-pkg-motion"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+            <button type="button" class="btn btn--ghost pick" data-name-ru="Доводка анимации" data-name-en="Motion Polish" data-price="59" data-cta="hire-pkg-motion"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
           </div>
         </li>
         <li class="pkg">
           <div>
-            <h3>Site Speed</h3>
+            <h3><span data-ru>Ускорение сайта</span><span data-en>Site Speed</span></h3>
             <p><span data-ru>Диагностика Core Web Vitals и топ-фиксы: изображения, шрифты, блокирующий JS. Отчёт Lighthouse до и после.</span><span data-en>Core Web Vitals diagnosis and top fixes: images, fonts, blocking JS. Lighthouse report before and after.</span></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $49</span><span data-en>from $49</span></span>
-            <button type="button" class="btn btn--ghost pick" data-name-ru="Site Speed" data-name-en="Site Speed" data-price="49" data-cta="hire-pkg-speed"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+            <button type="button" class="btn btn--ghost pick" data-name-ru="Ускорение сайта" data-name-en="Site Speed" data-price="49" data-cta="hire-pkg-speed"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
           </div>
         </li>
         <li class="pkg">
           <div>
-            <h3>AI Visibility</h3>
+            <h3><span data-ru>Видимость для ИИ-поиска</span><span data-en>AI Visibility</span></h3>
             <p><span data-ru>llms.txt, JSON-LD, машинный слой и проверка, как сайт видят ChatGPT и Perplexity. Честно: готовность, не гарантия цитирования.</span><span data-en>llms.txt, JSON-LD, a machine-readable layer, and a check of how ChatGPT and Perplexity actually see the site. Honestly: readiness, not a guarantee of citation.</span></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $69</span><span data-en>from $69</span></span>
-            <button type="button" class="btn btn--ghost pick" data-name-ru="AI Visibility" data-name-en="AI Visibility" data-price="69" data-cta="hire-pkg-ai-visibility"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+            <button type="button" class="btn btn--ghost pick" data-name-ru="Видимость для ИИ-поиска" data-name-en="AI Visibility" data-price="69" data-cta="hire-pkg-ai-visibility"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
           </div>
         </li>
         <li class="pkg">
           <div>
-            <h3>Dashboard</h3>
+            <h3><span data-ru>Панель с цифрами</span><span data-en>Dashboard</span></h3>
             <p><span data-ru>Живая панель метрик из ваших источников: 1-2 подключения, 4-6 виджетов, автообновление, доступ по ссылке.</span><span data-en>A live metrics panel from your sources: 1-2 connections, 4-6 widgets, auto-refresh, access by link.</span></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $119</span><span data-en>from $119</span></span>
-            <button type="button" class="btn btn--ghost pick" data-name-ru="Dashboard" data-name-en="Dashboard" data-price="119" data-cta="hire-pkg-dashboard"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+            <button type="button" class="btn btn--ghost pick" data-name-ru="Панель с цифрами" data-name-en="Dashboard" data-price="119" data-cta="hire-pkg-dashboard"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
           </div>
         </li>
         <li class="pkg">
           <div>
-            <h3>VPS Safety</h3>
+            <h3><span data-ru>Защита сервера</span><span data-en>VPS Safety</span></h3>
             <p><span data-ru>SSH, firewall, binding, секреты, бэкапы. Исправления идут с командами, которые доказывают, что конфигурация изменилась.</span><span data-en>SSH, firewall, binding, secrets, backups. Fixes come with commands that prove the configuration actually changed.</span></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $49</span><span data-en>from $49</span></span>
-            <button type="button" class="btn btn--ghost pick" data-name-ru="VPS Safety" data-name-en="VPS Safety" data-price="49" data-cta="hire-pkg-vps"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+            <button type="button" class="btn btn--ghost pick" data-name-ru="Защита сервера" data-name-en="VPS Safety" data-price="49" data-cta="hire-pkg-vps"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
           </div>
         </li>
         <li class="pkg">
           <div>
-            <h3>Agent Harness</h3>
+            <h3><span data-ru>Контур для ИИ-агента</span><span data-en>Agent Harness</span></h3>
             <p><span data-ru>Агент уже пишет вам код, но забывает контекст и ломает лишнее. Ставлю контур: правила, память, гейты на необратимое, проверяемая сдача. </span><span data-en>The agent already writes your code, but forgets context and breaks things nobody asked it to touch. I set up the harness: project rules, memory, gates on irreversible actions, verifiable handoff. </span><a href="/store/agents/" data-cta="hire-pkg-agents-page"><span data-ru>Подробнее</span><span data-en>Details</span></a></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $290</span><span data-en>from $290</span></span>
-            <button type="button" class="btn btn--ghost pick" data-name-ru="Agent Harness" data-name-en="Agent Harness" data-price="290" data-cta="hire-pkg-agents"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+            <button type="button" class="btn btn--ghost pick" data-name-ru="Контур для ИИ-агента" data-name-en="Agent Harness" data-price="290" data-cta="hire-pkg-agents"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
           </div>
         </li>
         <li class="pkg">
           <div>
-            <h3>Content Factory</h3>
+            <h3><span data-ru>Контент-завод</span><span data-en>Content Factory</span></h3>
             <p><span data-ru>Персональный контент-завод: одна тема утром, посты на 5 площадках вечером. </span><span data-en>A personal content factory: one topic in the morning, posts on 5 platforms by evening. </span><a href="/store/factory/" data-href-ru="/store/factory/" data-href-en="/store/factory/en/" data-cta="hire-pkg-factory-page"><span data-ru>Подробнее</span><span data-en>Details</span></a></p>
           </div>
           <div class="pkg-side">
             <span class="pkg-price"><span data-ru>от $250</span><span data-en>from $250</span></span>
-            <button type="button" class="btn btn--ghost pick" data-name-ru="Content Factory" data-name-en="Content Factory" data-price="250" data-cta="hire-pkg-factory"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
+            <button type="button" class="btn btn--ghost pick" data-name-ru="Контент-завод" data-name-en="Content Factory" data-price="250" data-cta="hire-pkg-factory"><span data-ru>Выбрать</span><span data-en>Pick</span></button>
           </div>
         </li>
       </ul>

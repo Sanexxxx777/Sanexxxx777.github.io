@@ -9,7 +9,7 @@ export const UI = {
   ru: {
     /* header: only what a visitor needs to get around; lab/proof are pages, not anchors */
     nav: {
-      home: "Главная", works: "Работы", proof: "Открытый код", cv: "Резюме", game: "Игра", method: "Как я работаю", contact: "Связь",
+      home: "Главная", services: "Услуги", works: "Работы", proof: "Открытый код", cv: "Резюме", game: "Игра", method: "Как я работаю", contact: "Связь",
       websites: "Сайты", films: "Ролики", releases: "Хроника",
     },
     nav_hire: "Заказать",
@@ -40,7 +40,7 @@ export const UI = {
 
   en: {
     nav: {
-      home: "Home", works: "Work", proof: "Open source", cv: "CV", game: "Game", method: "How I work", contact: "Contact",
+      home: "Home", services: "Services", works: "Work", proof: "Open source", cv: "CV", game: "Game", method: "How I work", contact: "Contact",
       websites: "Sites", films: "Films", releases: "Timeline",
     },
     nav_hire: "Start a project",
@@ -75,6 +75,7 @@ export const META = {
     desc: "Делаю сайты, ботов и программы для бизнеса. ИИ и бэкенд-инженер: 12 раз принят код в репозиторий Google DeepMind, 7 систем работают без присмотра.",
     ogt: "Александр Шульгин: сайты, боты и программы, которые работают сами",
     ogd: "Работы простыми словами и отдельно для инженеров. 12 раз принят код в репозиторий Google DeepMind, 7 систем работают без присмотра.",
+    alt: "Делаю сайты, ботов и программы, которые работают сами. Александр Шульгин, ИИ и бэкенд-инженер.",
     locale: "ru_RU",
   },
   en: {
