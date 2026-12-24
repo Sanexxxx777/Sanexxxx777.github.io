@@ -155,3 +155,65 @@ def test_home_prices_match_the_order_page(open_page):
     for name, price in (("Landing Page", "$79"), ("Telegram Bot", "$119")):
         assert price in home
         assert any(name in c and f"from {price}" in c for c in cards), f"{name} is no longer {price} on /hire/"
+
+
+@pytest.mark.parametrize("width", [390, 1440])
+def test_the_coral_key_turns_the_day_off_and_on(open_page, width):
+    pg = open_page("/ru/", width=width).page
+    key = pg.locator(".scene-key")
+    assert key.inner_text() == "Выключить день"
+    sky = lambda: pg.evaluate("getComputedStyle(document.querySelector('h1')).color")
+    day = sky()
+    key.click()
+    pg.wait_for_timeout(1800)
+    assert key.get_attribute("aria-pressed") == "true" and key.inner_text() == "Включить день"
+    assert sky() != day, "the headline must stay readable on the night sky"
+    assert pg.evaluate("[...document.querySelectorAll('.scene-night img')].every(i => i.naturalWidth > 0)")
+    key.click()
+    assert key.get_attribute("aria-pressed") == "false"
+
+
+def test_typed_letters_fall_as_keycaps(open_page):
+    pg = open_page("/ru/", width=1440).page
+    pg.wait_for_timeout(3500)
+    caps = lambda: pg.evaluate("[...document.querySelectorAll('.falls .fall:not([data-hello])')].map(e => e.textContent).join('')")
+    assert pg.evaluate("[...document.querySelectorAll('.falls .fall')].map(e => e.textContent).join('')") == "ПРИВЕТ"
+    pg.locator("textarea").first.press_sequentially("бот", delay=40)
+    pg.wait_for_timeout(700)
+    assert caps() == "БОТ", caps()
+    pg.locator("textarea").first.press_sequentially("а" * 60)
+    assert pg.locator(".falls .fall").count() <= 26
+
+
+@pytest.mark.parametrize("width", [390, 1440])
+def test_night_shift_ends_inside_the_house(open_page, width):
+    pg = open_page("/ru/", width=width).page
+    pg.evaluate("window.scrollTo({top: document.querySelector('#night').offsetTop, behavior: 'instant'})")
+    pg.wait_for_timeout(1500)
+    pg.evaluate("window.scrollBy({top: document.querySelector('#night').offsetHeight - innerHeight, behavior: 'instant'})")
+    pg.wait_for_timeout(1500)
+    box = pg.locator("#night h2").bounding_box()
+    assert box and box["y"] >= 0 and box["y"] + box["height"] <= 900, box
+    names = pg.locator("#night li").all_inner_texts()
+    assert len(names) == 7, names
+    lit = pg.evaluate("""() => { const c = document.querySelector('#night canvas'), x = c.getContext('2d');
+        const d = x.getImageData(c.width * 0.2, c.height * 0.2, c.width * 0.6, c.height * 0.6).data; let s = 0;
+        for (let i = 0; i < d.length; i += 400) s += d[i]; return s / (d.length / 400); }""")
+    assert lit > 25, f"the room is not drawn: {lit}"
+
+
+def test_night_shift_without_motion_is_one_still_screen(open_page):
+    pg = open_page("/ru/", reduced=True).page
+    assert pg.evaluate("document.querySelector('#night').offsetHeight / innerHeight") <= 1.3
+    assert pg.locator("#night h2").is_visible()
+    assert pg.evaluate("[...document.querySelectorAll('video')].every(v => v.paused)")
+
+
+@pytest.mark.parametrize("path", ["/", "/ru/"])
+@pytest.mark.parametrize("width", [320, 360, 390, 430, 540, 820, 1024, 1440])
+def test_the_key_label_never_covers_text_or_form(open_page, path, width):
+    pg = open_page(path, width=width, height=900, wait="load").page
+    label, facts, form = (pg.locator(s).bounding_box() for s in (".scene-key span", ".hero-facts", ".composer"))
+    hit = lambda a, b: a["x"] < b["x"] + b["width"] and b["x"] < a["x"] + a["width"] and a["y"] < b["y"] + b["height"] and b["y"] < a["y"] + a["height"]
+    assert not hit(label, facts) and not hit(label, form), (label, facts, form)
+    assert label["x"] >= 0 and label["x"] + label["width"] <= width

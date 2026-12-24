@@ -3,6 +3,7 @@ import { ViewProvider } from "./lib/view";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Features } from "./components/Features";
+import { NightShift } from "./components/NightShift";
 import { MoreWork } from "./components/MoreWork";
 import { FilmStrip } from "./components/FilmStrip";
 import { HowAndNews } from "./components/HowAndNews";
@@ -17,6 +18,7 @@ export default function App() {
         <main>
           <Hero />
           <Features />
+          <NightShift />
           <MoreWork />
           <FilmStrip />
           <HowAndNews />

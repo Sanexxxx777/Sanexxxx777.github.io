@@ -3,12 +3,13 @@ import { useI18n } from "../i18n/I18nContext";
 import { home } from "../data/home";
 import { fixWord } from "../lib/layoutFix";
 import { contactOk, newKey, normContact, sendOrder } from "../lib/order";
+import type { SceneApi } from "./Scene";
 import { HeroGhost, type GhostApi } from "./HeroGhost";
 
 type Fix = { from: string; to: string; at: number };
 type Msg = { text: string; ok?: boolean };
 
-export function Composer() {
+export function Composer({ scene }: { scene: React.RefObject<SceneApi | null> }) {
   const { t, lang } = useI18n();
   const [task, setTask] = useState("");
   const [contact, setContact] = useState("");
@@ -45,6 +46,12 @@ export function Composer() {
     const el = e.target, v = el.value, pos = el.selectionStart;
     const ev = e.nativeEvent as InputEvent;
     key.current = ""; setMsg(null); watch(el);
+    /* a typed letter leaves the field as a keycap and lands in the scene */
+    const ch = v.length === task.length + 1 ? v[pos - 1] : "";
+    if (/[\p{L}\p{N}]/u.test(ch ?? "")) {
+      const r = el.getBoundingClientRect(), n = v.slice(0, pos).split("\n").pop()!.length, per = Math.max(20, el.clientWidth / 11);
+      scene.current?.drop(ch, r.left + ((n % per) / per) * r.width, r.top + 10);
+    }
     /* a finished word: the visitor has just typed a space or Enter after it */
     if (!ev.isComposing && ev.inputType !== "deleteContentBackward" && /\s/.test(v[pos - 1] ?? "") && v.length > task.length) {
       const before = v.slice(0, pos - 1);
@@ -57,6 +64,7 @@ export function Composer() {
         setFix({ from: word, to, at });
         setTask(v.slice(0, at) + to + v.slice(pos - 1));
         ghost.current?.emote("wink");
+        scene.current?.fix(to);
         return;
       }
     }
@@ -100,7 +108,7 @@ export function Composer() {
       const when = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(r.due));
       setMsg({ ok: true, text: lang === "ru" ? `Заявка ${r.id} у меня. Отвечу в ${c} до ${when}.` : `Request ${r.id} received. I will reply to ${c} by ${when}.` });
       key.current = "";
-      ghost.current?.emote("melt");
+      ghost.current?.emote("melt"); scene.current?.cheer();
       return;
     }
     setMsg({ text: r.status === 429 ? h("err_rate") : r.status === 422 ? h("err_contact") : h("err_net") });

@@ -1,5 +1,6 @@
 import { useI18n } from "../i18n/I18nContext";
 import { home } from "../data/home";
+import { useLoop } from "../lib/useLoop";
 
 const LINKS = [
   { lbl: "Telegram", val: "@Aleksandr_NFA", href: "https://t.me/Aleksandr_NFA", cta: "contact-telegram" },
@@ -10,6 +11,7 @@ const LINKS = [
 
 export function Contact() {
   const { lang } = useI18n();
+  const bye = useLoop("/scene/dawn.mp4");
   return (
     <section id="contact" className="contact">
       <h2>{home.contact_h[lang]}</h2>
@@ -22,6 +24,10 @@ export function Contact() {
       <div className="contact-two">
         <div><h3>{home.hire_h[lang]}</h3><p>{home.hire_p[lang]}</p><a className="key" href={`/cv/?lang=${lang}`} data-cta="contact-cv">{home.hire_l[lang]}</a></div>
         <div><h3>{home.price_h[lang]}</h3><p>{home.price_p[lang]}</p><a className="key" href={lang === "ru" ? "/store/prosto/" : "/store/prosto/en/"} data-cta="contact-prosto">{home.price_l[lang]}</a></div>
+      </div>
+      <div className="dawn">
+        <img src="/scene/dawn.webp" alt={lang === "ru" ? "Три призрака на клавишах машут на прощание" : "Three ghosts on keycaps wave goodbye"} loading="lazy" decoding="async" />
+        <video ref={bye} muted loop playsInline preload="none" aria-hidden="true" />
       </div>
     </section>
   );

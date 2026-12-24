@@ -16,14 +16,17 @@
   .n:first-child{background:#ff5a43}
   .n b{display:block;font-weight:640;font-variation-settings:"SHRP" 100;font-size:58px;line-height:1;letter-spacing:-0.03em}
   .n span{display:block;font-size:22px;line-height:1.25;margin-top:10px}
+  /* home cards stand in the scene of the first screen */
+  .scene{background:#8fc3ea url(../public/scene/day.webp) 74% 40%/1500px auto no-repeat}
+  .scene .top{color:#12171f}.scene h1{margin:26px 0 0}.scene .nums{display:none}
 </style></head>
 <body><div class="card" id="c"></div>
 <script>
 const me = "Aleksandr Shulgin", ya = "Александр Шульгин";
 const DM = ["12", "PRs merged into Google DeepMind"], SP = ["×13", "faster order submit"], SYS = ["7", "systems running unattended"];
 const CARDS = {
-  en: [me, "AI and backend engineer", "I build websites, bots<br>and software that run<br>on their own", 88, [DM, SYS, SP]],
-  ru: [ya, "ИИ и бэкенд-инженер", "Делаю сайты, ботов<br>и программы, которые<br>работают сами", 88, [["12", "раз принято в репозиторий Google DeepMind"], ["7", "систем работают без присмотра"], ["×13", "быстрее уходит заявка на биржу"]]],
+  en: [me, "AI and backend engineer", "I build websites, bots<br>and software that run<br>on their own", 76, [DM, SYS, SP]],
+  ru: [ya, "ИИ и бэкенд-инженер", "Делаю сайты, ботов<br>и программы, которые<br>работают сами", 76, [["12", "раз принято в репозиторий Google DeepMind"], ["7", "систем работают без присмотра"], ["×13", "быстрее уходит заявка на биржу"]]],
   "hire-en": [me, "Work with me", "I write code I trust<br>with my own money", 100, [SP, DM, SYS]],
   hire: [ya, "Разработка на заказ", "Пишу код, которому<br>доверяю свои деньги", 96, [["×13", "быстрее уходит заявка на биржу"], ["12", "раз принято в репозиторий Google DeepMind"], ["7", "систем работают без присмотра"]]],
   cv: ["shulgin.is-a.dev/cv", "CV", "Aleksandr Shulgin,<br>AI and Python<br>backend engineer", 88, [DM, SP, ["24/7", "systems without supervision"]]],
@@ -32,5 +35,6 @@ const CARDS = {
   check: [ya, "Бесплатно", "Проверка сайта<br>за минуту", 116, [["6", "признаков по закону о персональных данных"], ["1", "минута ожидания"], ["0 ₽", "и ничего не сохраняю"]]],
 };
 const [l, r, h, s, n] = CARDS[location.hash.slice(1) || "en"];
+if (/^(en|ru)?$/.test(location.hash.slice(1))) document.getElementById("c").classList.add("scene");
 document.getElementById("c").innerHTML = `<div class="top"><b>${l}</b><span>${r}</span></div><h1 style="--s:${s}px">${h}</h1><div class="nums">${n.map(([a, b]) => `<div class="n"><b>${a}</b><span>${b}</span></div>`).join("")}</div>`;
 </script></body></html>

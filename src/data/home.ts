@@ -42,6 +42,11 @@ export const home = {
   view_eng: { ru: "Для инженеров", en: "For engineers" },
   discuss: { ru: "Обсудить задачу", en: "Discuss a project" },
 
+  night_1: { ru: "Вечером вы закрываете ноутбук", en: "In the evening you close the laptop" },
+  night_2: { ru: "Заявки приходят и ночью", en: "Requests keep coming at night" },
+  night_h: { ru: "Программы остаются на\u00a0смене", en: "The software stays on\u00a0shift" },
+  night_p: { ru: "Прямо сейчас без присмотра работают:", en: "Running unattended right now:" },
+
   more_h: { ru: "Ещё работы", en: "More work" },
   more_groups: {
     client: { ru: "Для заказчиков", en: "For clients" },
