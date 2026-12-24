@@ -4,6 +4,16 @@ export const releases: Release[] = [
   {
     ver: "v2026.12",
     when: { ru: "декабрь 2026", en: "December 2026" },
+    title: { ru: "Qwerty Switcher 0.12.0: новое окно", en: "Qwerty Switcher 0.12.0: a new window" },
+    body: {
+      ru: "Все настройки собраны в одном окне. На главной странице клавиатура набирает слово в чужой раскладке и показывает, как программа его чинит при ваших настройках. Новая настройка «Незнакомые слова» исправляет сленг и имена, которых нет в словаре: на 82 тысячах проверочных слов ложных переключений стало 156 вместо 301. По умолчанию она выключена.",
+      en: "All settings now live in one window. On the home page a keyboard types a word in the wrong layout and shows how the app fixes it with your settings. A new option, Unknown words, fixes slang and names missing from the dictionary: on 82 thousand test words false switches fell from 301 to 156. It is off by default.",
+    },
+    kind: "prod",
+  },
+  {
+    ver: "v2026.12",
+    when: { ru: "декабрь 2026", en: "December 2026" },
     title: { ru: "Qwerty Switcher 0.11.12: Telegram и тихая строка меню", en: "Qwerty Switcher 0.11.12: Telegram and a quiet menu bar" },
     body: {
       ru: "Double Shift теперь работает в Telegram: переводит выделенное слово и слово перед курсором, а буфер обмена после него не пропадает. Подсказка у значка в строке меню больше не всплывает посреди экрана: в обычном режиме её нет, а причина паузы показывается под значком и исчезает через пару секунд.",

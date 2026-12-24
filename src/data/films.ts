@@ -57,12 +57,12 @@ export const films: Film[] = [
     title: { ru: "Qwerty Switcher", en: "Qwerty Switcher" },
     kind: { ru: "продукт", en: "product" },
     lang: "ru",
-    seconds: 32,
+    seconds: 20,
     desc: {
-      ru: "Промо переключателя раскладки для macOS. Строка, набранная не в той раскладке, ритуал «выдели-сотри-переключи-перепечатай», и то, как программа делает это сама. Собран конвейером: семь кадров, каждый по своему блюпринту, монтаж нарезан по фразам трека.",
-      en: "A promo for the macOS layout switcher. A line typed in the wrong layout, the select-delete-switch-retype ritual, and the app doing it for you. Built by the pipeline: seven frames, each on its own blueprint, cut to the phrases of the track.",
+      ru: "Промо переключателя раскладки для macOS, версия 0.12. Клавиатура на весь экран набирает слово не в той раскладке, и оно исправляется с четвёртой буквы. Камера отъезжает, и клавиатура оказывается окном программы. Окно собрано по настоящему скриншоту, вместо музыки звук клавиш.",
+      en: "A promo for the macOS layout switcher, version 0.12. A full-screen keyboard types a word in the wrong layout, and it gets fixed from the fourth letter. The camera pulls back, and the keyboard turns out to be the app's own window. The window is built from a real screenshot; key sounds instead of music.",
     },
-    style: { ru: "издательская типографика, тёплая бумага", en: "editorial typography on warm paper" },
+    style: { ru: "тёмная клавиатура, янтарный свет", en: "dark keyboard, amber light" },
     hasEn: true,
   },
   {
