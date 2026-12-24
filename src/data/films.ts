@@ -59,8 +59,8 @@ export const films: Film[] = [
     lang: "ru",
     seconds: 20,
     desc: {
-      ru: "Промо переключателя раскладки для macOS, версия 0.12. Клавиатура на весь экран набирает слово не в той раскладке, и оно исправляется с четвёртой буквы. Камера отъезжает, и клавиатура оказывается окном программы. Окно собрано по настоящему скриншоту, вместо музыки звук клавиш.",
-      en: "A promo for the macOS layout switcher, version 0.12. A full-screen keyboard types a word in the wrong layout, and it gets fixed from the fourth letter. The camera pulls back, and the keyboard turns out to be the app's own window. The window is built from a real screenshot; key sounds instead of music.",
+      ru: "Промо переключателя раскладки для macOS, версия 0.12. Клавиатура на весь экран набирает слово не в той раскладке, и оно исправляется с четвёртой буквы. Камера отъезжает, и клавиатура оказывается окном программы. Окно собрано по настоящему скриншоту. Клавиши записаны с настоящей механической клавиатуры. Музыка сделана в Lyria 4 под этот ролик.",
+      en: "A promo for the macOS layout switcher, version 0.12. A full-screen keyboard types a word in the wrong layout, and it gets fixed from the fourth letter. The camera pulls back, and the keyboard turns out to be the app's own window. The window is built from a real screenshot. The keystrokes are recorded from a real mechanical keyboard. The music was made in Lyria 4 for this film.",
     },
     style: { ru: "тёмная клавиатура, янтарный свет", en: "dark keyboard, amber light" },
     hasEn: true,
