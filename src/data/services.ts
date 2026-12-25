@@ -10,6 +10,7 @@ export type Service = {
   key: Bi;                 // printed on the key
   line: Bi;                // the promise under the key
   price?: number;          // dollars, "from"; without it the price depends on the task
+  talk?: boolean;          // no price on purpose: the visitor writes and the price is named in the talk
   rub?: string;            // the film price of the Russian /video/ page; its English version has none
   pkg?: string;            // the package on /hire/ this price belongs to
   title: Bi;
@@ -171,7 +172,7 @@ export const services: Service[] = [
     ask: { ru: "Нужен ролик. О чём он: ", en: "I need a film. It is about: " },
   },
   {
-    id: "trading", n: 9, wide: true,
+    id: "trading", n: 9, wide: true, talk: true,
     key: { ru: "Торговый софт", en: "Trading software" },
     line: { ru: "Находит сильные кошельки, повторяет их сделки и держит риск в ваших рамках", en: "Finds strong wallets, repeats their trades and keeps the risk within your limits" },
     title: { ru: "Софт, который торгует по вашим правилам", en: "Software that trades by your rules" },
@@ -185,7 +186,7 @@ export const services: Service[] = [
     proof: {
       text: { ru: "Как это работает у меня:", en: "How it works for me:" },
       links: [
-        { href: same("#trading"), text: { ru: "копирование за секунду", en: "a copy in one second" } },
+        { href: same("#day"), text: { ru: "один день программы", en: "one day of the software" } },
         { href: same("#flagship-trading"), text: { ru: "торговая система", en: "the trading system" } },
       ],
     },

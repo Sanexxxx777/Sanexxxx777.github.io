@@ -6,7 +6,7 @@ import { services, type Service } from "../data/services";
 import { useOrder } from "../lib/orderForm";
 import { smoothBehavior } from "../lib/scroll";
 
-/* The keyboard of services: eight keycaps and a space bar with a tiny scene on each. A key says what it is and what it costs,
+/* The keyboard of services: eight keycaps and a space bar with a tiny scene on each. A key says what it is and what it costs (the trading one invites to talk instead),
    pressing it turns it into a big one with the details next to it, the rest stay under it as a row.
    The loops were made from the stills, so they lie exactly on them; the mask keeps their background out. */
 const pic = (s: Service, small = false) => `/scene/keys/${s.n}${small ? "-s" : ""}.webp`;
@@ -47,7 +47,7 @@ export function Services() {
   const [drop, setDrop] = useState<"" | "wait" | "in">("");
   const sec = useRef<HTMLElement>(null);
   const cur = services.find((s) => s.id === open);
-  const price = (s: Service) => (lang === "ru" && s.rub ? <>{home.from.ru} <b>{s.rub}</b></> : s.price ? <>{home.from[lang]} <b>${s.price}</b></> : home.by_task[lang]);
+  const price = (s: Service) => (s.talk ? home.talk_when[lang] : lang === "ru" && s.rub ? <>{home.from.ru} <b>{s.rub}</b></> : s.price ? <>{home.from[lang]} <b>${s.price}</b></> : home.by_task[lang]);
 
   const show = useCallback((id: string | null, from?: string) => {
     const swap = () => {
@@ -112,7 +112,7 @@ export function Services() {
               </p>
               <div className="svc-buy">
                 <p className="svc-price">{price(cur)}</p>
-                <button type="button" className="key key-main" onClick={() => ask(cur.ask[lang])} data-cta={`service-want-${cur.id}`}>{home.want[lang]}</button>
+                <button type="button" className="key key-main" onClick={() => ask(cur.ask[lang])} data-cta={`service-want-${cur.id}`}>{(cur.talk ? home.talk : home.want)[lang]}</button>
               </div>
               {cur.note && <p className="svc-note">{cur.note[lang]}</p>}
             </div>
@@ -130,9 +130,13 @@ export function Services() {
             <li key={s.id} data-wide={!!s.wide} style={{ "--i": i } as React.CSSProperties}>
               <button id={`service-${s.id}`} type="button" className="skey" onClick={() => show(s.id)} onPointerEnter={() => { new Image().src = pic(s); }} data-cta={`service-${s.id}`}>
                 <KeyPic s={s} />
-                <span className="skey-say"><span className="skey-line">{s.line[lang]}</span>
-                <span className="skey-price">{price(s)}</span></span>
+                {!s.talk && <span className="skey-say"><span className="skey-line">{s.line[lang]}</span>
+                <span className="skey-price">{price(s)}</span></span>}
               </button>
+              {s.talk && <div className="skey-say">
+                <p className="skey-line">{s.line[lang]}</p>
+                <p className="skey-talk"><button type="button" className="key key-main" onClick={() => ask(s.ask[lang])} data-cta={`service-talk-${s.id}`}>{home.talk[lang]}</button><span>{home.talk_when[lang]}</span></p>
+              </div>}
             </li>
           ))}
         </ul>

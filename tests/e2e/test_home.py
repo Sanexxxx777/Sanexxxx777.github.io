@@ -72,7 +72,7 @@ def test_hold_to_flood(open_page):
 def test_services_then_works(open_page):
     pg = open_page("/").page
     ids = pg.evaluate("() => [...document.querySelectorAll('main > section[id]')].map(s => s.id)")
-    assert ids[:4] == ["intro", "services", "trading", "works"] and ids[-1] == "contact", ids
+    assert ids[:5] == ["intro", "services", "trading", "day", "works"] and ids[-1] == "contact", ids
 
 
 def test_retired_work_folded_and_opens(open_page):
@@ -390,3 +390,88 @@ def test_the_wallet_scene_words_keep_clear_of_the_ghosts(open_page, path, size):
     assert not [g for g in ghosts if cross(end, g)], (end, ghosts)
     assert not [n for n in names if cross(watch, n)], (watch, names)
     assert pg.evaluate("Math.min(...[...document.querySelectorAll('.field-end :is(p, dd, dt), .shift-real')].map(e => parseFloat(getComputedStyle(e).fontSize)))") >= 16
+
+
+def _day(pg):
+    pg.evaluate("document.querySelector('#day .day-foot').scrollIntoView({behavior: 'instant', block: 'center'})")
+    pg.locator(".day-deal").nth(5).click()
+    return lambda: [e.inner_text() for e in pg.locator(".day-sum dd").all()]
+
+
+def test_the_day_is_counted_by_the_rules(open_page):
+    """Hand count, a copy is 2 % of the leader's deal. Without rules: ETH 300 at 1.001 and 400 at 1.009 * 1.001, sold at 1.021;
+    SOL 360 at 1.008 ends at 0.94; BTC 800 at 1.001 and 600 at 0.94 * 1.001 end at 0.88."""
+    pg = open_page("/ru/").page
+    total = _day(pg)
+    eth = 300 * 1.021 / 1.001 + 400 * 1.021 / (1.009 * 1.001) - 700
+    sol = 360 * 0.94 / 1.008 - 360
+    btc = 800 * 0.88 / 1.001 + 600 * 0.88 / (0.94 * 1.001) - 1400
+    free = f"−${abs(eth + sol + btc):.2f}".replace(".", ",")
+    assert total() == ["−$20,00", free], (total(), free)
+    pg.locator('[data-cta="day-stop"]').nth(1).click()
+    wide = total()
+    assert wide[0] != "−$20,00" and wide[1] == free, wide
+    pg.locator('[data-cta="day-cap"]').first.click()
+    assert total()[0] != wide[0], "the limit on a coin changes nothing"
+    pg.locator('[data-cta="day-slip"]').nth(1).click()
+    pg.locator(".day-deal").nth(2).click()
+    assert "Купила SOL" in pg.locator(".day-card").inner_text()
+    pg.locator('[data-cta="day-slip"]').first.click()
+    assert "Пропустила SOL" in pg.locator(".day-card").inner_text()
+
+
+def test_the_day_plays_by_itself_and_yields_to_the_reader(open_page):
+    pg = open_page("/").page
+    pg.evaluate("document.querySelector('.day-board').scrollIntoView({behavior: 'instant', block: 'center'})")
+    pg.wait_for_function("document.querySelectorAll('.day-cap.mine[data-on=true]').length === 2", timeout=9000)
+    assert pg.locator('.day-cap[data-on="true"]').count() < 14
+    pg.locator('[data-cta="day-stop"]').last.click()
+    assert pg.locator('.day-cap[data-on="true"]').count() == 14, "a new rule shows the whole day"
+    pg.locator('[data-cta="day-again"]').click()
+    pg.wait_for_function("document.querySelectorAll('.day-cap.mine[data-on=true]').length === 1", timeout=4000)
+
+
+def test_the_day_stands_still_without_motion(open_page):
+    pg = open_page("/ru/", reduced=True).page
+    pg.evaluate("document.querySelector('.day-board').scrollIntoView({behavior: 'instant', block: 'center'})")
+    assert pg.locator('.day-cap[data-on="true"]').count() == 14
+    assert "Стоп на день" in pg.locator(".day-card").inner_text()
+
+
+def test_the_day_carries_its_rules_into_the_form(open_page):
+    pg = open_page("/ru/").page
+    _day(pg)
+    pg.locator('[data-cta="day-cap"]').last.click()
+    pg.locator('[data-cta="want-day"]').click()
+    text = pg.locator("#task").input_value().replace("\u00a0", " ")
+    assert "$1 000" in text and "0,5 %" in text and "$20" in text, text
+
+
+@pytest.mark.parametrize("path", ["/", "/ru/"])
+@pytest.mark.parametrize("width,height", [(390, 664), (360, 640)])
+def test_the_day_on_a_phone(open_page, path, width, height):
+    pg = open_page(path, width=width, height=height).page
+    _day(pg)
+    wrong = pg.evaluate("""() => {
+      const out = [];
+      if (document.documentElement.scrollWidth > innerWidth) out.push('the page is wider than the screen');
+      for (const e of document.querySelectorAll('.day-cap b')) { const r = document.createRange(); r.selectNodeContents(e); const w = r.getBoundingClientRect(), c = e.parentElement.getBoundingClientRect(); if (w.width > c.width) out.push(e.textContent + ' does not fit its key'); }
+      for (const e of document.querySelectorAll('#day button')) if (e.getBoundingClientRect().height < 44) out.push(e.textContent + ' is too low for a finger');
+      return out; }""")
+    assert not wrong, wrong
+    assert pg.locator(".order-key").get_attribute("data-on") == "false", "the floating button covers the message"
+
+
+@pytest.mark.parametrize("path,word", [("/", "Get in touch"), ("/ru/", "Связаться")])
+def test_trading_software_asks_to_talk_and_names_no_price(open_page, path, word):
+    """The owner's call: a price ends the talk, a button starts it."""
+    pg = open_page(path).page
+    li = pg.locator(".svc-grid li", has=pg.locator("#service-trading"))
+    assert "$" not in li.inner_text() and "₽" not in li.inner_text()
+    btn = pg.locator('[data-cta="service-talk-trading"]')
+    assert btn.inner_text() == word
+    btn.click()
+    assert len(pg.locator("#task").input_value()) > 10
+    pg.locator("#service-trading").click()
+    one = pg.locator(".svc-one")
+    assert "$" not in one.inner_text() and one.locator('[data-cta="service-want-trading"]').inner_text() == word

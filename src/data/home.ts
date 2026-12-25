@@ -38,8 +38,10 @@ export const home = {
   sending: { ru: "Отправляю…", en: "Sending…" },
 
   services_h: { ru: "Нажмите, что вам нужно", en: "Press what you need" },
-  services_p: { ru: "За каждой клавишей готовая услуга: что получите, пример и цена.", en: "Behind every key there is a service: what you get, an example and the price." },
+  services_p: { ru: "За каждой клавишей готовая услуга: что получите и пример работы.", en: "Behind every key there is a service: what you get and an example of the work." },
   from: { ru: "от", en: "from" },
+  talk: { ru: "Связаться", en: "Get in touch" },
+  talk_when: { ru: "Отвечу в течение дня", en: "I reply within a day" },
   by_task: { ru: "цена по задаче", en: "priced per task" },
   want: { ru: "Хочу так же", en: "I want this" },
   all_keys: { ru: "Все клавиши", en: "All keys" },

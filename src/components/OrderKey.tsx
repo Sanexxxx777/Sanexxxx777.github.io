@@ -12,7 +12,7 @@ export function OrderKey() {
   useEffect(() => {
     const seen = new Set<Element>();
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); setOn(seen.size === 0); }, { rootMargin: "-2px 0px" });
-    for (const id of ["intro", "trading", "night", "contact"]) { const el = document.getElementById(id); if (el) io.observe(el); }
+    for (const id of ["intro", "trading", "day", "night", "contact"]) { const el = document.getElementById(id); if (el) io.observe(el); }
     return () => io.disconnect();
   }, []);
   return <div className="order-key" data-on={on} inert={!on}><button type="button" className="key key-main" onClick={() => ask("")} aria-label={home.discuss[lang]} data-cta="phone-order">{home.discuss[lang]}</button></div>;

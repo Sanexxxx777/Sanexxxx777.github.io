@@ -6,6 +6,7 @@ import { Services } from "./components/Services";
 import { OrderKey } from "./components/OrderKey";
 import { OrderProvider } from "./lib/orderForm";
 import { Features } from "./components/Features";
+import { CopyDay } from "./components/CopyDay";
 import { WalletField } from "./components/WalletField";
 import { NightShift } from "./components/NightShift";
 import { MoreWork } from "./components/MoreWork";
@@ -24,6 +25,7 @@ export default function App() {
           <Hero />
           <Services />
           <WalletField />
+          <CopyDay />
           <Features />
           <NightShift />
           <MoreWork />
