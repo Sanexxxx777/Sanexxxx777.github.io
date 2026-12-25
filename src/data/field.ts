@@ -14,9 +14,9 @@ export const field = {
   h: { ru: "Лидер в сделке. Через секунду и вы", en: "The leader is in. A second later, so are you" },
   p: { ru: "Пишу торговый софт на заказ: ищет сильные кошельки, повторяет их сделки на децентрализованных биржах и следит за риском.", en: "I build trading software to order: it finds strong wallets, repeats their trades on decentralised exchanges and watches the risk." },
   press: { ru: "Нажать за лидера", en: "Press for the leader" },
-  want: { ru: "Хочу такой софт", en: "I want software like this" },
+  want: { ru: "Хочу такой софт", en: "I want this" },
   facts: [
-    { n: { ru: "1 секунда", en: "1 second" }, t: { ru: "обычная задержка копии за лидером", en: "the usual delay between the leader and the copy" } },
+    { n: { ru: "1 секунда", en: "1 second" }, t: { ru: "обычная задержка копии за лидером", en: "the usual delay behind the leader" } },
     { n: { ru: "818 копий", en: "818 copies" }, t: { ru: "сверил с записями в блокчейне", en: "checked against the blockchain records" } },
     { n: { ru: "459 заявок", en: "459 orders" }, t: { ru: "в среднем по той же цене, что у лидера", en: "on average at the same price as the leader's" } },
   ],

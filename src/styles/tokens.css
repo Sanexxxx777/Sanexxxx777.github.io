@@ -18,7 +18,7 @@
   --h2: clamp(2.1rem, 4.4vw, 4.2rem);
   --h3: clamp(1.7rem, 2.9vw, 2.9rem);
   --body: clamp(1.06rem, 0.35vw + 0.98rem, 1.24rem);
-  --small: 0.95rem;
+  --small: clamp(1rem, 0.12vw + 0.96rem, 1.07rem);   /* never under 16px */
   --out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 

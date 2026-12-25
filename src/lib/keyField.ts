@@ -204,10 +204,11 @@ export async function createKeyField(canvas: HTMLCanvasElement, onFrame: (f: Fie
     /* the camera: point, distance, pitch and turn at three stops, blended with an even zoom. At the first two the
        board keeps to the lower part of the screen, the text stands on the empty sky above it */
     const fit = Math.max((cols / 2 + 1) / (half * aspect), tall ? 0 : (rows / 2) * 1.25 / half) * 1.05, high = tall ? 0.95 : 1.02;
-    const mid = L[0] + GAP / 2, close = tall ? (GAP / 2 + 1.35) / (half * aspect) : Math.max(GAP / 0.56 / (half * aspect), 9.5);
+    const mid = L[0] + GAP / 2, low = tall ? Math.min(1, Math.max(0, (aspect - 0.48) / 0.07)) : 0, // a phone with the browser bars on: the pair stands higher and smaller, the words need the room
+      close = tall ? ((GAP / 2 + 1.35) / (half * aspect)) * (1 + 0.14 * low) : Math.max(GAP / 0.56 / (half * aspect), 9.5);
     const A = { x: tall ? -6 : -30, y: tall ? 3.4 : 2.9, z: tall ? 40 : 9, d: 14, pitch: 0.12, turn: -0.4 };
     const B = { x: 0, y: 0, z: tall ? -(rows / 2) + fit * half * 0.24 : rows / 2 - fit * half * 0.93 / Math.sin(high), d: fit, pitch: high, turn: 0 };
-    const C = { x: tall ? mid : mid - close * half * aspect * 0.46, y: 0.4, z: L[1] + (tall ? close * half * 0.52 : 0.2), d: close, pitch: tall ? 0.62 : 0.5, turn: tall ? 0 : 0.16 };
+    const C = { x: tall ? mid : mid - close * half * aspect * 0.46, y: 0.4, z: L[1] + (tall ? close * half * (0.52 + 0.3 * low) : 0.2), d: close, pitch: tall ? 0.62 : 0.5, turn: tall ? 0 : 0.16 };
     /* the zoom is even to the eye: the distance changes by a power, the point it looks at moves together with the distance */
     const a = ramp(p, 0.07, 0.33), b = ramp(p, 0.52, 0.87), d1 = Math.exp(mix(Math.log(A.d), Math.log(B.d), a)), d = Math.exp(mix(Math.log(d1), Math.log(C.d), b));
     const am = (d1 - A.d) / (B.d - A.d), bm = b ? (d1 - d) / (d1 - C.d) : 0;

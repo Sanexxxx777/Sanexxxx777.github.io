@@ -372,3 +372,21 @@ def test_sites_are_one_list(open_page):
         pg.wait_for_timeout(120)
         assert rows.nth(i).get_attribute("data-on") == "true"
     assert all(h.startswith("http") for h in pg.locator(".sites-list a").evaluate_all("es => es.map(e => e.getAttribute('href'))"))
+
+
+@pytest.mark.parametrize("size", [(390, 664), (360, 640), (375, 667), (390, 844), (1440, 900)])
+@pytest.mark.parametrize("path", ["/", "/ru/"])
+def test_the_wallet_scene_words_keep_clear_of_the_ghosts(open_page, path, size):
+    """An iPhone in Safari shows about 390 x 664: the headline once lay across the two ghosts there."""
+    w, h = size
+    pg = open_page(path, width=w, height=h).page
+    pg.evaluate("() => { const e = document.querySelector('#trading'), r = e.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * 0.95, behavior: 'instant' }) }")
+    pg.wait_for_function("document.querySelector('#trading').dataset.step === '3'", timeout=15000)
+    pg.wait_for_timeout(1500)
+    end, ghosts, watch, names = pg.evaluate("""() => { const b = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom] };
+        return [b(document.querySelector('.field-end')), [...document.querySelectorAll('.field-ghost img')].map(b), b(document.querySelector('.field-watch')), [...document.querySelectorAll('.field-ghost span')].map(b)] }""")
+    cross = lambda a, b: min(a[2], b[2]) - max(a[0], b[0]) > 1 and min(a[3], b[3]) - max(a[1], b[1]) > 1
+    assert end[1] >= 0 and end[3] <= h, end
+    assert not [g for g in ghosts if cross(end, g)], (end, ghosts)
+    assert not [n for n in names if cross(watch, n)], (watch, names)
+    assert pg.evaluate("Math.min(...[...document.querySelectorAll('.field-end :is(p, dd, dt), .shift-real')].map(e => parseFloat(getComputedStyle(e).fontSize)))") >= 16
