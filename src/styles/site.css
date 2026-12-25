@@ -163,7 +163,7 @@ p { text-wrap: pretty; }
 .svc-grid li[data-wide="true"] .skey-line { margin-top: 0; font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.25; max-width: 17em; } .svc-grid li[data-wide="true"] .skey-price { margin-top: 14px; }
 .skey-talk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 20px; } .skey-talk .key { min-height: 52px; padding-inline: 1.5em; } .skey-talk span { color: var(--ink-2); }
 .skey-pic[data-wide="true"] { aspect-ratio: 2421 / 832; container-type: inline-size; }
-.skey-pic[data-wide="true"] .skey-word { left: 6.2%; right: 6%; top: 69.5%; height: 27%; font-size: 6.4cqw !important; color: #f4efe4; }
+.skey-pic[data-wide="true"] .skey-word { left: 8.8%; right: 8.6%; top: 71.3%; height: 25.4%; font-size: 6cqw !important; color: #f4efe4; }
 .svc-one[data-wide="true"] { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .svc-one[data-wide="true"] .svc-big { width: 100%; }
 .svc-one { scroll-margin-top: 18px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 6vw, 110px); margin-top: clamp(20px, 2.6vw, 40px); }
 .svc-big { --kw: min(100%, 520px); width: min(100%, 50svh, 540px); justify-self: end; container-type: inline-size; } .svc-big .skey-word { --kw: 100cqw; }
