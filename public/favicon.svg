@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-  <rect x="1" y="4" width="34" height="31" rx="8" fill="#c93a26"/>
-  <rect x="1" y="1" width="34" height="30" rx="8" fill="#ff5a43"/>
-  <path d="M9.5 8.5v15h17v-15M18 8.5v15" fill="none" stroke="#12171f" stroke-width="4.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <linearGradient id="s" x2="0" y2="1"><stop offset=".5" stop-color="#e2472f"/><stop offset="1" stop-color="#b53220"/></linearGradient>
+  <linearGradient id="f" x2=".4" y2="1"><stop stop-color="#ff7d68"/><stop offset="1" stop-color="#fb5842"/></linearGradient>
+  <path fill="url(#s)" d="M17 1.500h30c7 0 11.300 4 12.200 10.800l3.400 34.200c1 9.600-4.500 16-13.600 16H15C5.900 62.500.4 56.100 1.400 46.500l3.400-34.200C5.700 5.500 10 1.500 17 1.500z"/>
+  <rect x="7.5" y="3.2" width="49" height="47.4" rx="12" fill="url(#f)"/>
+  <ellipse cx="21" cy="26" rx="7.4" ry="11.2" fill="#12171f"/><circle cx="18.9" cy="21.3" r="2.5" fill="#fff"/><ellipse cx="43" cy="26" rx="7.4" ry="11.2" fill="#12171f"/><circle cx="40.9" cy="21.3" r="2.5" fill="#fff"/>
 </svg>
