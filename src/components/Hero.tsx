@@ -28,9 +28,9 @@ export function Hero() {
         <p className="hero-role"><b>{home.role[lang]}</b> {home.open[lang]}</p>
         <Headline text={home.h1[lang]} lang={lang} />
         {lang === "ru" ? (
-          <p className="hero-facts">Гости антикафе сами считают аренду зала, а заявки турагентства сразу попадают в CRM. Google DeepMind <a href={proofHref("ru")} data-cta="hero-proof-math">12 раз принял мой код</a> в свой репозиторий.</p>
+          <p className="hero-facts">Мой софт повторяет сделки сильных кошельков через секунду после них, а боты турагентства сами заводят заявки в CRM. Google DeepMind <a href={proofHref("ru")} data-cta="hero-proof-math">12 раз принял мой код</a> в свой репозиторий.</p>
         ) : (
-          <p className="hero-facts">Guests of an anticafe price a room by themselves, requests to a travel agency land straight in its CRM. Google DeepMind has <a href={proofHref("en")} data-cta="hero-proof-math">merged my code 12 times</a>.</p>
+          <p className="hero-facts">My software repeats the trades of strong wallets a second after them, and a travel agency's bots file requests in its CRM by themselves. Google DeepMind has <a href={proofHref("en")} data-cta="hero-proof-math">merged my code 12 times</a>.</p>
         )}
       </div>
       {/* on a phone the scene hangs on the form, elsewhere on the whole first screen */}

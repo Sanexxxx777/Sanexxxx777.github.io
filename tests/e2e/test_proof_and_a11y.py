@@ -21,7 +21,8 @@ def test_basic_accessibility(open_page, path):
     res = pg.evaluate("""() => {
       // visible = laid out and not inside a closed <details> (Chromium keeps boxes for its hidden content)
       const vis = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length)
-                       && !(e.closest('details:not([open])') && !e.closest('summary'));
+                       && !(e.closest('details:not([open])') && !e.closest('summary'))
+                       && getComputedStyle(e).visibility === 'visible';   // a scene keeps its buttons hidden until it reaches them: nobody can focus or read them yet
       const name = e => (e.getAttribute('aria-label') || e.innerText || e.getAttribute('title') || '').trim()
                         || [...e.querySelectorAll('img[alt]')].map(i => i.alt).join('').trim();
       return {

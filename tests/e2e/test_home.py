@@ -72,7 +72,7 @@ def test_hold_to_flood(open_page):
 def test_services_then_works(open_page):
     pg = open_page("/").page
     ids = pg.evaluate("() => [...document.querySelectorAll('main > section[id]')].map(s => s.id)")
-    assert ids[:3] == ["intro", "services", "works"] and ids[-1] == "contact", ids
+    assert ids[:4] == ["intro", "services", "trading", "works"] and ids[-1] == "contact", ids
 
 
 def test_retired_work_folded_and_opens(open_page):
@@ -119,7 +119,7 @@ def test_mobile_menu(open_page):
 def test_nav_works(open_page):
     pg = open_page("/").page
     pg.locator('[data-cta="nav-works"]').first.click()
-    pg.wait_for_timeout(1200)
+    pg.wait_for_timeout(2200)
     assert -50 < pg.evaluate("document.getElementById('works').getBoundingClientRect().top") < 300
 
 
@@ -167,7 +167,7 @@ def test_home_prices_match_the_order_page(open_page):
 def test_every_service_key_opens(open_page, path, width):
     pg = open_page(path, width=width, reduced=True).page
     ids = pg.locator(".svc-grid .skey").evaluate_all("es => es.map(e => e.id)")
-    assert len(ids) == 8
+    assert len(ids) == 9
     for one in ids:
         assert pg.locator(f"#{one} img").evaluate("i => i.decode().then(() => i.naturalWidth)") > 0
         pg.locator(f"#{one}").click()
@@ -175,7 +175,7 @@ def test_every_service_key_opens(open_page, path, width):
         box = pg.locator("#svc-title").bounding_box()
         assert 0 <= box["y"] < pg.viewport_size["height"], (one, box)
         assert pg.locator(".svc-text li").count() == 3 and pg.locator(".svc-price").inner_text().strip()
-        assert pg.locator(".svc-row .skey").count() == 7
+        assert pg.locator(".svc-row .skey").count() == 8
         pg.keyboard.press("Escape")
         assert pg.evaluate("document.activeElement.id") == one, "the focus must return to the key"
 
@@ -230,7 +230,7 @@ def test_phone_order_key(open_page):
     key = pg.locator('[data-cta="phone-order"]')
     assert not key.is_visible(), "the first screen has its own form"
     go = lambda sel: (pg.evaluate("s => document.querySelector(s).scrollIntoView({behavior: 'instant', block: 'start'})", sel), pg.wait_for_timeout(700))
-    go("#works")
+    go("#flagship-trading")
     assert key.is_visible()
     go("#contact")
     assert not key.is_visible()
@@ -257,9 +257,15 @@ def test_the_coral_key_turns_the_day_off_and_on(open_page, width):
 
 def test_typed_letters_fall_as_keycaps(open_page):
     pg = open_page("/ru/", width=1440).page
-    pg.wait_for_timeout(3500)
+    word = lambda: pg.evaluate("[...document.querySelectorAll('.falls .fall')].map(e => e.textContent).join('')")
+    pg.wait_for_timeout(3300)
+    assert word() == "GHBDTN", "the greeting falls in the wrong layout first"
+    pg.wait_for_timeout(2600)
+    assert word() == "ПРИВЕТ"
+    pg.locator(".falls .fall").first.click()          # the first letter stands next to the ghost and must get its own click
+    pg.wait_for_timeout(2200)
+    assert word() == "HELLO"
     caps = lambda: pg.evaluate("[...document.querySelectorAll('.falls .fall:not([data-hello])')].map(e => e.textContent).join('')")
-    assert pg.evaluate("[...document.querySelectorAll('.falls .fall')].map(e => e.textContent).join('')") == "ПРИВЕТ"
     pg.locator("textarea").first.press_sequentially("бот", delay=40)
     pg.wait_for_timeout(700)
     assert caps() == "БОТ", caps()
@@ -321,3 +327,48 @@ def test_the_key_label_never_covers_text_or_form(open_page, path, width):
     hit = lambda a, b: a["x"] < b["x"] + b["width"] and b["x"] < a["x"] + a["width"] and a["y"] < b["y"] + b["height"] and b["y"] < a["y"] + a["height"]
     assert not hit(label, facts) and not hit(label, form), (label, facts, form)
     assert label["x"] >= 0 and label["x"] + label["width"] <= width
+
+
+@pytest.mark.parametrize("width", [390, 1440])
+def test_the_wallet_scene_shows_one_copied_trade(open_page, width):
+    pg = open_page("/ru/", width=width).page
+    at = lambda q: (pg.evaluate("q => { const e = document.querySelector('#trading'), r = e.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * q, behavior: 'instant' }); }", q), pg.wait_for_timeout(1800))
+    at(0.02)
+    assert pg.locator("#trading").get_attribute("data-live") == "true"
+    assert pg.locator(".field-line[data-n='1']").evaluate("e => getComputedStyle(e).opacity") == "1"
+    at(0.54)
+    assert pg.locator(".field-count b").inner_text() == "949"
+    at(1)
+    box = pg.locator("#field-h").bounding_box()
+    assert box and box["y"] >= 0 and box["y"] + box["height"] <= pg.viewport_size["height"], box
+    pg.locator('[data-cta="field-press"]').click()
+    pg.wait_for_timeout(400)
+    assert pg.locator(".field-watch").get_attribute("data-done") == "false"
+    pg.wait_for_timeout(1500)
+    assert pg.locator(".field-watch b").inner_text() == "1,00"
+    pg.locator('[data-cta="want-trading"]').click()
+    pg.wait_for_timeout(900)
+    assert any("орг" in v or "сдел" in v for v in pg.locator("textarea").evaluate_all("es => es.map(e => e.value)"))
+
+
+@pytest.mark.parametrize("width", [390, 1440])
+def test_the_wallet_scene_without_motion_is_a_picture(open_page, width):
+    pg = open_page("/ru/", width=width, reduced=True).page
+    pg.evaluate("document.querySelector('#trading').scrollIntoView({behavior: 'instant'})")
+    pg.wait_for_timeout(500)
+    assert pg.evaluate("document.querySelector('#trading').offsetHeight") <= 1000
+    assert pg.locator(".field-still").evaluate("i => i.decode().then(() => i.naturalWidth)") > 0
+    assert pg.locator("#field-h").is_visible() and pg.locator('[data-cta="want-trading"]').is_visible()
+    assert pg.locator('[data-cta="field-press"]').count() == 0
+
+
+def test_sites_are_one_list(open_page):
+    pg = open_page("/ru/", width=1440).page
+    rows = pg.locator(".sites-list li")
+    assert rows.count() == 6
+    pg.locator("#sites").scroll_into_view_if_needed()
+    for i in range(6):
+        rows.nth(i).hover()
+        pg.wait_for_timeout(120)
+        assert rows.nth(i).get_attribute("data-on") == "true"
+    assert all(h.startswith("http") for h in pg.locator(".sites-list a").evaluate_all("es => es.map(e => e.getAttribute('href'))"))

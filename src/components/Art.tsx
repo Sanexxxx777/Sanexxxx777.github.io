@@ -34,27 +34,25 @@ function Keys() {
   );
 }
 
-/* Order submit time before and after, both ranges on one 0-600 ms scale (flagship.ts, March 2026) */
+/* The same stretch of time twice (flagship.ts, March 2026): it held one old order, now it holds thirteen.
+   The bars grow at one pace, so the difference is seen before a number is read; without motion both rows are simply full. */
+const TIMES = 13;
 function Speed() {
   const { lang } = useI18n();
-  const [ref, seen] = useSeen<HTMLDivElement>();
-  const ru = lang === "ru";
-  const rows = [
-    { k: ru ? "Было" : "Before", from: 290, to: 596, cls: "was" },
-    { k: ru ? "Стало" : "After", from: 18, to: 41, cls: "now" },
-  ];
+  const [ref, seen] = useSeen<HTMLButtonElement>();
+  const [run, setRun] = useState(0);
+  const ru = lang === "ru", ms = ru ? "мс" : "ms";
   return (
-    <div ref={ref} className="art speed" data-seen={seen}>
-      <p className="speed-h">{ru ? "Сколько идёт заявка до биржи, миллисекунды" : "Time for an order to reach the exchange, milliseconds"}</p>
-      {rows.map((r) => (
-        <div className={`speed-row ${r.cls}`} key={r.cls}>
-          <span className="speed-k">{r.k}</span>
-          <span className="speed-track"><i style={{ left: `${r.from / 6}%`, width: `${(r.to - r.from) / 6}%` }} />
-            <span className="speed-v" style={r.cls === "now" ? { left: `${r.to / 6 + 2}%` } : { right: `${102 - r.from / 6}%` }}>{r.from}–{r.to}</span></span>
-        </div>
-      ))}
-      <p className="speed-src">{ru ? "Собственные замеры на своих серверах, март 2026" : "My own measurements on my own servers, March 2026"}</p>
-    </div>
+    <button type="button" ref={ref} className="art speed" data-seen={seen} onClick={() => setRun((r) => r + 1)} data-cta="work-speed-replay">
+      <span className="speed-h">{ru ? "За время одной старой заявки теперь доходит тринадцать" : "In the time one order used to take, thirteen get through now"}</span>
+      <span className="speed-race" key={run} style={{ "--n": TIMES } as React.CSSProperties}>
+        <span className="speed-k">{ru ? "Было" : "Before"} <b>290–596 {ms}</b></span>
+        <span className="speed-lane"><i className="was">{ru ? "одна заявка" : "one order"}</i></span>
+        <span className="speed-k now">{ru ? "Стало" : "Now"} <b>18–41 {ms}</b></span>
+        <span className="speed-lane">{Array.from({ length: TIMES }, (_, i) => <i className="now" key={i} style={{ "--i": i } as React.CSSProperties} />)}</span>
+      </span>
+      <span className="speed-src">{ru ? "Время от моего сервера до биржи. Мои замеры, март 2026." : "Time from my server to the exchange. My own measurements, March 2026."}</span>
+    </button>
   );
 }
 
@@ -110,7 +108,7 @@ function FloodArt() {
   return (
     <div className="art flood-art">
       <video ref={ref} key={file} muted loop playsInline preload="none" aria-label={t.flood_alt}>
-        <source src={`${file}.webm`} type="video/webm" /><source src={`${file}.mp4`} type="video/mp4" />
+        <source src={`${file}.mp4`} type="video/mp4" /><source src={`${file}.webm`} type="video/webm" />
       </video>
     </div>
   );
@@ -150,5 +148,5 @@ export function Art({ f }: { f: Feature }) {
   if (f.art === "speed") return <Speed />;
   if (f.art === "math") return <MathArt />;
   if (f.art === "flood") return <FloodArt />;
-  return <div className={`art ${f.art}`}><img src={f.img} alt={f.alt?.[lang] ?? ""} loading="lazy" decoding="async" /></div>;
+  return <div className="art wideshot"><img src={f.img} alt={f.alt?.[lang] ?? ""} loading="lazy" decoding="async" /></div>;
 }

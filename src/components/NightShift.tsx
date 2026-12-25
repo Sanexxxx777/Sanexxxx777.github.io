@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { home } from "../data/home";
+import { follow } from "../lib/scroll";
 import { NightGame } from "./NightGame";
 
 /* One flight driven by the scroll: the day of the first screen turns into night, the camera goes down into a single
@@ -33,7 +34,7 @@ export function NightShift() {
     const small = matchMedia("(max-width: 820px)").matches;
     const load = (src: string) => { const i = new Image(); i.src = src; return i; };
     let img: { day: HTMLImageElement; night: HTMLImageElement; house: HTMLImageElement; room: HTMLImageElement } | null = null;
-    let raf = 0, p = -1, near = false, sw = 0, sh = 0, dpr = 1, dead = false;
+    let raf = 0, last = 0, p = -1, near = false, sw = 0, sh = 0, dpr = 1, dead = false;
 
     const size = () => {
       sw = cv.clientWidth; sh = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2, 2400 / sw);
@@ -101,13 +102,13 @@ export function NightShift() {
         if (live) { if (!vid.src) vid.src = "/scene/room.mp4"; vid.play().catch(() => {}); } else vid.pause();
       }
     };
-    const tick = () => {
+    const tick = (now: number) => {
       raf = 0;
       if (dead) return;
       const r = el.getBoundingClientRect(), goal = clamp(-r.top / Math.max(1, r.height - innerHeight));
-      p = p < 0 || Math.abs(goal - p) > 0.5 ? goal : p + (goal - p) * 0.2;
-      if (Math.abs(goal - p) < 0.0004) p = goal;
+      p = follow(p, goal, last ? now - last : 16);
       draw(p);
+      last = p !== goal ? now : 0;
       if (p !== goal) raf = requestAnimationFrame(tick);
     };
     const wake = () => { if (near && !raf) raf = requestAnimationFrame(tick); };

@@ -1,11 +1,12 @@
 import type { Bi } from "./types";
 
-/* The keyboard of services on the home page (24.12.2026). Prices are the same "from" prices as the packages on
+/* The keyboard of services on the home page (24.12.2026): eight keys and the space bar. Prices are the same "from" prices as the packages on
    /hire/ (public/hire/index.html): change them together, tests/e2e/test_home.py compares them.
    `n` is the number of the picture and the loop in public/scene/keys/. */
 export type Service = {
   id: string;
   n: number;
+  wide?: boolean;          // the space bar: stands under the others
   key: Bi;                 // printed on the key
   line: Bi;                // the promise under the key
   price?: number;          // dollars, "from"; without it the price depends on the task
@@ -168,5 +169,26 @@ export const services: Service[] = [
       links: [{ href: same("#films"), text: { ru: "Посмотреть", en: "Watch it" } }],
     },
     ask: { ru: "Нужен ролик. О чём он: ", en: "I need a film. It is about: " },
+  },
+  {
+    id: "trading", n: 9, wide: true,
+    key: { ru: "Торговый софт", en: "Trading software" },
+    line: { ru: "Находит сильные кошельки, повторяет их сделки и держит риск в ваших рамках", en: "Finds strong wallets, repeats their trades and keeps the risk within your limits" },
+    title: { ru: "Софт, который торгует по вашим правилам", en: "Software that trades by your rules" },
+    text: { ru: "Поиск кошельков, копирование сделок на децентрализованных биржах, боты под вашу стратегию. Вы задаёте правила, программа выполняет их круглые сутки.", en: "Wallet search, copy trading on decentralised exchanges, bots for your own strategy. You set the rules, the software follows them around the clock." },
+    get: [
+      { ru: "Проверка тысяч кошельков по истории их сделок", en: "Thousands of wallets checked by the history of their trades" },
+      { ru: "Лимиты на сделку и на день, сигнал в Telegram и кнопка «Стоп»", en: "Limits per trade and per day, alerts in Telegram and a stop button" },
+      { ru: "Работает на вашем сервере, ключи от кошелька остаются у вас", en: "Runs on your server, the wallet keys stay with you" },
+    ],
+    note: { ru: "Прибыль не обещаю: она зависит от рынка и от вашей стратегии.", en: "I do not promise profit: it depends on the market and on your strategy." },
+    proof: {
+      text: { ru: "Как это работает у меня:", en: "How it works for me:" },
+      links: [
+        { href: same("#trading"), text: { ru: "копирование за секунду", en: "a copy in one second" } },
+        { href: same("#flagship-trading"), text: { ru: "торговая система", en: "the trading system" } },
+      ],
+    },
+    ask: { ru: "Нужен торговый софт. Что он должен делать: ", en: "I need trading software. What it should do: " },
   },
 ];

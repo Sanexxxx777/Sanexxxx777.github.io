@@ -308,7 +308,7 @@ Live: https://shulgin.is-a.dev/store/agents/
 - **A website, end to end** (service, 13 s) - Three pieces of work, how an order runs, and what the client keeps. Each piece is labelled on screen: the first two are our own reference builds, the third one runs for a real client. https://shulgin.is-a.dev/films/web-turnkey.mp4
 - **Content Factory** (service, 40 s) - A full day of the factory: one topic in the morning, five posts on a schedule by the evening. The interface on screen was drawn for the film rather than screenshotted, so it stays readable at any width. https://shulgin.is-a.dev/films/cf-factory.mp4
 - **Qwerty Switcher** (product, 20 s) - A promo for the macOS layout switcher, version 0.12. A full-screen keyboard types a word in the wrong layout, and it gets fixed from the fourth letter. The camera pulls back, and the keyboard turns out to be the app's own window. The window is built from a real screenshot. The keystrokes are recorded from a real mechanical keyboard. The music was made in Lyria 4 for this film. https://shulgin.is-a.dev/films/qwerty.mp4
-- **VPN 25** (our own build, 15 s) - A service we built and run: registration, an account area, the key, renewal. The film shows the work rather than selling a subscription, so it carries no prices. Screens captured from the live site. https://shulgin.is-a.dev/films/vpn25.mp4
+- **VPN 25** (my own build, 15 s) - A service we built and run: registration, an account area, the key, renewal. The film shows the work rather than selling a subscription, so it carries no prices. Screens captured from the live site. https://shulgin.is-a.dev/films/vpn25.mp4
 - **Agent Graph Inspector** (tool, open source, 15 s) - One real 25-agent run taken apart: 392 seconds if you add every agent up, 85 on the wall clock. Every number comes from the live demo. https://shulgin.is-a.dev/films/agi.mp4
 - **Kadr** (engine, open source, 34 s) - A clip about the engine that renders every other one here: HTML, CSS and a paused timeline captured frame by frame into MP4. Built end to end on the upstream pipeline: six frames, six parallel workers, assembly and frame checks by machine. https://shulgin.is-a.dev/films/kadr.mp4
 - **Open source** (repositories, 13 s) - An index of the public repositories: 32 of our own, 33 stars, 25 under MIT. Two public forks are excluded from the count, and the licence split is shown as it is. https://shulgin.is-a.dev/films/opensource.mp4
@@ -344,6 +344,7 @@ Live: https://shulgin.is-a.dev/store/agents/
 - I fix what the AI has built, from $119: Did Cursor, Lovable or Bolt get it to “almost works”? I close the holes, fix the bugs and launch it. A review first: what to save, what is easier to redo. I check sign-in, forms and secret keys. A list of fixes in clear words.
 - A site people want to show a friend: The page answers every move: it sinks, burns from a match or grows into a town of keycaps. The scene and its characters are made for you. Opens fast, on a phone too. Behind the beauty it is clear what you sell.
 - A film about your business, no shooting: Your photos and a couple of paragraphs are enough. I take care of the script, the frames and the editing. For your site, social media and client meetings. Price changed? I edit one line, not the whole film. In English, in Russian or both.
+- Software that trades by your rules: Wallet search, copy trading on decentralised exchanges, bots for your own strategy. You set the rules, the software follows them around the clock. Thousands of wallets checked by the history of their trades. Limits per trade and per day, alerts in Telegram and a stop button. Runs on your server, the wallet keys stay with you.
 
 ## How I work
 
@@ -408,4 +409,4 @@ Release v0.2.0 (September 2026) added the `proof` skill: an evidence ladder - de
 
 https://shulgin.is-a.dev/store/: ready-made products only: Qwerty Switcher (a free macOS keyboard-layout switcher, no subscription) and Living Mascot (source code of a living canvas character, $19). Custom work lives on /hire/, video on /video/, plain-language services for small businesses on /store/prosto/.
 
-Generated from src/data on 2026-12-24; do not edit by hand.
+Generated from src/data on 2026-12-25; do not edit by hand.

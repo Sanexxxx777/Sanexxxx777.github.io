@@ -29,6 +29,7 @@ I build websites, bots and software for businesses. AI and backend engineer: 12 
 - I fix what the AI has built, from $119: Did Cursor, Lovable or Bolt get it to “almost works”? I close the holes, fix the bugs and launch it.
 - A site people want to show a friend: The page answers every move: it sinks, burns from a match or grows into a town of keycaps.
 - A film about your business, no shooting: Your photos and a couple of paragraphs are enough. I take care of the script, the frames and the editing.
+- Software that trades by your rules: Wallet search, copy trading on decentralised exchanges, bots for your own strategy. You set the rules, the software follows them around the clock.
 
 ## Pages
 

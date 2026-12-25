@@ -68,7 +68,7 @@ export const films: Film[] = [
   {
     id: "vpn25",
     title: { ru: "VPN 25", en: "VPN 25" },
-    kind: { ru: "наша работа", en: "our own build" },
+    kind: { ru: "своя работа", en: "my own build" },
     lang: "ru",
     seconds: 15,
     desc: {

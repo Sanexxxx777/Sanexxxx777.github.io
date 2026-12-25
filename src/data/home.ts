@@ -19,6 +19,7 @@ export const home = {
     { key: { ru: "Сайт", en: "Website" }, text: { ru: "Нужен сайт для ", en: "I need a website for " } },
     { key: { ru: "Бот", en: "Bot" }, text: { ru: "Нужен бот, который ", en: "I need a bot that " } },
     { key: { ru: "Автоматизация", en: "Automation" }, text: { ru: "Хочу, чтобы само делалось: ", en: "I want this to happen on its own: " } },
+    { key: { ru: "Торговый софт", en: "Trading software" }, text: { ru: "Нужен торговый софт. Что он должен делать: ", en: "I need trading software. What it should do: " } },
     { key: { ru: "Ищу в команду", en: "Hiring" }, text: { ru: "Ищу инженера в команду. Задачи: ", en: "Hiring an engineer. The work: " } },
   ],
   contact_label: { ru: "Куда ответить", en: "Where to reply" },
@@ -104,7 +105,7 @@ export type Feature = {
   id: string;              // DOM anchor, kept from the previous page: outside links point here
   tone: Tone;
   wide?: boolean;
-  art: "shot" | "chat" | "keys" | "speed" | "flood" | "math" | "wideshot";
+  art: "chat" | "keys" | "speed" | "flood" | "math" | "wideshot" | "sites";
   img?: string;
   alt?: Bi;
   what: Bi;                // what it is, one short line
@@ -122,33 +123,11 @@ const same = (s: string): Bi => ({ ru: s, en: s });
 
 export const features: Feature[] = [
   {
-    id: "site-mechta-tut", want: "site", tone: "wine", wide: true, art: "shot", img: "/sites/mechta.webp",
-    alt: { ru: "Главная страница сайта антикафе «Мечта Тут»", en: "Home page of the Mechta Tut anticafe site" },
-    what: { ru: "Сайт для заказчика", en: "Client site" },
-    title: { ru: "Антикафе «Мечта Тут»", en: "Mechta Tut anticafe" },
-    plain: { ru: "Гость сам считает, сколько стоит аренда зала, и оставляет заявку. Цены и анонсы владелец меняет без программиста.", en: "Guests work out the cost of a room themselves and leave a request. The owner changes prices and announcements without a developer." },
-    eng: { ru: "HTML, CSS и JS без фреймворка. Калькулятор аренды, коллекция игр в 3D-карусели, заявка уходит в Telegram без серверных форм. Правки из админки страница подхватывает без пересборки.", en: "HTML, CSS and JS, no framework. A rental calculator, a 3D carousel of games, requests go to Telegram with no server-side forms. Edits from the admin panel appear without a rebuild." },
-    quote: { ru: "«Вот теперь идеальный сайт, реально. Сто из десяти.»", en: "“Now this is the perfect site, really. A hundred out of ten.”" },
-    by: { ru: "Василий, владелец", en: "Vasily, owner" },
-    link: { href: same("https://me4tut.ru/"), text: { ru: "Открыть me4tut.ru", en: "Open me4tut.ru" }, cta: "quote-mechta-tut", blank: true },
-  },
-  {
-    id: "travel", want: "bot", tone: "peach", wide: true, art: "chat",
-    what: { ru: "Боты для заказчика", en: "Bots for a client" },
-    title: { ru: "Турагентство отвечает сразу, даже ночью", en: "A travel agency that answers at once, even at night" },
-    plain: { ru: "Бот расспрашивает о поездке и передаёт менеджеру готовую заявку вместе с перепиской. Второй бот присылает акции тем, кто согласился. В MAX его читают 600 человек.", en: "The bot asks about the trip and hands the manager a finished request together with the chat. A second bot sends offers to those who agreed. 600 people read it in MAX." },
-    eng: { ru: "Telegram и MAX, прямая связка с amoCRM без сервиса-посредника и платы за операцию. Согласие и отписка для рассылок. Если связь с Telegram рвётся, бот повторяет отправку сам.", en: "Telegram and MAX with a direct amoCRM link: no middleman service, no per-operation fee. Consent and opt-out for broadcasts. When the link to Telegram drops, the bot retries by itself." },
-  },
-  {
-    id: "site-horsesfarm", want: "site", tone: "forest", art: "shot", img: "/sites/horsesfarm.webp",
-    alt: { ru: "Главная страница сайта конного двора", en: "Home page of the horse yard site" },
-    what: { ru: "Сайт для заказчика", en: "Client site" },
-    title: { ru: "Конный двор и зооферма", en: "Horse yard and petting farm" },
-    plain: { ru: "Хозяйка сама меняет тексты и фотографии. Вместо пароля приходит код на почту.", en: "The owner edits text and photos herself. A code by email replaces the password." },
-    eng: { ru: "Next.js и PHP. Сохранение публикует JSON, пересборка не нужна. Фото ужимаются в WebP, каждая правка делает резервную копию.", en: "Next.js and PHP. A save publishes JSON, no rebuild needed. Photos are converted to WebP, every edit writes a backup." },
-    quote: { ru: "«Люди со стороны говорят: сайт прям крутой.»", en: "“People say from the outside that the site is really cool.”" },
-    by: { ru: "Алёна, владелица", en: "Alyona, owner" },
-    link: { href: same("http://horsesfarm.ru/"), text: { ru: "Открыть horsesfarm.ru", en: "Open horsesfarm.ru" }, cta: "quote-horsesfarm", blank: true },
+    id: "flagship-trading", want: "trading", tone: "night", wide: true, art: "speed",
+    what: { ru: "Моя самая большая система", en: "My largest system" },
+    title: { ru: "Торговая система", en: "Trading system" },
+    plain: { ru: "Круглые сутки выставляет цены на двух биржах, следит за риском и зовёт меня, если что-то идёт не так. Сделка доходит до биржи быстрее, чем человек успевает моргнуть.", en: "It quotes prices on two exchanges around the clock, watches the risk and calls me when something goes wrong. An order now reaches the exchange faster than a person can blink." },
+    eng: { ru: "Маркет-мейкинг на биржах предсказаний. Исполнение на Python и Rust, одно соединение с рынком на всех ботов, казначейство, сверка позиций, алерты и ручной стоп. Методы закрыты намеренно.", en: "Market making on prediction markets. Execution in Python and Rust, one market connection feeding every bot, treasury, position reconciliation, alerts and a manual stop. Methods are closed on purpose." },
   },
   {
     id: "work-qwerty-switcher", tone: "sky", art: "keys",
@@ -160,13 +139,6 @@ export const features: Feature[] = [
     code: "https://github.com/Sanexxxx777/QwertySwitcher",
   },
   {
-    id: "flagship-trading", tone: "night", wide: true, art: "speed",
-    what: { ru: "Моя самая большая система", en: "My largest system" },
-    title: { ru: "Торговая система", en: "Trading system" },
-    plain: { ru: "Круглые сутки выставляет цены на двух биржах, следит за риском и зовёт меня, если что-то идёт не так. Заявка теперь доходит до биржи быстрее, чем человек успевает моргнуть.", en: "It quotes prices on two exchanges around the clock, watches the risk and calls me when something goes wrong. An order now reaches the exchange faster than a person can blink." },
-    eng: { ru: "Маркет-мейкинг на биржах предсказаний. Исполнение на Python и Rust, одно соединение с рынком на всех ботов, казначейство, сверка позиций, алерты и ручной стоп. Методы закрыты намеренно.", en: "Market making on prediction markets. Execution in Python and Rust, one market connection feeding every bot, treasury, position reconciliation, alerts and a manual stop. Methods are closed on purpose." },
-  },
-  {
     id: "flood", tone: "water", art: "flood",
     what: { ru: "Сайт с эффектом", en: "A site with an effect" },
     title: { ru: "Затопи любой сайт", en: "Flood any website" },
@@ -175,19 +147,23 @@ export const features: Feature[] = [
     link: { href: { ru: "/flood/?lang=ru", en: "/flood/?lang=en" }, text: { ru: "Затопить сайт", en: "Flood a site" }, cta: "flood-open", blank: true },
   },
   {
-    id: "site-burn", tone: "ember", art: "shot", img: "/sites/burn.webp",
-    alt: { ru: "Письмо на столе горит с краёв", en: "A letter on a desk burning from the edges" },
-    what: { ru: "Сайт с эффектом", en: "A site with an effect" },
-    title: { ru: "Сожги письмо", en: "Burn the letter" },
-    plain: { ru: "Напишите тому, на кого злитесь, чиркните спичкой и сожгите лист. Текст никуда не отправляется.", en: "Write to whoever made you angry, strike a match and burn the sheet. The text is never sent anywhere." },
-    eng: { ru: "Огонь считает собственный шейдер на WebGL2, без библиотек. Автотест перехватывает все запросы страницы и ищет в них слова письма.", en: "The fire is a hand-written WebGL2 shader with no libraries. An automated test captures every request and looks for the letter's words." },
-    link: { href: same("https://shulgin.is-a.dev/burn/"), text: { ru: "Написать письмо", en: "Write a letter" }, cta: "work-link-burn", blank: true },
+    id: "travel", want: "bot", tone: "peach", wide: true, art: "chat",
+    what: { ru: "Боты для заказчика", en: "Bots for a client" },
+    title: { ru: "Турагентство отвечает сразу, даже ночью", en: "A travel agency that answers at once, even at night" },
+    plain: { ru: "Бот расспрашивает о поездке и передаёт менеджеру готовую заявку вместе с перепиской. Второй бот присылает акции тем, кто согласился. В MAX его читают 600 человек.", en: "The bot asks about the trip and hands the manager a finished request together with the chat. A second bot sends offers to those who agreed. 600 people read it in MAX." },
+    eng: { ru: "Telegram и MAX, прямая связка с amoCRM без сервиса-посредника и платы за операцию. Согласие и отписка для рассылок. Если связь с Telegram рвётся, бот повторяет отправку сам.", en: "Telegram and MAX with a direct amoCRM link: no middleman service, no per-operation fee. Consent and opt-out for broadcasts. When the link to Telegram drops, the bot retries by itself." },
+  },
+  {
+    id: "sites", want: "site", tone: "wine", wide: true, art: "sites",
+    what: { ru: "Для заказчиков и свои", en: "For clients and my own" },
+    title: { ru: "Сайты", en: "Websites" },
+    plain: { ru: "", en: "" }, eng: { ru: "", en: "" },
   },
   {
     id: "math", tone: "sun", wide: true, art: "math",
     what: { ru: "Открытый код", en: "Open source" },
     title: { ru: "12 раз принято в репозиторий Google DeepMind", en: "Merged into Google DeepMind's repository 12 times" },
-    plain: { ru: "Google DeepMind собирает задачи математиков, записанные так, чтобы доказательство мог проверить компьютер. Мои записи туда приняли. Вот одна из них: если точки на прямой стоят не ближе 1 друг к другу, то пар на расстоянии ровно 1 всегда на одну меньше, чем точек.", en: "Google DeepMind collects maths problems written so that a computer can check the proof. My entries were accepted there. Here is one of them: put points on a line at least 1 apart, and the most pairs at a distance of exactly 1 is always one fewer than the points." },
+    plain: { ru: "Google DeepMind собирает задачи математиков, записанные так, чтобы доказательство мог проверить компьютер. Мои записи туда приняли. Вот одна из них: точки стоят на прямой не ближе 1 друг к другу. Сколько пар окажется на расстоянии ровно 1? Самое большее на одну меньше, чем точек.", en: "Google DeepMind collects maths problems written so that a computer can check the proof. My entries were accepted there. Here is one of them: points stand on a line at least 1 apart. How many pairs can be exactly 1 apart? At most one fewer than the points." },
     eng: { ru: "12 пул-реквестов в formal-conjectures: семь формализаций на Lean 4 (Эрдёш, Грин, Капланский, Гринфельд и Тао), ссылка на чужое формальное опровержение, три отметки о задачах, решённых другими, и чистка кода. Доказательства проверяет ядро Lean: 0 sorry, чистые аксиомы.", en: "12 pull requests in formal-conjectures: seven Lean 4 formalizations (Erdos, Green, Kaplansky, Greenfeld and Tao), a link to someone else's formal disproof, three updates on problems solved by others, and a cleanup. The Lean kernel checks the proofs: 0 sorry, clean axioms." },
     link: { href: { ru: proofHref("ru"), en: proofHref("en") }, text: { ru: "Проверить по ссылкам", en: "Check the links" }, cta: "work-link-proof" },
   },
@@ -211,5 +187,50 @@ export const features: Feature[] = [
     link: { href: { ru: "/game/?lang=ru", en: "/game/?lang=en" }, text: { ru: "Играть", en: "Play" }, cta: "work-link-game", blank: true },
   },
 ];
+
+/* the websites are one work with a list inside: a name, one line, and the page itself next to it */
+export type Site = { id: string; img: string; name: Bi; plain: Bi; eng: Bi; quote?: Bi; by?: Bi; href: string; host: string };
+export const sites: Site[] = [
+  {
+    id: "mechta-tut", img: "/sites/mechta.webp", href: "https://me4tut.ru/", host: "me4tut.ru",
+    name: { ru: "Антикафе «Мечта Тут»", en: "Mechta Tut anticafe" },
+    plain: { ru: "Гость сам считает аренду зала и оставляет заявку", en: "Guests price a room themselves and leave a request" },
+    eng: { ru: "HTML, CSS и JS без фреймворка, 3D-карусель, заявки в Telegram", en: "HTML, CSS and JS, no framework, a 3D carousel, requests to Telegram" },
+    quote: { ru: "«Вот теперь идеальный сайт, реально. Сто из десяти.»", en: "“Now this is the perfect site, really. A hundred out of ten.”" },
+    by: { ru: "Василий, владелец", en: "Vasily, owner" },
+  },
+  {
+    id: "horsesfarm", img: "/sites/horsesfarm.webp", href: "http://horsesfarm.ru/", host: "horsesfarm.ru",
+    name: { ru: "Конный двор и зооферма", en: "Horse yard and petting farm" },
+    plain: { ru: "Хозяйка сама меняет тексты и фото, вместо пароля код на почту", en: "The owner edits text and photos herself, a code by email replaces the password" },
+    eng: { ru: "Next.js и PHP, правки без пересборки, копия перед каждой", en: "Next.js and PHP, edits with no rebuild, a backup before each" },
+    quote: { ru: "«Люди со стороны говорят: сайт прям крутой.»", en: "“People say from the outside that the site is really cool.”" },
+    by: { ru: "Алёна, владелица", en: "Alyona, owner" },
+  },
+  {
+    id: "tanya-bunina", img: "/sites/tanyabunina.webp", href: "http://tanyabunina.ru/", host: "tanyabunina.ru",
+    name: { ru: "Курс Татьяны Буниной", en: "Tatyana Bunina's course" },
+    plain: { ru: "Программа из пятнадцати уроков, цены, видео и запись", en: "Fifteen lessons, prices, videos and sign-up" },
+    eng: { ru: "HTML без чужих скриптов и трекеров, тот же редактор", en: "HTML with no third-party scripts or trackers, the same editor" },
+  },
+  {
+    id: "studio", img: "/sites/studio.webp", href: "https://shulgin.is-a.dev/studio/", host: "shulgin.is-a.dev/studio",
+    name: { ru: "Сайт-фильм", en: "A site that plays like a film" },
+    plain: { ru: "Обведите круг, и страница расколется на восемь миров", en: "Draw a circle and the page cracks into eight worlds" },
+    eng: { ru: "TypeScript, один холст Canvas, GSAP и WebAudio, без картинок", en: "TypeScript, a single Canvas, GSAP and WebAudio, no images" },
+  },
+  {
+    id: "kratno", img: "/sites/kratno.webp", href: "https://shulgin.is-a.dev/kratno-landing-demo/", host: "shulgin.is-a.dev/kratno-landing-demo",
+    name: { ru: "Консалтинговое бюро", en: "Consulting bureau" },
+    plain: { ru: "Образец на девять страниц: услуги, метод, кейсы", en: "A nine-page sample: services, method, cases" },
+    eng: { ru: "HTML и CSS, девять страниц", en: "HTML and CSS, nine pages" },
+  },
+  {
+    id: "burn", img: "/sites/burn.webp", href: "https://shulgin.is-a.dev/burn/", host: "shulgin.is-a.dev/burn",
+    name: { ru: "Сожги письмо", en: "Burn the letter" },
+    plain: { ru: "Напишите тому, на кого злитесь, и чиркните спичкой", en: "Write to whoever made you angry and strike a match" },
+    eng: { ru: "Огонь на собственном шейдере WebGL2", en: "The fire is a hand-written WebGL2 shader" },
+  },
+];
 /* rows already told as features: the index below skips them */
-export const FEATURED = new Set(["mechta-tut", "horsesfarm", "qwerty-switcher", "burn", "agent-graph-inspector"]);
+export const FEATURED = new Set([...sites.map((x) => x.id), "qwerty-switcher", "agent-graph-inspector"]);

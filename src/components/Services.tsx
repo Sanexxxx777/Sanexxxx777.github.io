@@ -6,7 +6,7 @@ import { services, type Service } from "../data/services";
 import { useOrder } from "../lib/orderForm";
 import { smoothBehavior } from "../lib/scroll";
 
-/* The keyboard of services: eight keycaps with a tiny scene on each. A key says what it is and what it costs,
+/* The keyboard of services: eight keycaps and a space bar with a tiny scene on each. A key says what it is and what it costs,
    pressing it turns it into a big one with the details next to it, the rest stay under it as a row.
    The loops were made from the stills, so they lie exactly on them; the mask keeps their background out. */
 const pic = (s: Service, small = false) => `/scene/keys/${s.n}${small ? "-s" : ""}.webp`;
@@ -31,9 +31,9 @@ function KeyPic({ s, big = false, live = true }: { s: Service; big?: boolean; li
     return () => { window.clearTimeout(t); io.disconnect(); v.removeEventListener("playing", on); };
   }, [s.n, big]);
   return (
-    <span className="skey-pic" style={{ viewTransitionName: `svc-${s.id}` } as React.CSSProperties}>
-      <img src={pic(s, !big)} srcSet={big ? undefined : `${pic(s, true)} 480w, ${pic(s)} 840w`} sizes={big ? undefined : live ? "(max-width: 820px) 44vw, 22vw" : "110px"}
-        width={840} height={1029} alt="" loading={big ? "eager" : "lazy"} decoding={big ? "sync" : "async"} style={big ? { backgroundImage: `url(${pic(s, true)})` } : undefined} />
+    <span className="skey-pic" data-wide={!!s.wide} style={{ viewTransitionName: `svc-${s.id}` } as React.CSSProperties}>
+      <img src={pic(s, !big)} srcSet={big ? undefined : s.wide ? `${pic(s, true)} 860w, ${pic(s)} 1680w` : `${pic(s, true)} 480w, ${pic(s)} 840w`} sizes={big ? undefined : s.wide ? (live ? "(max-width: 820px) 92vw, 60vw" : "240px") : live ? "(max-width: 820px) 44vw, 22vw" : "110px"}
+        width={s.wide ? 1680 : 840} height={s.wide ? 577 : 1029} alt="" loading={big ? "eager" : "lazy"} decoding={big ? "sync" : "async"} style={big ? { backgroundImage: `url(${pic(s, true)})` } : undefined} />
       {live && <video ref={ref} muted loop playsInline preload="none" aria-hidden="true" style={{ "--m": `url(/scene/keys/${s.n}-m.webp)` } as React.CSSProperties} />}
       <b className="skey-word" data-long={s.key[lang].length > 7}>{s.key[lang]}</b>
     </span>
@@ -99,7 +99,7 @@ export function Services() {
 
       {cur ? (
         <>
-          <div className="svc-one" key={cur.id} id={`service-${cur.id}`}>
+          <div className="svc-one" data-wide={!!cur.wide} key={cur.id} id={`service-${cur.id}`}>
             <div className="svc-big"><KeyPic s={cur} big /></div>
             <div className="svc-text">
               <h3 id="svc-title" tabIndex={-1}>{cur.title[lang]}</h3>
@@ -117,9 +117,9 @@ export function Services() {
               {cur.note && <p className="svc-note">{cur.note[lang]}</p>}
             </div>
           </div>
-          <div className="svc-row" role="group" aria-label={home.other_keys[lang]}>
+          <div className="svc-row" data-wide={!!cur.wide} role="group" aria-label={home.other_keys[lang]}>
             {services.filter((s) => s !== cur).map((s) => (
-              <button key={s.id} id={`service-${s.id}`} type="button" className="skey" onClick={() => show(s.id)} data-cta={`service-${s.id}`}><KeyPic s={s} live={false} /></button>
+              <button key={s.id} id={`service-${s.id}`} type="button" className="skey" data-wide={!!s.wide} onClick={() => show(s.id)} data-cta={`service-${s.id}`}><KeyPic s={s} live={false} /></button>
             ))}
             <button type="button" className="key svc-all" onClick={() => show(null, cur.id)} data-cta="service-all">{home.all_keys[lang]}</button>
           </div>
@@ -127,11 +127,11 @@ export function Services() {
       ) : (
         <ul className="svc-grid">
           {services.map((s, i) => (
-            <li key={s.id} style={{ "--i": i } as React.CSSProperties}>
+            <li key={s.id} data-wide={!!s.wide} style={{ "--i": i } as React.CSSProperties}>
               <button id={`service-${s.id}`} type="button" className="skey" onClick={() => show(s.id)} onPointerEnter={() => { new Image().src = pic(s); }} data-cta={`service-${s.id}`}>
                 <KeyPic s={s} />
-                <span className="skey-line">{s.line[lang]}</span>
-                <span className="skey-price">{price(s)}</span>
+                <span className="skey-say"><span className="skey-line">{s.line[lang]}</span>
+                <span className="skey-price">{price(s)}</span></span>
               </button>
             </li>
           ))}

@@ -19,5 +19,11 @@ export function HeroGhost({ apiRef, label }: { apiRef: React.RefObject<GhostApi 
     apiRef.current = { look: (x, y) => g.lookAt(x, y, { hold: 1200 }), emote: (n) => g.emote(n) };
     return () => { window.clearTimeout(hello); apiRef.current = null; g.destroy(); };
   }, [apiRef]);
-  return <canvas ref={ref} width={840} height={560} className="ghost" role="img" aria-label={label} />;
+  /* the canvas is much wider than the ghost: only the ghost itself takes a touch, the keycaps next to it get theirs */
+  return (
+    <span className="ghost">
+      <canvas ref={ref} width={840} height={560} role="img" aria-label={label} />
+      <i onPointerDown={(e) => { e.preventDefault(); ref.current?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: false, cancelable: true })); }} />
+    </span>
+  );
 }

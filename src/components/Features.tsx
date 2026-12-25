@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { features, home, type Feature } from "../data/home";
+import { SiteList } from "./SiteList";
 import { services } from "../data/services";
 import { subsystems } from "../data/flagship";
 import { formalItems } from "../data/formalMath";
@@ -32,7 +33,7 @@ function MathList() {
   useHashOpen(ref);
   return (
     <details className="more" data-cta="work-math-list" ref={ref}>
-      <summary>{lang === "ru" ? "Список задач со ссылками" : "The list of problems with links"}</summary>
+      <summary>{lang === "ru" ? "Что именно приняли" : "What exactly was merged"}</summary>
       <dl>
         {formalItems.map((m) => (
           <MathItem key={m.code} id={`math-${m.code}`} title={m.title[lang]} desc={m.desc[lang]} link={m.link}
@@ -78,7 +79,7 @@ function Cell({ f }: { f: Feature }) {
       <div className="cell-text">
         <p className="cell-what">{f.what[lang]}</p>
         <h3>{f.title[lang]}</h3>
-        <Two className="cell-desc" plain={f.plain[lang]} eng={f.eng[lang]} />
+        {f.plain.en && <Two className="cell-desc" plain={f.plain[lang]} eng={f.eng[lang]} />}
         {f.quote && (
           <figure className="said"><blockquote>{f.quote[lang]}</blockquote><figcaption>{f.by?.[lang]}</figcaption></figure>
         )}
@@ -114,9 +115,7 @@ export function Features() {
         <ViewSwitch />
         <button type="button" className="key key-main" onClick={() => ask("")} data-cta="sticky-hire">{home.discuss[lang]}</button>
       </div>
-      {/* old outside links: #websites and #quotes land on the client sites */}
-      <span id="websites" className="anchor" /><span id="quotes" className="anchor" />
-      <div className="quilt">{features.map((f) => <Cell f={f} key={f.id} />)}</div>
+      <div className="quilt">{features.map((f) => f.art === "sites" ? <SiteList f={f} key={f.id} /> : <Cell f={f} key={f.id} />)}</div>
     </section>
   );
 }

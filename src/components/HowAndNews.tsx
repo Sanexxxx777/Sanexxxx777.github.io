@@ -3,9 +3,9 @@ import { home } from "../data/home";
 import { principles } from "../data/principles";
 import { releases } from "../data/releases";
 
-/* four fresh lines, only the latest of the DeepMind ones: several of them come in one month */
-const dm = releases.filter((r) => /DeepMind/.test(r.title.en));
-const fresh = releases.filter((r) => !dm.includes(r) || r === dm[0]).slice(0, 4);
+/* four fresh lines, one per project: DeepMind and the switcher would otherwise take them all */
+const about = (r: (typeof releases)[number]) => /DeepMind|Qwerty/.exec(r.title.en)?.[0] ?? r.title.en;
+const fresh = releases.filter((r, i) => releases.findIndex((x) => about(x) === about(r)) === i).slice(0, 4);
 const rest = releases.filter((r) => !fresh.includes(r));
 export function HowAndNews() {
   const { lang } = useI18n();
