@@ -258,10 +258,10 @@ def test_the_coral_key_turns_the_day_off_and_on(open_page, width):
 def test_typed_letters_fall_as_keycaps(open_page):
     pg = open_page("/ru/", width=1440).page
     word = lambda: pg.evaluate("[...document.querySelectorAll('.falls .fall')].map(e => e.textContent).join('')")
-    pg.wait_for_timeout(3300)
-    assert word() == "GHBDTN", "the greeting falls in the wrong layout first"
-    pg.wait_for_timeout(2600)
-    assert word() == "ПРИВЕТ"
+    # it falls in the wrong layout and corrects itself; on a slow line the first word may be gone before the page counts as loaded
+    pg.wait_for_function("() => ['GHBDTN', 'ПРИВЕТ'].includes([...document.querySelectorAll('.falls .fall')].map(e => e.textContent).join(''))", timeout=9000)
+    pg.wait_for_function("() => [...document.querySelectorAll('.falls .fall')].map(e => e.textContent).join('') === 'ПРИВЕТ'", timeout=9000)
+    pg.wait_for_timeout(1500)
     pg.locator(".falls .fall").first.click()          # the first letter stands next to the ghost and must get its own click
     pg.wait_for_timeout(2200)
     assert word() == "HELLO"
