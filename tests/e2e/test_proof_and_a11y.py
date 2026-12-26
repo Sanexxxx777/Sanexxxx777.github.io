@@ -15,7 +15,7 @@ def test_proof_lists_every_merged_pr(open_page, path, lang):
     assert other == 0, f"{path} shows text of the other language"
 
 
-@pytest.mark.parametrize("path", ["/", "/ru/", "/hire/", "/proof/", "/cv/", "/privacy/", "/cases/agent-graph-inspector/"])
+@pytest.mark.parametrize("path", ["/", "/ru/", "/hire/", "/hire/en/", "/proof/", "/cv/", "/video/", "/privacy/", "/cases/agent-graph-inspector/", "/ru/cases/portfolio/", "/ru/trading-software/", "/websites/", "/ru/ai-agents/"])
 def test_basic_accessibility(open_page, path):
     pg = open_page(path, width=390, touch=True).page
     res = pg.evaluate("""() => {

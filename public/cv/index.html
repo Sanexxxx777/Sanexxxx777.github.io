@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<title>Резюме · Александр Шульгин, ИИ и Python-бэкенд</title>
-<meta name="description" content="Резюме инженера: ИИ/LLM и Python-бэкенд. Торговая инфраструктура, контент-платформа, 12 PR в Google DeepMind formal-conjectures, работа для заказчиков.">
+<meta name="color-scheme" content="light">
+<title data-en-content="CV · Aleksandr Shulgin, AI and Python backend engineer">Резюме · Александр Шульгин, ИИ и Python-бэкенд</title>
+<meta name="description" content="Резюме инженера: ИИ/LLM и Python-бэкенд. Торговая инфраструктура, контент-платформа, 12 PR в Google DeepMind formal-conjectures, работа для заказчиков." data-en-content="CV of an AI/LLM and Python backend engineer, GMT+10, remote or relocation. Trading infrastructure, a content platform, 12 PRs in Google DeepMind's repository.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://shulgin.is-a.dev/cv/">
-<meta property="og:title" content="Резюме · Александр Шульгин, инженер: ИИ и Python-бэкенд">
-<meta property="og:description" content="Системы без присмотра: торговая инфраструктура, контент-платформа, инструменты для агентов. 12 PR приняты в Google DeepMind formal-conjectures.">
+<link rel="canonical" href="https://shulgin.is-a.dev/cv/" data-href-ru="https://shulgin.is-a.dev/cv/" data-href-en="https://shulgin.is-a.dev/cv/en/">
+<link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/cv/">
+<link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/cv/en/">
+<link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/cv/en/">
+<meta property="og:title" content="Резюме · Александр Шульгин, инженер: ИИ и Python-бэкенд" data-en-content="CV · Aleksandr Shulgin, AI and Python backend engineer">
+<meta property="og:description" content="Системы без присмотра: торговая инфраструктура, контент-платформа, инструменты для агентов. 12 PR приняты в Google DeepMind formal-conjectures." data-en-content="Systems that run unattended: trading infrastructure, a content platform, tools for agents. 12 PRs merged into Google DeepMind's formal-conjectures.">
 <meta property="og:image" content="https://shulgin.is-a.dev/cv/og.jpg?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aleksandr Shulgin: AI and Python backend engineer">
 <meta property="og:type" content="profile">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:url" content="https://shulgin.is-a.dev/cv/">
+<meta property="og:locale" content="ru_RU" data-en-content="en_US">
+<meta property="og:url" content="https://shulgin.is-a.dev/cv/" data-en-content="https://shulgin.is-a.dev/cv/en/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -117,8 +120,9 @@
     a[href^="mailto:"]::after{content:""!important}
   }
 </style>
+<!-- lang-hop -->
 <script>
-(function(){try{
+(function(){try{if(window.__langHop)return;
   var E='https://backend-test.45-82-95-142.nip.io:8443/hit';
   var l=(localStorage.getItem('lang')||navigator.language||'').slice(0,5);
   var r='';try{r=document.referrer?new URL(document.referrer).host:''}catch(e){}
@@ -137,10 +141,7 @@
     <a class="brand-bar__logo" href="/" data-cta="cv-logo">SHULGIN.IS-A<span class="brand-bar__dot">.</span></a>
     <span class="brand-bar__crumb"><span data-ru>/ РЕЗЮМЕ</span><span data-en>/ CV</span></span>
     <div class="brand-bar__right">
-      <div class="brand-bar__lang">
-        <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
-        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-      </div>
+      <div class="brand-bar__lang"><!-- lang-links --></div>
       <a class="brand-bar__hire" href="https://t.me/Aleksandr_NFA" target="_blank" rel="noopener" data-cta="header-tg"><span data-ru>Написать</span><span data-en>Message</span></a>
     </div>
   </div>
@@ -381,28 +382,6 @@
 
 </main>
 
-<script>
-(function () {
-  var buttons = document.querySelectorAll("[data-set-lang]");
-  var links = document.querySelectorAll("[data-href-ru]");
-  function apply(lang) {
-    document.documentElement.lang = lang;
-    buttons.forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.setLang === lang));
-    });
-    links.forEach(function (a) { a.setAttribute("href", a.getAttribute("data-href-" + lang)); });
-    try { localStorage.setItem("cv-lang", lang); } catch (e) { /* приватный режим: просто не запоминаем */ }
-  }
-  buttons.forEach(function (b) {
-    b.addEventListener("click", function () { apply(b.dataset.setLang); });
-  });
-  var saved = null;
-  try { saved = localStorage.getItem("cv-lang"); } catch (e) { /* см. выше */ }
-  /* ?lang=ru|en в адресе главнее: ссылка из чата открывается на нужном языке */
-  var forced = new URLSearchParams(location.search).get("lang");
-  if (forced !== "ru" && forced !== "en") { forced = null; }
-  apply(forced || saved || ((navigator.language || "ru").slice(0, 2) === "ru" ? "ru" : "en"));
-})();
-</script>
+<!-- lang-switch -->
 </body>
 </html>

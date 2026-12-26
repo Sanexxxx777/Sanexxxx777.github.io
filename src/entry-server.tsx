@@ -12,3 +12,8 @@ export function render(lang: Lang): string {
 }
 
 export { META };
+/* for scripts/service-pages.mjs */
+export { landings, landingUi, clientSites, wowSites } from "./data/landings";
+export { services, servicePages } from "./data/services";
+export { home } from "./data/home";
+export { principles } from "./data/principles";

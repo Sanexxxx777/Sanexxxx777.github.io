@@ -13,6 +13,7 @@ export type Service = {
   talk?: boolean;          // no price on purpose: the visitor writes and the price is named in the talk
   rub?: string;            // the film price of the Russian /video/ page; its English version has none
   pkg?: string;            // the package on /hire/ this price belongs to
+  page?: string;           // slug of its own page (landings.ts); /ru/<page>/ in Russian
   title: Bi;
   text: Bi;
   get: Bi[];
@@ -24,7 +25,7 @@ const same = (s: string): Bi => ({ ru: s, en: s });
 
 export const services: Service[] = [
   {
-    id: "site", n: 1, price: 79, pkg: "Landing Page",
+    id: "site", n: 1, page: "websites", price: 79, pkg: "Landing Page",
     key: { ru: "Сайт", en: "Website" },
     line: { ru: "Цены, тексты и фото меняете сами, хоть с телефона", en: "You change prices, texts and photos yourself, even from a phone" },
     title: { ru: "Сайт, который вы правите сами", en: "A website you edit yourself" },
@@ -45,7 +46,7 @@ export const services: Service[] = [
     ask: { ru: "Нужен сайт, который я смогу править без программиста. Чем занимаюсь: ", en: "I need a website I can edit without a developer. My business: " },
   },
   {
-    id: "bot", n: 2, price: 119, pkg: "Telegram Bot",
+    id: "bot", n: 2, page: "telegram-bots-crm", price: 119, pkg: "Telegram Bot",
     key: { ru: "Бот", en: "Bot" },
     line: { ru: "Отвечает клиентам и записывает их, пока вы спите", en: "Answers and books your clients while you sleep" },
     title: { ru: "Бот, который принимает заявки", en: "A bot that takes requests" },
@@ -62,7 +63,7 @@ export const services: Service[] = [
     ask: { ru: "Нужен бот, который отвечает клиентам и записывает их. Чем занимаюсь: ", en: "I need a bot that answers clients and books them. My business: " },
   },
   {
-    id: "leads", n: 3, price: 89, pkg: "Workflow Automation",
+    id: "leads", n: 3, page: "telegram-bots-crm", price: 89, pkg: "Workflow Automation",
     key: { ru: "Заявки", en: "Leads" },
     line: { ru: "С сайта, из чатов и почты, всё в одном месте", en: "From the site, chats and email into one place" },
     title: { ru: "Ни одна заявка не потеряется", en: "No request gets lost" },
@@ -79,7 +80,7 @@ export const services: Service[] = [
     ask: { ru: "Хочу собрать все заявки в одном месте. Сейчас они приходят из: ", en: "I want all requests in one place. Now they come from: " },
   },
   {
-    id: "reports", n: 4, price: 79, pkg: "Data Scraping",
+    id: "reports", n: 4, page: "ai-agents", price: 79, pkg: "Data Scraping",
     key: { ru: "Отчёты", en: "Reports" },
     line: { ru: "Следит за ценами и новостями, сразу пишет о переменах", en: "Watches prices and news, writes when something changes" },
     title: { ru: "Смотрит за вас и сообщает главное", en: "Keeps watch and tells you what matters" },
@@ -116,7 +117,7 @@ export const services: Service[] = [
     ask: { ru: "Хочу, чтобы посты выходили сами. Тема и площадки: ", en: "I want posts to go out on their own. Topic and platforms: " },
   },
   {
-    id: "repair", n: 6, price: 119, pkg: "Vibe Code Rescue",
+    id: "repair", n: 6, page: "ai-code-repair", price: 119, pkg: "Vibe Code Rescue",
     key: { ru: "Починка", en: "Repair" },
     line: { ru: "Нейросеть собрала сайт, а он ломается? Доведу до ума", en: "An AI built your site and it keeps breaking? I will finish it" },
     title: { ru: "Починю то, что собрала нейросеть", en: "I fix what the AI has built" },
@@ -133,7 +134,7 @@ export const services: Service[] = [
     ask: { ru: "Нейросеть собрала мне проект, и он ломается. Что происходит: ", en: "An AI built my project and it keeps breaking. What happens: " },
   },
   {
-    id: "wow", n: 7,
+    id: "wow", n: 7, page: "websites",
     key: { ru: "Вау-сайт", en: "Wow site" },
     line: { ru: "Такой, что ссылку отправляют друзьям. Вы сейчас на таком", en: "The kind people send to friends. You are on one now" },
     title: { ru: "Сайт, который хочется показать другу", en: "A site people want to show a friend" },
@@ -172,7 +173,7 @@ export const services: Service[] = [
     ask: { ru: "Нужен ролик. О чём он: ", en: "I need a film. It is about: " },
   },
   {
-    id: "trading", n: 9, wide: true, talk: true,
+    id: "trading", n: 9, page: "trading-software", wide: true, talk: true,
     key: { ru: "Торговый софт", en: "Trading software" },
     line: { ru: "Находит сильные кошельки, повторяет их сделки и держит риск в ваших рамках", en: "Finds strong wallets, repeats their trades and keeps the risk within your limits" },
     title: { ru: "Софт, который торгует по вашим правилам", en: "Software that trades by your rules" },
@@ -192,4 +193,14 @@ export const services: Service[] = [
     },
     ask: { ru: "Нужен торговый софт. Что он должен делать: ", en: "I need trading software. What it should do: " },
   },
+];
+
+export const servicePage = (slug: string, lang: "ru" | "en") => (lang === "ru" ? `/ru/${slug}/` : `/${slug}/`);
+/* the row of links in the footer; the pages themselves are landings.ts (service-pages.mjs compares the two) */
+export const servicePages: { slug: string; name: Bi }[] = [
+  { slug: "trading-software", name: { ru: "Торговый софт", en: "Trading software" } },
+  { slug: "telegram-bots-crm", name: { ru: "Боты и CRM", en: "Bots and CRM" } },
+  { slug: "ai-code-repair", name: { ru: "Починка после нейросети", en: "Repair after AI" } },
+  { slug: "websites", name: { ru: "Сайты", en: "Websites" } },
+  { slug: "ai-agents", name: { ru: "ИИ-помощники", en: "AI assistants" } },
 ];

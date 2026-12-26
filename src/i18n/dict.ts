@@ -1,6 +1,8 @@
 export type Lang = "ru" | "en";
 
-/* /proof/ is two built pages, language = URL (scripts/static-lang.mjs); /hire/ and /cv/ take ?lang= */
+/* language = URL (scripts/static-lang.mjs): /proof/ is English, /hire/ and /cv/ are Russian, the other one has its own address */
+export const cvHref = (lang: Lang) => (lang === "ru" ? "/cv/" : "/cv/en/");
+export const hireHref = (lang: Lang) => (lang === "ru" ? "/hire/" : "/hire/en/");
 export const proofHref = (lang: Lang) => (lang === "ru" ? "/ru/proof/" : "/proof/");
 
 /* Static UI strings. RU keeps the typographic dash (—) sparingly.
@@ -71,7 +73,7 @@ export const UI = {
 
 export const META = {
   ru: {
-    title: "Александр Шульгин — ИИ и бэкенд-инженер",
+    title: "Александр Шульгин: сайты, боты, ИИ и торговый софт",
     desc: "Делаю сайты, ботов и программы для бизнеса. ИИ и бэкенд-инженер: 12 раз принят код в репозиторий Google DeepMind, 7 систем работают без присмотра.",
     ogt: "Александр Шульгин: сайты, боты и программы, которые работают сами",
     ogd: "Работы простыми словами и отдельно для инженеров. 12 раз принят код в репозиторий Google DeepMind, 7 систем работают без присмотра.",
@@ -79,7 +81,7 @@ export const META = {
     locale: "ru_RU",
   },
   en: {
-    title: "Aleksandr Shulgin - AI & backend engineer",
+    title: "Aleksandr Shulgin: websites, bots, AI, trading software",
     desc: "I build websites, bots and software for businesses. AI and backend engineer: 12 PRs merged into Google DeepMind's repository, 7 systems running unattended.",
     ogt: "Aleksandr Shulgin: websites, bots and software that run on their own",
     ogd: "Every work told twice: in plain words and for engineers. 12 PRs merged into Google DeepMind's repository, 7 systems running unattended.",

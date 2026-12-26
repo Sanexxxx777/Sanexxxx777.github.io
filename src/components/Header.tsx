@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
-import { proofHref } from "../i18n/dict";
+import { cvHref, hireHref, proofHref } from "../i18n/dict";
 import { scrollToId } from "../lib/scroll";
 import { GameGlyph } from "./GameGlyph";
 
@@ -26,7 +26,7 @@ export function Header() {
       <button type="button" onClick={() => go("services")} data-cta="nav-services">{t.nav.services}</button>
       <button type="button" onClick={() => go("works")} data-cta="nav-works">{t.nav.works}</button>
       <a href={proofHref(lang)} data-cta="nav-proof">{t.nav.proof}</a>
-      <a href={`/cv/?lang=${lang}`} data-cta="nav-cv">{t.nav.cv}</a>
+      <a href={cvHref(lang)} data-cta="nav-cv">{t.nav.cv}</a>
       <a className="nav-game" href={`/game/?lang=${lang}`} target="_blank" rel="noopener" data-cta="nav-game">
         <GameGlyph className="glyph" eyeClass="glyph-eye" />{t.nav.game}
       </a>
@@ -52,7 +52,7 @@ export function Header() {
       {open && (
         <nav id="site-sheet" className="sheet" aria-label={lang === "ru" ? "Меню" : "Menu"}>
           {items}
-          <a href={`/hire/?lang=${lang}`} data-cta="sheet-hire">{t.nav_hire}</a>
+          <a href={hireHref(lang)} data-cta="sheet-hire">{t.nav_hire}</a>
           <a href="https://shulgin.is-a.dev/store" data-cta="nav-store">{t.nav_store}</a>
         </nav>
       )}

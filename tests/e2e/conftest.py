@@ -15,11 +15,15 @@ from playwright.sync_api import sync_playwright
 BASE = os.environ.get("E2E_BASE", "https://shulgin.is-a.dev").rstrip("/")
 WORKER = "https://order-intake.site-check-worker.workers.dev/order"
 
+SERVICES = ["trading-software", "telegram-bots-crm", "ai-code-repair", "websites", "ai-agents"]
+
 # path -> <html lang> it must have; "auto" = the page follows the visitor's browser language (test_auto_language)
 PAGES = {
     "/": "en", "/ru/": "ru",
-    "/hire/": "auto", "/cv/": "auto", "/proof/": "en", "/ru/proof/": "ru", "/privacy/": "ru",
-    "/check/": "ru", "/studio/": "auto", "/video/": "auto", "/curated-claude-code/": "en",
+    "/hire/": "ru", "/hire/en/": "en", "/cv/": "ru", "/cv/en/": "en", "/video/": "ru", "/video/en/": "en",
+    "/proof/": "en", "/ru/proof/": "ru", "/cases/portfolio/": "en", "/ru/cases/portfolio/": "ru",
+    **{f"/{s}/": "en" for s in SERVICES}, **{f"/ru/{s}/": "ru" for s in SERVICES},
+    "/privacy/": "ru", "/check/": "ru", "/studio/": "auto", "/curated-claude-code/": "en",
     "/cases/agent-graph-inspector/": "en", "/agent-graph-inspector/demo.html": "en",
     "/store/": "auto", "/store/en/": "en", "/store/qwerty/": "auto", "/store/en/qwerty/": "en",
     "/store/mascot/": "ru", "/store/prosto/": "auto", "/store/prosto/en/": "en",

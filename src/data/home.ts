@@ -48,6 +48,8 @@ export const home = {
   other_keys: { ru: "Другие услуги", en: "Other services" },
   free_t: { ru: "Уже есть сайт? Бесплатно проверю, не нарушает ли он закон о персональных данных. Это минута.", en: "" },
   free_l: { ru: "Проверить сайт", en: "" },
+  more_page: { ru: "Подробнее: что входит, цены, ответы", en: "Read more: what is included, prices, answers" },
+  more_talk: { ru: "Подробнее: что умеет, ответы на вопросы", en: "Read more: what it does, questions answered" },
   packs: { ru: "Все пакеты с ценами", en: "All packages with prices" },
 
   works_h: { ru: "Работы", en: "Work" },
@@ -118,6 +120,7 @@ export type Feature = {
   by?: Bi;
   link?: { href: Bi; text: Bi; cta: string; blank?: boolean };
   code?: string;           // public repository
+  story?: Bi;              // the page that tells how it was made
   want?: string;           // id of the service (services.ts) the "I want this" button asks for
 };
 
@@ -178,6 +181,7 @@ export const features: Feature[] = [
     eng: { ru: "Собирает из журнала прогона одну HTML-страницу: граф, шкалу времени и критический путь. В демо 392 секунды работы агентов уложились в 85 по часам, из них 59 держат три узла.", en: "Turns a run journal into one HTML page: the graph, a wall-clock timeline and the critical path. In the demo 392 agent-seconds fit into 85 on the clock, and three nodes hold 59 of them." },
     link: { href: same("https://shulgin.is-a.dev/agent-graph-inspector/demo.html"), text: { ru: "Открыть демо", en: "Open the demo" }, cta: "work-link-agent-graph-inspector", blank: true },
     code: "https://github.com/Sanexxxx777/agent-graph-inspector",
+    story: same("/cases/agent-graph-inspector/"),
   },
   {
     id: "game", tone: "fog", art: "wideshot", img: "/game/stonewake.jpg",

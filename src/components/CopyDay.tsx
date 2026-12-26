@@ -124,6 +124,7 @@ export function CopyDay() {
           </p>
         </div>
       </div>
+      <ul className="day-yours">{t.yours.map((x) => <li key={x.en}>{x[lang]}</li>)}</ul>
       <p className="day-fair">{t.fair[lang]}</p>
     </section>
   );

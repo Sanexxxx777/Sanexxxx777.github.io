@@ -1,47 +1,79 @@
 /* Language = URL for bilingual static pages, as prerender.mjs does for the home page.
-   One source, public/<page>/index.html: <html lang="en">, EN head, body text in [data-ru]/[data-en]
-   spans. Two built pages: dist/<page>/index.html (EN) and dist/ru/<page>/index.html (RU).
+   One source, public/<src>/index.html, with both languages in [data-ru]/[data-en]; two built pages,
+   each with one language in its HTML. PAGES says which language the source head is written in (`base`,
+   also the address people pass around) and where each language lives.
    Runs after prerender, before brand-nav (which then stamps one-language tabs into each page).
    Per language:
-   - <html lang>; on RU every head tag with data-ru-content takes that value (<title>: its text)
-   - the other language's spans are dropped; a bare <span data-xx> is unwrapped, a span with
-     other attributes only loses data-xx
-   - href + data-href-ru + data-href-en resolve to the page language's href
-   Any data-ru/data-en/data-ru-content/data-href-* left over fails the build (a span nested in a
-   language span, another attribute order): a silent miss would ship both languages on one URL. */
+   - <html lang>; on the other language every head tag with data-<lang>-content takes that value
+     (<title>: its text)
+   - the other language's elements are dropped; a bare <span data-xx> is unwrapped, anything else
+     only loses data-xx
+   - href + data-href-ru + data-href-en, aria-label + data-aria-*, data-src/data-src-en and the poster
+     of a film card resolve to the page's language
+   - <!-- lang-hop -->, <!-- lang-links -->, <!-- lang-switch -->, <!-- counter --> become the shared snippets
+   Anything of this left over fails the build (a span nested in a language span, another attribute
+   order): a silent miss would ship both languages on one URL. */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { COUNTER, glue, hop, langLinks, SWITCH } from "./lang-snippets.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const PAGES = ["proof"];
+const PAGES = [
+  { src: "proof", base: "en", en: "/proof/", ru: "/ru/proof/" },
+  { src: "cases/portfolio", base: "en", glue: true, en: "/cases/portfolio/", ru: "/ru/cases/portfolio/" },
+  { src: "hire", base: "ru", ru: "/hire/", en: "/hire/en/" },
+  { src: "cv", base: "ru", ru: "/cv/", en: "/cv/en/" },
+  { src: "video", base: "ru", ru: "/video/", en: "/video/en/" },
+];
 
 /* a language span with no span inside it */
 const SPAN = /<span([^>]*?)\sdata-(ru|en)(?=[\s>])([^>]*)>((?:(?!<\/?span[\s>])[\s\S])*?)<\/span>/g;
+/* the same on a paragraph, a table or a JSON-LD script; its spans are gone by then */
+const BLOCK = /<(p|table|div|section|script)([^>]*?)\sdata-(ru|en)(?=[\s>])([^>]*)>((?:(?!<\/?\1[\s>])[\s\S])*?)<\/\1>/g;
 const HREF = /\shref="[^"]*"\sdata-href-ru="([^"]*)"\sdata-href-en="([^"]*)"/g;
-const META = /(<meta\s[^>]*?\scontent=")[^"]*("[^>]*?)\sdata-ru-content="([^"]*)"/g;
-const TITLE = /<title data-ru-content="([^"]*)">[^<]*<\/title>/;
-const LEFT = /\sdata-(?:ru|en)(?=[\s>])|\sdata-ru-content=|\sdata-href-(?:ru|en)=/;
+const ARIA = /\sdata-aria-ru="([^"]*)"\sdata-aria-en="([^"]*)"\saria-label="[^"]*"/g;
+const LEFT = /\sdata-(?:ru|en)(?=[\s>])|\sdata-(?:ru|en)-content=|\sdata-(?:href|aria|src|poster)-(?:ru|en)=|<!-- lang-/;
 
-function build(src, lang, rel) {
+function build(src, page, lang) {
+  const { base } = page, other = base === "en" ? "ru" : "en", rel = `${page.src}/index.html`;
+  const META = new RegExp(`(<meta\\s[^>]*?\\scontent=")[^"]*("[^>]*?)\\sdata-${other}-content="([^"]*)"`, "g");
+  const TITLE = new RegExp(`<title data-${other}-content="([^"]*)">[^<]*</title>`);
   let html = src;
-  if (lang === "ru") {
-    if (!TITLE.test(html)) throw new Error(`static-lang: ${rel}: no <title data-ru-content>`);
-    html = html.replace(/<html lang="en">/, '<html lang="ru">')
+  if (!TITLE.test(html)) throw new Error(`static-lang: ${rel}: no <title data-${other}-content>`);
+  if (lang !== base) {
+    html = html.replace(`<html lang="${base}">`, `<html lang="${lang}">`)
       .replace(TITLE, (_, t) => `<title>${t}</title>`)
-      .replace(META, (_, a, b, ru) => `${a}${ru}${b}`);
+      .replace(META, (_, a, b, v) => `${a}${v}${b}`);
   } else {
-    html = html.replace(/(<title) data-ru-content="[^"]*"/, "$1")
-      .replace(/(<meta\s[^>]*?)\sdata-ru-content="[^"]*"/g, "$1");
+    html = html.replace(new RegExp(`(<title) data-${other}-content="[^"]*"`), "$1")
+      .replace(new RegExp(`(<meta\\s[^>]*?)\\sdata-${other}-content="[^"]*"`, "g"), "$1");
   }
   html = html
     .replace(SPAN, (_, pre, l, post, inner) => {
       if (l !== lang) return "";
+      if (page.glue && l === "ru") inner = glue(inner);
       const attrs = (pre + post).trim();
       return attrs ? `<span ${attrs}>${inner}</span>` : inner;
     })
-    .replace(HREF, (_, ru, en) => ` href="${lang === "ru" ? ru : en}"`);
+    .replace(BLOCK, (_, tag, pre, l, post, inner) => (l === lang ? `<${tag}${pre}${post}>${inner}</${tag}>` : ""))
+    .replace(HREF, (_, ru, en) => ` href="${lang === "ru" ? ru : en}"`)
+    .replace(ARIA, (_, ru, en) => ` aria-label="${lang === "ru" ? ru : en}"`)
+    /* a film with its own English version */
+    .replace(/<button[^>]*\sdata-src-en="[^"]*"[\s\S]*?<\/button>/g, (card) => {
+      const file = card.match(/\sdata-src-en="([^"]*)"/)[1], poster = (card.match(/\sdata-poster-en="([^"]*)"/) || [])[1];
+      card = card.replace(/\sdata-(?:src|poster)-en="[^"]*"/g, "");
+      if (lang === "ru") return card;
+      card = card.replace(/\sdata-src="[^"]*"/, ` data-src="${file}"`);
+      return poster ? card.replace(/(<img[^>]*?\ssrc=")[^"]*"/, `$1${poster}"`) : card;
+    })
+    .replace("<!-- lang-hop -->", () => hop({ ru: page.ru, en: page.en, bare: base, lang }))
+    .replace("<!-- lang-links -->", () => langLinks({ ru: page.ru, en: page.en, lang }))
+    .replace("<!-- lang-switch -->", () => SWITCH)
+    .replace("<!-- counter -->", () => COUNTER)
+    /* the rules that hid the other language have nothing left to hide */
+    .replace(/\s*html\[lang="(?:ru|en)"\] \[data-(?:ru|en)\]\{display:none\}/g, "");
   const left = html.match(LEFT);
   if (left) {
     const at = html.indexOf(left[0]);
@@ -51,14 +83,12 @@ function build(src, lang, rel) {
 }
 
 for (const page of PAGES) {
-  const file = join(dist, page, "index.html");
-  const src = readFileSync(file, "utf8");
-  if ((src.match(/<html lang="en">/g) || []).length !== 1) throw new Error(`static-lang: ${page}: source must be <html lang="en">`);
-  const out = [["en", file], ["ru", join(dist, "ru", page, "index.html")]];
-  for (const [lang, to] of out) {
-    const html = build(src, lang, `${page}/index.html`);
+  const src = readFileSync(join(dist, page.src, "index.html"), "utf8");
+  if (src.split(`<html lang="${page.base}">`).length !== 2) throw new Error(`static-lang: ${page.src}: source must be <html lang="${page.base}">`);
+  for (const lang of ["en", "ru"]) {
+    const to = join(dist, page[lang], "index.html"), html = build(src, page, lang);
     mkdirSync(dirname(to), { recursive: true });
     writeFileSync(to, html);
-    console.log(`static-lang: ${lang} -> ${to.replace(root + "/", "")} (${html.length} bytes)`);
+    console.log(`static-lang: ${lang} -> dist${page[lang]} (${html.length} bytes)`);
   }
 }

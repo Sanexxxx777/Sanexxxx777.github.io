@@ -68,7 +68,7 @@ def test_404_page(open_page):
     assert w.status == 404
 
 
-@pytest.mark.parametrize("path", ["/", "/ru/", "/hire/", "/proof/"])
+@pytest.mark.parametrize("path", ["/", "/ru/", "/hire/", "/proof/", "/ru/trading-software/", "/cases/portfolio/"])
 def test_reduced_motion_renders(open_page, path):
     w = open_page(path, width=390, reduced=True)
     assert w.status == 200

@@ -24,6 +24,7 @@ import type { Film } from "../src/data/films";
 import { releases } from "../src/data/releases";
 import { principles } from "../src/data/principles";
 import { services } from "../src/data/services";
+import { landings } from "../src/data/landings";
 
 const ROOT = join(__dirname, "..", "..");
 const SITE = "https://shulgin.is-a.dev";
@@ -121,14 +122,16 @@ Release v0.2.0 (September 2026) added the \`proof\` skill: an evidence ladder - 
 function buildLlmsTxt(): string {
   const pages: [string, string][] = [
     ["Home", `${SITE}/`],
-    ["Custom development: backend, integrations, AI", `${SITE}/hire/`],
-    ["CV: engineer, AI and Python backend", `${SITE}/cv/`],
+    ...landings.map((l): [string, string] => [`${l.crumb.en}: ${l.h1.en}`, `${SITE}/${l.slug}/`]),
+    ["All packages with prices", `${SITE}/hire/en/`],
+    ["CV: engineer, AI and Python backend", `${SITE}/cv/en/`],
     ["Evidence", `${SITE}/proof/`],
+    ["How this site was made: seven months from a black screen to a world of keycaps", `${SITE}/cases/portfolio/`],
     ["Engineering case: Agent Graph Inspector", `${SITE}/cases/agent-graph-inspector/`],
     ["Free site check", `${SITE}/check/`],
     ["Flood any website (interactive wow site)", `${SITE}/flood/`],
     ["Burn the Letter (interactive ritual site)", `${SITE}/burn/`],
-    ["Code-made video (UI and explainer videos)", `${SITE}/video/`],
+    ["Code-made video (UI and explainer videos)", `${SITE}/video/en/`],
     ["Curated Claude Code", `${SITE}/curated-claude-code/`],
     ["Store: ready-made products", `${SITE}/store/`],
     ["Hire, plain language", `${SITE}/store/prosto/`],
@@ -198,6 +201,18 @@ function buildLlmsFullTxt(): string {
     section("## Films rendered from code", films.map(filmLine)),
     section("## Timeline", releases.map((r) => `- ${r.ver} (${r.when.en}): ${r.title.en}. ${r.body.en}`)),
     section("## Services", services.map((x) => `- ${x.title.en}${x.price ? `, from $${x.price}` : ""}: ${x.text.en} ${x.get.map((g) => g.en).join(". ")}.`)),
+    section("## Service pages", landings.flatMap((l) => [
+      `### ${l.h1.en}`,
+      `${SITE}/${l.slug}/ (Russian: ${SITE}/ru/${l.slug}/)`,
+      l.lede.en,
+      ...l.does.map((d) => `- ${d.h.en}: ${d.p.en}`),
+      ...(l.prices ?? []).map((p) => `- ${p.what.en}: from $${p.price}`),
+      ...l.qa.filter((x) => x.a.en).map((x) => `- Q: ${x.q.en} A: ${x.a.en}`),
+      "",
+    ])),
+    section("## The story of this site", [
+      `${SITE}/cases/portfolio/ (Russian: ${SITE}/ru/cases/portfolio/): the first version went live on May 7, 2026, black with red letters. In December 2026 it was rebuilt in three days as a bright world of keycaps. The page shows five versions under one slider, says why the site had to change, what broke on the way and how it is built.`,
+    ]),
     section("## How I work", principles.map((p) => `- ${p.h.en}: ${p.p.en}`)),
     section("## Stack", [stackTags.join(", ")]),
 
@@ -222,11 +237,11 @@ function buildLlmsFullTxt(): string {
     ]),
 
     section("## Hire me", [
-      `${SITE}/hire/: custom development (backend, integrations and AI) for founders and businesses, EN/RU. Opens with delivered client work: two sites with their owners' reviews (horsesfarm.ru, me4tut.ru), Telegram and MAX bots for a travel agency that send requests and client chats straight into amoCRM with no middleman service, and the author's own content factory. Four kinds of work: bots and automation (including trading bots), integrations and backend (including direct integrations that replace per-operation middleman services), AI inside workflows (including a harness for AI coding agents), repairing and finishing prototypes or inherited code. Fixed-scope packages with from-prices (Telegram bot, workflow automation, AI chat widget, vibe-code rescue, landing page, data scraping, and more), then the figures: x13 order submit speed-up in the author's own trading system (290-596 ms to 18-41 ms, March 2026), 12 merged PRs in google-deepmind/formal-conjectures, systems running in production. A message composer on the page prepares the request locally and opens Telegram or email; nothing is sent to a server.`,
+      `${SITE}/hire/en/ (Russian: ${SITE}/hire/): custom development (backend, integrations and AI) for founders and businesses. Opens with delivered client work: two sites with their owners' reviews (horsesfarm.ru, me4tut.ru), Telegram and MAX bots for a travel agency that send requests and client chats straight into amoCRM with no middleman service, and the author's own content factory. Four kinds of work: bots and automation (including trading bots), integrations and backend (including direct integrations that replace per-operation middleman services), AI inside workflows (including a harness for AI coding agents), repairing and finishing prototypes or inherited code. Fixed-scope packages with from-prices (Telegram bot, workflow automation, AI chat widget, vibe-code rescue, landing page, data scraping, and more), then the figures: x13 order submit speed-up in the author's own trading system (290-596 ms to 18-41 ms, March 2026), 12 merged PRs in google-deepmind/formal-conjectures, systems running in production. A message composer on the page prepares the request locally and opens Telegram or email; nothing is sent to a server.`,
     ]),
 
     section("## CV", [
-      `${SITE}/cv/: a short CV, EN/RU, printable (Cmd+P gives white A4 pages with links spelled out). Engineer: AI and Python backend, GMT+10, remote or relocation (EU, Asia, UAE), full-time, contract or freelance. About two years of hands-on work, self-taught, building with AI tools. Four selected works (trading infrastructure with results only, Content Factory, Agent Graph Inspector, Qwerty Switcher), 12 merged PRs in google-deepmind/formal-conjectures (including seven Lean 4 formalizations and #4379, which links an external formal disproof), open-source repositories, delivered client sites and services, experience, stack and languages.`,
+      `${SITE}/cv/en/ (Russian: ${SITE}/cv/): a short CV, printable (Cmd+P gives white A4 pages with links spelled out). Engineer: AI and Python backend, GMT+10, remote or relocation (EU, Asia, UAE), full-time, contract or freelance. About two years of hands-on work, self-taught, building with AI tools. Four selected works (trading infrastructure with results only, Content Factory, Agent Graph Inspector, Qwerty Switcher), 12 merged PRs in google-deepmind/formal-conjectures (including seven Lean 4 formalizations and #4379, which links an external formal disproof), open-source repositories, delivered client sites and services, experience, stack and languages.`,
     ]),
 
     section("## Free site check", [
@@ -238,7 +253,7 @@ function buildLlmsFullTxt(): string {
     ]),
 
     section("## Code-made video", [
-      `${SITE}/video/: short UI videos of an app and explainer videos for a company, every frame built in code (HTML/CSS rendered frame by frame to MP4), delivered in 16:9, 1:1 and 9:16 from one source. From 4 000 RUB (UI video, up to 15 s) and 5 000 RUB (explainer, up to 30 s); the samples play on the page. EN/RU.`,
+      `${SITE}/video/en/ (Russian: ${SITE}/video/): short UI videos of an app and explainer videos for a company, every frame built in code (HTML/CSS rendered frame by frame to MP4), delivered in 16:9, 1:1 and 9:16 from one source. From 4 000 RUB (UI video, up to 15 s) and 5 000 RUB (explainer, up to 30 s); the samples play on the page.`,
     ]),
 
     section("## Curated Claude Code", [CURATED_CLAUDE_CODE_TEXT]),

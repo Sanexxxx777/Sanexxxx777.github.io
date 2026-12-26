@@ -89,6 +89,7 @@ function Cell({ f }: { f: Feature }) {
             {want && <button type="button" className={`key ${f.link ? "ghosted" : ""}`} onClick={() => ask(want.ask[lang])} data-cta={`want-${f.id}`}>{home.want[lang]}</button>}
             {f.art === "flood" && <HoldToFlood />}
             {f.code && view === "eng" && <a className="plainlink" href={f.code} target="_blank" rel="noopener noreferrer" data-cta={`${f.link?.cta}-code`}>{lang === "ru" ? "Код на GitHub" : "Code on GitHub"}</a>}
+            {f.story && <a className="plainlink" href={f.story[lang]} data-cta={`${f.link?.cta}-story`}>{lang === "ru" ? "Как я его сделал" : "How I built it"}</a>}
           </p>
         )}
         {f.id === "flagship-trading" && <Subsystems />}

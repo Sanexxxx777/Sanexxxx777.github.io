@@ -1,4 +1,5 @@
 import { useI18n } from "../i18n/I18nContext";
+import { cvHref, hireHref } from "../i18n/dict";
 import { home } from "../data/home";
 import { Composer } from "./Composer";
 import { useLoop } from "../lib/useLoop";
@@ -28,8 +29,8 @@ export function Contact() {
         ))}
       </ul>
       <div className="contact-two">
-        <div><h3>{home.hire_h[lang]}</h3><p>{home.hire_p[lang]}</p><a className="key" href={`/cv/?lang=${lang}`} data-cta="contact-cv">{home.hire_l[lang]}</a></div>
-        <div><h3>{home.price_h[lang]}</h3><p>{home.price_p[lang]}</p><a className="key" href={`/hire/?lang=${lang}#packages`} data-cta="contact-prices">{home.price_l[lang]}</a></div>
+        <div><h3>{home.hire_h[lang]}</h3><p>{home.hire_p[lang]}</p><a className="key" href={cvHref(lang)} data-cta="contact-cv">{home.hire_l[lang]}</a></div>
+        <div><h3>{home.price_h[lang]}</h3><p>{home.price_p[lang]}</p><a className="key" href={`${hireHref(lang)}#packages`} data-cta="contact-prices">{home.price_l[lang]}</a></div>
       </div>
       <div className="dawn">
         <img src="/scene/dawn.webp" alt={lang === "ru" ? "Три призрака на клавишах машут на прощание" : "Three ghosts on keycaps wave goodbye"} loading="lazy" decoding="async" />

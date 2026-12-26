@@ -308,7 +308,6 @@ Live: https://shulgin.is-a.dev/store/agents/
 - **A website, end to end** (service, 13 s) - Three pieces of work, how an order runs, and what the client keeps. Each piece is labelled on screen: the first two are our own reference builds, the third one runs for a real client. https://shulgin.is-a.dev/films/web-turnkey.mp4
 - **Content Factory** (service, 40 s) - A full day of the factory: one topic in the morning, five posts on a schedule by the evening. The interface on screen was drawn for the film rather than screenshotted, so it stays readable at any width. https://shulgin.is-a.dev/films/cf-factory.mp4
 - **Qwerty Switcher** (product, 20 s) - A promo for the macOS layout switcher, version 0.12. A full-screen keyboard types a word in the wrong layout, and it gets fixed from the fourth letter. The camera pulls back, and the keyboard turns out to be the app's own window. The window is built from a real screenshot. The keystrokes are recorded from a real mechanical keyboard. The music was made in Lyria 4 for this film. https://shulgin.is-a.dev/films/qwerty.mp4
-- **VPN 25** (my own build, 15 s) - A service we built and run: registration, an account area, the key, renewal. The film shows the work rather than selling a subscription, so it carries no prices. Screens captured from the live site. https://shulgin.is-a.dev/films/vpn25.mp4
 - **Agent Graph Inspector** (tool, open source, 15 s) - One real 25-agent run taken apart: 392 seconds if you add every agent up, 85 on the wall clock. Every number comes from the live demo. https://shulgin.is-a.dev/films/agi.mp4
 - **Kadr** (engine, open source, 34 s) - A clip about the engine that renders every other one here: HTML, CSS and a paused timeline captured frame by frame into MP4. Built end to end on the upstream pipeline: six frames, six parallel workers, assembly and frame checks by machine. https://shulgin.is-a.dev/films/kadr.mp4
 - **Open source** (repositories, 13 s) - An index of the public repositories: 32 of our own, 33 stars, 25 under MIT. Two public forks are excluded from the count, and the licence split is shown as it is. https://shulgin.is-a.dev/films/opensource.mp4
@@ -346,6 +345,98 @@ Live: https://shulgin.is-a.dev/store/agents/
 - A film about your business, no shooting: Your photos and a couple of paragraphs are enough. I take care of the script, the frames and the editing. For your site, social media and client meetings. Price changed? I edit one line, not the whole film. In English, in Russian or both.
 - Software that trades by your rules: Wallet search, copy trading on decentralised exchanges, bots for your own strategy. You set the rules, the software follows them around the clock. Thousands of wallets checked by the history of their trades. Limits per trade and per day, alerts in Telegram and a stop button. Runs on your server, the wallet keys stay with you.
 
+## Service pages
+
+### Trading software that follows your rules
+https://shulgin.is-a.dev/trading-software/ (Russian: https://shulgin.is-a.dev/ru/trading-software/)
+Wallet search, copy trading on decentralised exchanges, bots for your own strategy. You set the rules, the software keeps to them around the clock.
+- Finds whom to follow: It checks thousands of wallets by the history of their trades. In one such run it went through 4,961 wallets and 684 thousand trades of two weeks. 949 passed.
+- Repeats the trades: The leader buys and a second later so do you, with the same share of the account. If the price has moved past your limit in that second, the software skips the trade.
+- Keeps the risk: A limit per coin, a limit per trade, a daily stop. Once the daily stop has worked, nothing is bought until morning.
+- Trades your own strategy: Have an idea of your own? First we check it on the history of trades, then switch it on. If it did not work on history, I will say so before you risk any money.
+- Reports in Telegram: Trades, errors and the total of the day arrive as messages. The stop button is there too.
+- Q: How much will I make? A: I make no promises here. It depends on the market and on whom you follow. The software answers for speed, accuracy and limits.
+- Q: Who holds the money and the keys? A: You do. The software runs on your server and the wallet keys stay with you. After the handover the code is yours too.
+- Q: Can I try it without money first? A: Yes. At first the software only writes what it would buy and why. You look at its decisions and switch the real trades on yourself.
+- Q: Which exchanges does it work with? A: With decentralised ones. Tell me where you trade. I will check what a program can do there and answer honestly.
+- Q: What is it written in? A: In Python. Where milliseconds count, in Rust. In my own system that cut order submission from 290-596 to 18-41 milliseconds.
+- Q: Do you use it yourself? A: Yes, my trading systems run around the clock on my own money. I do not publish the methods, but I will talk you through how it is built.
+
+### The bot answers your client and files the request itself
+https://shulgin.is-a.dev/telegram-bots-crm/ (Russian: https://shulgin.is-a.dev/ru/telegram-bots-crm/)
+Lives in Telegram or another messenger. Asks the questions, books a time, sends a reminder the day before. You get a finished request with the whole chat.
+- Asks and books: It asks your questions, offers a time and reminds about the visit the day before. At night too.
+- Files the request in the CRM: The contact, the answers and the chat go straight into the client's card. No more copying by hand.
+- Collects requests from everywhere: The site, chats, email and spreadsheets end up in one place. How many came and from where is visible in Telegram.
+- Sends the news: Only to those who agreed, with an opt-out button.
+- Loses no messages: Connection to Telegram lost? The bot sends the message again by itself.
+- A bot that takes requests: from $119
+- Requests from everywhere in one CRM: from $89
+- An AI chat on your site that answers from your materials: from $89
+- Q: What if I use another CRM? A: Any CRM a program can connect to will do. I check yours before we start and tell you what is possible.
+- Q: How is this better than a connector service? A: A connector charges per operation: the more requests, the higher the bill. A direct link is paid for once. If a ready-made service is cheaper for you, I will say so.
+- Q: Does the bot need AI? A: Not always. Clear questions and buttons are enough to book a client. AI helps when the bot answers questions from your materials. It hands the hard ones to a person.
+- Q: Where is the client data kept? A: In your CRM and on your server. The access and the code stay with you.
+- Q: Can I see similar work? A: Yes, two bots for a travel agency: a questionnaire, broadcasts and a direct link to the CRM.
+
+### AI built it and it keeps breaking? I will finish it
+https://shulgin.is-a.dev/ai-code-repair/ (Russian: https://shulgin.is-a.dev/ru/ai-code-repair/)
+Cursor, Lovable or Bolt got the project to “almost works”. From here it takes a person: find the cause, close the holes and launch.
+- Secret keys: A key left in the page code is visible to any visitor. I remove such keys and help you replace them with new ones.
+- Sign-in and access: I check that nobody can open another person's account just by changing a number in the address.
+- Forms and requests: A request has to reach you. If it did not, the person has to know.
+- Bugs: I find the cause, fix it and show with a check that it no longer breaks.
+- Phones and speed: I look at narrow screens and slow connections, not only at my own laptop.
+- Launch: The domain, the server, backups and a Telegram alert if something goes down.
+- Repair of an AI-built project: from $119
+- A faster site, measured before and after: from $49
+- Server safety: from $49
+- Q: Is it not easier to rewrite it? A: Sometimes it is, and then I will say so. More often there is a working core, and fixing it costs less than starting over.
+- Q: What should I send for an estimate? A: A link to the site and a couple of words about what breaks. If there is code, access to it. Within a day you will know whether I take it, what it costs and when it is ready.
+- Q: What does the review look like? A: The finding, how it was found, the proof, the fix and how it was checked. The sample is public: I reviewed my own site and found a real bug in it.
+- Q: Do you use AI yourself? A: Yes, every day. The difference is in the checks: every fix is confirmed by a test or a measurement, not by the word “done”.
+- Q: What stays with me? A: The code, the domain, the access and a short guide. You can go on with me, with another developer or with the same AI.
+
+### A website you edit yourself, even from a phone
+https://shulgin.is-a.dev/websites/ (Russian: https://shulgin.is-a.dev/ru/websites/)
+I design it for your business, write the texts and launch it. From then on you change prices, photos and news: sign in with a code from email, no developer needed.
+- A look of your own: A horse yard is not an anticafe, and their sites are different too. I do not start from templates.
+- Edits without a developer: You change a price or a photo, press Save, and the site is updated. The photo shrinks by itself and the previous version is kept.
+- Requests in Telegram: A visitor leaves a request and it reaches you right away.
+- Ready for search: Clear titles, fast loading, a site map and markup for Google and AI search. I do not promise a position: the search engine decides that.
+- Wow, if you want it: A page can sink, burn from a match or grow into a town of keycaps. A character can move into a site you already have.
+- A one-page website: from $79
+- A living character for your site: from $49
+- Your product story told by 24,000 particles: from $119
+- Q: How is it better than a site builder? A: Not always better. If a ready template is enough for you, I will say so. Your own site makes sense when you do not want to look like everyone else, depend on someone's plan or ask a developer for every change.
+- Q: What do you need from me? A: Tell me about the business and send the photos you have. No specification needed, a voice message is fine.
+- Q: How do I change prices and photos? A: You open the sign-in page, get a code by email, edit the text or upload a photo. No password to remember.
+- Q: What if I already have a site? A: I will look at what gets in the way: speed, phones, texts, the form. Sometimes a few changes are enough and you do not need a new site.
+
+### An assistant that keeps watch and reports what matters
+https://shulgin.is-a.dev/ai-agents/ (Russian: https://shulgin.is-a.dev/ru/ai-agents/)
+It checks sites and prices, reads emails and documents, puts a report together. You get a short message, and only when something has changed.
+- Watch: Competitors' prices, stock, news, tenders, mentions. Public sources only.
+- Sort: Emails, documents, forms: it takes out what matters and puts it into a spreadsheet or a CRM.
+- Answer: A chat on your site answers clients from your materials. A hard question goes to a person.
+- Write: One topic in the morning, posts on five platforms in your voice by evening. You can stop any post in advance.
+- Check itself: The assistant shows where a figure came from. Emails to clients and payments wait for your approval.
+- Data collection and reports: from $79
+- An AI chat for your site: from $89
+- A dashboard with live figures: from $119
+- Content factory: from $250
+- A harness for an AI agent that writes code: from $290
+- Q: What if the AI gets it wrong? A: Any of them can, so we do not take its word for it. The assistant takes figures from a source and shows it, and does nothing irreversible without your yes.
+- Q: Where does my data go? A: I tell you before we start: what the AI will see, where it is stored and who has access. Nothing extra is sent to it.
+- Q: How is this different from a chatbot? A: A chatbot waits for a question. An assistant goes to work on a schedule, checks things and writes to you when it finds something important.
+- Q: Can I see finished ones? A: The transfer watcher and the report writer are described on the home page: in plain words and separately for engineers.
+- Q: Do you make tools for developers too? A: Yes. My open-source Agent Graph Inspector turns the log of an AI agent run into a map: who waited for whom and where the time went.
+
+
+## The story of this site
+
+https://shulgin.is-a.dev/cases/portfolio/ (Russian: https://shulgin.is-a.dev/ru/cases/portfolio/): the first version went live on May 7, 2026, black with red letters. In December 2026 it was rebuilt in three days as a bright world of keycaps. The page shows five versions under one slider, says why the site had to change, what broke on the way and how it is built.
+
 ## How I work
 
 - You say what gets in the way: In your own words or as a voice message. No specification needed.
@@ -379,11 +470,11 @@ https://shulgin.is-a.dev/cases/agent-graph-inspector/: how a multi-agent run is 
 
 ## Hire me
 
-https://shulgin.is-a.dev/hire/: custom development (backend, integrations and AI) for founders and businesses, EN/RU. Opens with delivered client work: two sites with their owners' reviews (horsesfarm.ru, me4tut.ru), Telegram and MAX bots for a travel agency that send requests and client chats straight into amoCRM with no middleman service, and the author's own content factory. Four kinds of work: bots and automation (including trading bots), integrations and backend (including direct integrations that replace per-operation middleman services), AI inside workflows (including a harness for AI coding agents), repairing and finishing prototypes or inherited code. Fixed-scope packages with from-prices (Telegram bot, workflow automation, AI chat widget, vibe-code rescue, landing page, data scraping, and more), then the figures: x13 order submit speed-up in the author's own trading system (290-596 ms to 18-41 ms, March 2026), 12 merged PRs in google-deepmind/formal-conjectures, systems running in production. A message composer on the page prepares the request locally and opens Telegram or email; nothing is sent to a server.
+https://shulgin.is-a.dev/hire/en/ (Russian: https://shulgin.is-a.dev/hire/): custom development (backend, integrations and AI) for founders and businesses. Opens with delivered client work: two sites with their owners' reviews (horsesfarm.ru, me4tut.ru), Telegram and MAX bots for a travel agency that send requests and client chats straight into amoCRM with no middleman service, and the author's own content factory. Four kinds of work: bots and automation (including trading bots), integrations and backend (including direct integrations that replace per-operation middleman services), AI inside workflows (including a harness for AI coding agents), repairing and finishing prototypes or inherited code. Fixed-scope packages with from-prices (Telegram bot, workflow automation, AI chat widget, vibe-code rescue, landing page, data scraping, and more), then the figures: x13 order submit speed-up in the author's own trading system (290-596 ms to 18-41 ms, March 2026), 12 merged PRs in google-deepmind/formal-conjectures, systems running in production. A message composer on the page prepares the request locally and opens Telegram or email; nothing is sent to a server.
 
 ## CV
 
-https://shulgin.is-a.dev/cv/: a short CV, EN/RU, printable (Cmd+P gives white A4 pages with links spelled out). Engineer: AI and Python backend, GMT+10, remote or relocation (EU, Asia, UAE), full-time, contract or freelance. About two years of hands-on work, self-taught, building with AI tools. Four selected works (trading infrastructure with results only, Content Factory, Agent Graph Inspector, Qwerty Switcher), 12 merged PRs in google-deepmind/formal-conjectures (including seven Lean 4 formalizations and #4379, which links an external formal disproof), open-source repositories, delivered client sites and services, experience, stack and languages.
+https://shulgin.is-a.dev/cv/en/ (Russian: https://shulgin.is-a.dev/cv/): a short CV, printable (Cmd+P gives white A4 pages with links spelled out). Engineer: AI and Python backend, GMT+10, remote or relocation (EU, Asia, UAE), full-time, contract or freelance. About two years of hands-on work, self-taught, building with AI tools. Four selected works (trading infrastructure with results only, Content Factory, Agent Graph Inspector, Qwerty Switcher), 12 merged PRs in google-deepmind/formal-conjectures (including seven Lean 4 formalizations and #4379, which links an external formal disproof), open-source repositories, delivered client sites and services, experience, stack and languages.
 
 ## Free site check
 
@@ -395,7 +486,7 @@ https://shulgin.is-a.dev/flood/: an interactive site with a flooding effect. Typ
 
 ## Code-made video
 
-https://shulgin.is-a.dev/video/: short UI videos of an app and explainer videos for a company, every frame built in code (HTML/CSS rendered frame by frame to MP4), delivered in 16:9, 1:1 and 9:16 from one source. From 4 000 RUB (UI video, up to 15 s) and 5 000 RUB (explainer, up to 30 s); the samples play on the page. EN/RU.
+https://shulgin.is-a.dev/video/en/ (Russian: https://shulgin.is-a.dev/video/): short UI videos of an app and explainer videos for a company, every frame built in code (HTML/CSS rendered frame by frame to MP4), delivered in 16:9, 1:1 and 9:16 from one source. From 4 000 RUB (UI video, up to 15 s) and 5 000 RUB (explainer, up to 30 s); the samples play on the page.
 
 ## Curated Claude Code
 
@@ -409,4 +500,4 @@ Release v0.2.0 (September 2026) added the `proof` skill: an evidence ladder - de
 
 https://shulgin.is-a.dev/store/: ready-made products only: Qwerty Switcher (a free macOS keyboard-layout switcher, no subscription) and Living Mascot (source code of a living canvas character, $19). Custom work lives on /hire/, video on /video/, plain-language services for small businesses on /store/prosto/.
 
-Generated from src/data on 2026-12-25; do not edit by hand.
+Generated from src/data on 2026-12-26; do not edit by hand.

@@ -1,5 +1,5 @@
 import { useI18n } from "../i18n/I18nContext";
-import { proofHref } from "../i18n/dict";
+import { cvHref, proofHref } from "../i18n/dict";
 import { home } from "../data/home";
 import { toEn, toRu } from "../lib/layoutFix";
 import { useRef } from "react";
@@ -25,7 +25,7 @@ export function Hero() {
   return (
     <section className="hero" id="intro">
       <div className="hero-head">
-        <p className="hero-role"><b>{home.role[lang]}</b> {home.open[lang]}</p>
+        <p className="hero-role"><b>{home.role[lang]}</b> <a href={cvHref(lang)} data-cta="hero-cv">{home.open[lang]}</a></p>
         <Headline text={home.h1[lang]} lang={lang} />
         {lang === "ru" ? (
           <p className="hero-facts">Мой софт повторяет сделки сильных кошельков через секунду после них, а боты турагентства сами заводят заявки в CRM. Google DeepMind <a href={proofHref("ru")} data-cta="hero-proof-math">12 раз принял мой код</a> в свой репозиторий.</p>

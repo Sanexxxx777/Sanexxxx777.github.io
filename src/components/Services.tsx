@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useI18n } from "../i18n/I18nContext";
+import { hireHref } from "../i18n/dict";
 import { home } from "../data/home";
-import { services, type Service } from "../data/services";
+import { servicePage, services, type Service } from "../data/services";
 import { useOrder } from "../lib/orderForm";
 import { smoothBehavior } from "../lib/scroll";
 
@@ -115,6 +116,7 @@ export function Services() {
                 <button type="button" className="key key-main" onClick={() => ask(cur.ask[lang])} data-cta={`service-want-${cur.id}`}>{(cur.talk ? home.talk : home.want)[lang]}</button>
               </div>
               {cur.note && <p className="svc-note">{cur.note[lang]}</p>}
+              {cur.page && <p className="svc-more"><a href={servicePage(cur.page, lang)} data-cta={`service-page-${cur.id}`}>{(cur.talk ? home.more_talk : home.more_page)[lang]}</a></p>}
             </div>
           </div>
           <div className="svc-row" data-wide={!!cur.wide} role="group" aria-label={home.other_keys[lang]}>
@@ -144,7 +146,7 @@ export function Services() {
 
       <div className="svc-foot">
         {lang === "ru" && <p>{home.free_t.ru} <a href="/check/" data-cta="service-check">{home.free_l.ru}</a></p>}
-        <a href={`/hire/?lang=${lang}#packages`} data-cta="service-packs">{home.packs[lang]}</a>
+        <a href={`${hireHref(lang)}#packages`} data-cta="service-packs">{home.packs[lang]}</a>
       </div>
     </section>
   );

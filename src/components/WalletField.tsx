@@ -98,8 +98,8 @@ export function WalletField() {
           <h2 id="field-h">{t.h[lang]}</h2>
           <p className="field-lead">{t.p[lang]}</p>
           <p className="field-go">
-            {live && <button type="button" className="key key-main" onClick={go} data-cta="field-press">{t.press[lang]}</button>}
-            <button type="button" className={`key ${live ? "ghosted" : "key-main"}`} onClick={() => ask(services.find((s) => s.id === "trading")!.ask[lang])} data-cta="want-trading">{t.want[lang]}</button>
+            {live && <button type="button" className="key ghosted" onClick={go} data-cta="field-press">{t.press[lang]}</button>}
+            <button type="button" className="key key-main" onClick={() => ask(services.find((s) => s.id === "trading")!.ask[lang])} data-cta="want-trading">{t.want[lang]}</button>
           </p>
           <dl className="field-facts">
             {t.facts.map((x) => <div key={x.n.en}><dt>{x.n[lang]}</dt><dd>{x.t[lang]}</dd></div>)}

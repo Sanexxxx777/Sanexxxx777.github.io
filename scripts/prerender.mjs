@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const { render, META } = await import(pathToFileURL(join(root, "dist-ssr", "entry-server.js")).href);
+const { render, META, home } = await import(pathToFileURL(join(root, "dist-ssr", "entry-server.js")).href);
 
 const SITE = "https://shulgin.is-a.dev";
 const template = readFileSync(join(dist, "index.html"), "utf8");
@@ -55,6 +55,11 @@ function page(lang) {
   set("property", "og:image:alt", m.alt);
   set("name", "twitter:image:alt", m.alt);
   html = html.replaceAll("/cover.png?v=", "/cover-ru.png?v=");
+  /* the machine-readable card: same person and site (@id stays), the page itself is the Russian one */
+  html = swap(html, /"@id": "https:\/\/shulgin\.is-a\.dev\/#page",\s*"url": "[^"]*",\s*"name": "[^"]*",\s*"inLanguage": "en"/,
+    `"@id": "${url}#page",\n          "url": "${url}",\n          "name": "${esc(m.title)}",\n          "inLanguage": "ru"`, "ProfilePage");
+  html = swap(html, /"jobTitle": "[^"]*"/, `"jobTitle": "${home.role.ru}"`, "jobTitle");
+  html = swap(html, /"description": "I build[^"]*"/, `"description": "${esc(m.desc)}"`, "description of the person");
   html = swap(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`, "canonical");
   return html;
 }

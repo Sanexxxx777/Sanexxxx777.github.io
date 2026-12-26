@@ -152,7 +152,7 @@ PACKAGES = {"site": "Landing Page", "bot": "Telegram Bot", "leads": "Workflow Au
 
 
 def test_home_prices_match_the_order_page(open_page):
-    pg = open_page("/hire/?lang=en").page
+    pg = open_page("/hire/en/").page
     cards = pg.locator(".pkg").evaluate_all("es => es.map(e => e.textContent)")
     home = open_page("/").page
     for key, name in PACKAGES.items():

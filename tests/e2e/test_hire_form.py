@@ -8,7 +8,7 @@ TASK = "Нужен бот для записи клиентов в салон, с
 
 
 def form(open_page, width=390, lang="ru"):
-    w = open_page(f"/hire/?lang={lang}", width=width)
+    w = open_page("/hire/" if lang == "ru" else "/hire/en/", width=width)
     pg = w.page
     pg.locator("#brief").scroll_into_view_if_needed()
     return w, pg

@@ -20,7 +20,7 @@ const TABS = [
   { id: "services", ru: "Услуги", en: "Services", href: { ru: "/ru/#services", en: "/#services" } },
   { id: "works", ru: "Работы", en: "Work", href: { ru: "/ru/#works", en: "/#works" } },
   { id: "proof", ru: "Открытый код", en: "Open source", href: { ru: "/ru/proof/", en: "/proof/" } },
-  { id: "cv", ru: "Резюме", en: "CV", href: { ru: "/cv/?lang=ru", en: "/cv/?lang=en" } },
+  { id: "cv", ru: "Резюме", en: "CV", href: { ru: "/cv/", en: "/cv/en/" } },
   /* the game is its own full-screen site: a new tab keeps the portfolio open */
   { id: "game", ru: "Игра", en: "Game", beta: { ru: "бета", en: "beta" }, newTab: true,
     href: { ru: "/game/?lang=ru", en: "/game/?lang=en" } },
@@ -30,7 +30,7 @@ const TABS = [
 /* dist path -> tab that IS this page (its crumb then goes: the lit tab says where you are) */
 function currentTab(rel) {
   if (rel === "proof/index.html" || rel === "ru/proof/index.html") return "proof";
-  if (rel === "cv/index.html") return "cv";
+  if (rel === "cv/index.html" || rel === "cv/en/index.html") return "cv";
   return null;
 }
 
@@ -120,6 +120,6 @@ for (const file of pages(dist)) {
   writeFileSync(file, stamp(rel === "check/index.html" ? daylight(html) : html, rel));
   count++;
 }
-/* 9 static pages since /lab/ (35 pages) was closed 12.11.2026; a drop below = a page lost its header */
-if (count < 9) throw new Error(`brand-nav: only ${count} brand-bar pages, expected 9+`);
+/* 24 static pages since the service pages of 26.12.2026; a drop below = a page lost its header */
+if (count < 24) throw new Error(`brand-nav: only ${count} brand-bar pages, expected 24+`);
 console.log(`brand-nav: tabs stamped into ${count} pages`);

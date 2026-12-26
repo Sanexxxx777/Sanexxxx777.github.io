@@ -32,7 +32,7 @@ def test_head_meta_and_share_image(req, path):
     og = (re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', head)
           or re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', head))
     assert og, "no og:image"
-    img = get(req, og.group(1))
+    img = get(req, og.group(1).replace("https://shulgin.is-a.dev", BASE))   # of this build, not of the live one
     assert img.status == 200, f"og:image {og.group(1)} -> {img.status}"
     im = Image.open(io.BytesIO(img.body()))
     assert im.size[0] >= 1200 and im.size[1] >= 600, f"og:image is {im.size}"
@@ -63,7 +63,7 @@ def test_home_languages_point_at_each_other(req):
 
 def test_pr_count_is_the_same_everywhere(req):
     """The number of merged DeepMind PRs must not drift between pages and metadata."""
-    texts = {p: get(req, BASE + p).text() for p in ("/", "/ru/", "/proof/", "/ru/proof/", "/cv/", "/hire/")}
+    texts = {p: get(req, BASE + p).text() for p in ("/", "/ru/", "/proof/", "/ru/proof/", "/cv/", "/cv/en/", "/hire/", "/hire/en/")}
     texts["llms.txt"] = get(req, BASE + "/llms.txt").text()
     counts = {}
     for p, t in texts.items():

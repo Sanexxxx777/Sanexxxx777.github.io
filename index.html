@@ -10,11 +10,11 @@
     <link rel="preload" as="image" href="/scene/day.webp" media="(min-width: 561px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/scene/day-p.webp" media="(max-width: 560px)" fetchpriority="high" />
     <!-- One-time hop for Russian-language browsers landing on "/" with no stored choice (the language
-         switch stores one). Never for bots: navigator.webdriver is true under automation. -->
+         switch stores one). Never for robots (the same list as scripts/lang-snippets.mjs). -->
     <script>
       (function () {
         try {
-          if (location.pathname !== "/" || navigator.webdriver) return;
+          if (location.pathname !== "/" || navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|inspectiontool|renderresources/i.test(navigator.userAgent)) return;
           if (localStorage.getItem("lang")) return;
           if ((navigator.language || "").toLowerCase().indexOf("ru") === 0)
             location.replace("/ru/" + location.search + location.hash);
@@ -22,7 +22,7 @@
       })();
     </script>
 
-    <title>Aleksandr Shulgin - AI &amp; backend engineer</title>
+    <title>Aleksandr Shulgin: websites, bots, AI, trading software</title>
     <meta name="description" content="I build websites, bots and software for businesses. AI and backend engineer: 12 PRs merged into Google DeepMind's repository, 7 systems running unattended." />
     <meta name="author" content="Aleksandr Shulgin" />
     <link rel="canonical" href="https://shulgin.is-a.dev/" />
@@ -54,19 +54,43 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Aleksandr Shulgin",
-      "url": "https://shulgin.is-a.dev/",
-      "jobTitle": "Full-cycle engineer: bots, automation, websites, AI agents",
-      "email": "sanexxx777@gmail.com",
-      "description": "I build websites, bots and software for businesses. AI and backend engineer: 12 PRs merged into Google DeepMind's repository, 7 systems running unattended.",
-      "image": "https://shulgin.is-a.dev/cover.png?v=20261224",
-      "knowsAbout": ["Python", "TypeScript", "AI agents", "LLM integrations", "trading systems", "Lean 4"],
-      "sameAs": [
-        "https://github.com/Sanexxxx777",
-        "https://t.me/Aleksandr_NFA",
-        "https://www.linkedin.com/in/shulgin-dev/",
-        "https://shulgin.is-a.dev/proof/"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://shulgin.is-a.dev/#website",
+          "url": "https://shulgin.is-a.dev/",
+          "name": "Aleksandr Shulgin",
+          "alternateName": ["Александр Шульгин", "shulgin.is-a.dev"],
+          "inLanguage": ["en", "ru"],
+          "publisher": { "@id": "https://shulgin.is-a.dev/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://shulgin.is-a.dev/#page",
+          "url": "https://shulgin.is-a.dev/",
+          "name": "Aleksandr Shulgin: websites, bots, AI, trading software",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://shulgin.is-a.dev/#website" },
+          "mainEntity": { "@id": "https://shulgin.is-a.dev/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://shulgin.is-a.dev/#person",
+          "name": "Aleksandr Shulgin",
+          "alternateName": ["Александр Шульгин", "Alexander Shulgin", "Aleksandr_NFA", "Sanexxxx777"],
+          "url": "https://shulgin.is-a.dev/",
+          "jobTitle": "AI and backend engineer",
+          "email": "sanexxx777@gmail.com",
+          "description": "I build websites, bots and software for businesses. AI and backend engineer: 12 PRs merged into Google DeepMind's repository, 7 systems running unattended.",
+          "image": "https://shulgin.is-a.dev/cover.png?v=20261224",
+          "knowsAbout": ["websites", "Telegram bots", "CRM integrations", "AI agents", "LLM integrations", "trading software", "Python", "TypeScript", "Lean 4"],
+          "knowsLanguage": ["ru", "en"],
+          "sameAs": [
+            "https://github.com/Sanexxxx777",
+            "https://t.me/Aleksandr_NFA",
+            "https://www.linkedin.com/in/shulgin-dev/"
+          ]
+        }
       ]
     }
     </script>
@@ -77,14 +101,14 @@
          и в исходном HTML не было ни одной ссылки — в том числе на политику данных,
          что наша же проверка /check/ отмечает как нарушение. -->
     <noscript>
-      <p>Aleksandr Shulgin — engineer: bots, automation, websites, AI agents.</p>
+      <p>Aleksandr Shulgin, engineer: bots, automation, websites, AI agents.</p>
       <ul>
         <li><a href="/proof/">Open source</a></li>
         <li><a href="/check/">Website check</a></li>
         <li><a href="/privacy/">Data and privacy</a></li>
         <li><a href="mailto:sanexxx777@gmail.com">sanexxx777@gmail.com</a></li>
       </ul>
-      <p lang="ru">Александр Шульгин — инженер: боты, автоматизация, сайты, ИИ-агенты.
+      <p lang="ru">Александр Шульгин, инженер: боты, автоматизация, сайты, ИИ-агенты.
         <a href="/privacy/">Данные и приватность</a>.</p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

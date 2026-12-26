@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<!-- Two pages from this file, one per language: scripts/static-lang.mjs -->
+<title data-ru-content="Как я сделал сайт-портфолио: от чёрного экрана к клавишам">How I built my portfolio: from a black screen to keycaps</title>
+<meta name="description" content="Seven months it was black with red letters, then in three days it became a world of keycaps. What changed, why, what broke on the way and how it is built." data-ru-content="Семь месяцев сайт был чёрным с красными буквами, а за три дня стал миром из клавиш. Что менялось, почему, что ломалось по пути и как всё устроено.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://shulgin.is-a.dev/cases/portfolio/" data-href-ru="https://shulgin.is-a.dev/ru/cases/portfolio/" data-href-en="https://shulgin.is-a.dev/cases/portfolio/">
+<link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/cases/portfolio/">
+<link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/cases/portfolio/">
+<link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/cases/portfolio/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shulgin.is-a.dev/cases/portfolio/" data-ru-content="https://shulgin.is-a.dev/ru/cases/portfolio/">
+<meta property="og:title" content="How this site became a world of keycaps" data-ru-content="Как этот сайт стал миром из клавиш">
+<meta property="og:description" content="Seven months black with red letters, then three days in December. What changed, why and what broke on the way." data-ru-content="Семь месяцев чёрный с красными буквами, потом три дня в декабре. Что менялось, почему и что ломалось по пути.">
+<meta property="og:image" content="https://shulgin.is-a.dev/og/case-portfolio-en.jpg" data-ru-content="https://shulgin.is-a.dev/og/case-portfolio-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The first version of the site next to the current one" data-ru-content="Первая версия сайта рядом с нынешней">
+<meta property="og:locale" content="en_US" data-ru-content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8fc3ea">
+<link rel="icon" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/brand/brand.css">
+<link rel="stylesheet" href="/brand/service.css">
+<script type="application/ld+json" data-en>{"@context":"https://schema.org","@type":"TechArticle","headline":"How this site became a world of keycaps","description":"The seven-month history of one portfolio: what changed, why, what broke and how it is built.","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://shulgin.is-a.dev/og/case-portfolio-en.jpg","mainEntityOfPage":"https://shulgin.is-a.dev/cases/portfolio/","author":{"@type":"Person","@id":"https://shulgin.is-a.dev/#person","name":"Aleksandr Shulgin","url":"https://shulgin.is-a.dev/"}}</script>
+<script type="application/ld+json" data-ru>{"@context":"https://schema.org","@type":"TechArticle","headline":"Как этот сайт стал миром из клавиш","description":"История одного портфолио за семь месяцев: что менялось, почему, что ломалось и как всё устроено.","inLanguage":"ru","datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://shulgin.is-a.dev/og/case-portfolio-ru.jpg","mainEntityOfPage":"https://shulgin.is-a.dev/ru/cases/portfolio/","author":{"@type":"Person","@id":"https://shulgin.is-a.dev/#person","name":"Александр Шульгин","url":"https://shulgin.is-a.dev/"}}</script>
+<style>
+  .c-hero { background: var(--sky); padding: clamp(18px, 2.4vw, 40px) var(--pad) clamp(40px, 5vw, 80px); }
+  .c-hero h1 { max-width: 13em; margin-top: 12px; }
+  .c-time { margin: clamp(26px, 3.4vw, 52px) 0 0; }
+  .c-frames { position: relative; height: min(56vw, 78svh); border-radius: 16px; overflow: hidden; background: #12171f; box-shadow: 0 10px 0 #6f9cc9; }
+  .c-frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; clip-path: inset(0 0 0 var(--cut, 0%)); }
+  .c-frames i { position: absolute; top: 0; bottom: 0; left: var(--edge, -10px); width: 4px; margin-left: -2px; background: var(--coral); }
+  .c-time input { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 56px; margin: 22px 0 0; background: none; cursor: grab; touch-action: pan-y; }
+  .c-time input:active { cursor: grabbing; }
+  .c-time input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #12171f; }
+  .c-time input::-moz-range-track { height: 6px; border-radius: 3px; background: #12171f; }
+  .c-time input::-webkit-slider-thumb { -webkit-appearance: none; width: 62px; height: 58px; margin-top: -27px; border: 0; background: url(/scene/capc.webp) center / 100% 100% no-repeat; }
+  .c-time input::-moz-range-thumb { width: 62px; height: 58px; border: 0; border-radius: 0; background: url(/scene/capc.webp) center / 100% 100% no-repeat; }
+  .c-dates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px clamp(10px, 2vw, 30px); margin-top: 8px; }
+  .c-dates button { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 48px; cursor: pointer; color: #1f2d3b; line-height: 1.35; }
+  .c-dates button:focus-visible { outline: 3px solid #0a62c9; outline-offset: 3px; border-radius: 6px; }
+  .c-dates b { display: block; color: var(--ink); font-size: 1.1em; }
+  .c-dates b span { display: inline-block; } .c-dates b { margin-bottom: 7px; background: linear-gradient(var(--coral), var(--coral)) 0 100% / 0 4px no-repeat; width: fit-content; padding-bottom: 4px; transition: background-size 0.25s; }
+  .c-dates button[aria-pressed="true"] b { background-size: 100% 4px; }
+  .c-text { max-width: 40em; } .c-text p + p { margin-top: 1em; }
+  .c-shot { margin-top: clamp(30px, 4vw, 60px); } .c-shot video, .c-shot img { width: 100%; height: auto; border-radius: 16px; }
+  @media (max-width: 820px) {
+    .c-frames { height: 62svh; min-height: 380px; aspect-ratio: 390 / 600; max-width: 100%; margin-inline: auto; }
+    .c-dates { grid-template-columns: minmax(0, 1fr); margin-top: 14px; } .c-dates li { display: none; } .c-dates li:has([aria-pressed="true"]) { display: block; }
+  }
+</style>
+<!-- lang-hop -->
+<!-- counter -->
+<script src="/brand/service.js" defer></script>
+</head>
+<body>
+<header class="brand-bar">
+  <div class="brand-bar__in">
+    <a class="brand-bar__logo" href="/">SHULGIN.IS-A<span class="brand-bar__dot">.</span></a>
+    <span class="brand-bar__crumb"><span data-ru>История сайта</span><span data-en>The story of the site</span></span>
+    <div class="brand-bar__right">
+      <div class="brand-bar__lang"><!-- lang-links --></div>
+      <a class="brand-bar__hire" href="/hire/en/" data-href-ru="/hire/" data-href-en="/hire/en/" data-cta="header-hire"><span data-ru>Заказать</span><span data-en>Hire me</span></a>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="c-hero">
+  <h1><span data-ru>Как этот сайт стал миром из клавиш</span><span data-en>How this site became a world of keycaps</span></h1>
+  <p class="s-lede"><span data-ru>Семь месяцев он был чёрным, с красными буквами. Потом я собрал его заново за три дня. Потяните клавишу и посмотрите, как он менялся.</span><span data-en>For seven months it was black with red letters. Then I rebuilt it in three days. Drag the key and watch it change.</span></p>
+  <figure class="c-time" id="time">
+    <div class="c-frames">
+      <picture><source media="(max-width: 820px)" srcset="/cases/portfolio/v1-p.webp"><img src="/cases/portfolio/v1.webp" width="1440" height="900" alt="" fetchpriority="high"></picture>
+      <picture><source media="(max-width: 820px)" srcset="/cases/portfolio/v2-p.webp"><img src="/cases/portfolio/v2.webp" width="1440" height="900" alt="" decoding="async"></picture>
+      <picture><source media="(max-width: 820px)" srcset="/cases/portfolio/v3-p.webp"><img src="/cases/portfolio/v3.webp" width="1440" height="900" alt="" decoding="async"></picture>
+      <picture><source media="(max-width: 820px)" srcset="/cases/portfolio/v4-p.webp"><img src="/cases/portfolio/v4.webp" width="1440" height="900" alt="" decoding="async"></picture>
+      <picture><source media="(max-width: 820px)" srcset="/cases/portfolio/v5-p.webp"><img src="/cases/portfolio/v5.webp" width="1440" height="900" alt="" decoding="async"></picture>
+      <i aria-hidden="true"></i>
+    </div>
+    <input type="range" min="0" max="4" step="0.01" value="4" data-aria-ru="Версия сайта по времени" data-aria-en="Version of the site by date" aria-label="Version of the site by date" data-cta="case-time">
+    <ol class="c-dates">
+      <li><button type="button"><b><span data-ru>7 мая</span><span data-en>May 7</span></b> <span data-ru>Первая версия: чёрный фон и термины</span><span data-en>The first version: black and full of terms</span></button></li>
+      <li><button type="button"><b><span data-ru>25 июня</span><span data-en>June 25</span></b> <span data-ru>Громче буквы, живая сетка на фоне</span><span data-en>Louder letters, a living net behind them</span></button></li>
+      <li><button type="button"><b><span data-ru>10 сентября</span><span data-en>September 10</span></b> <span data-ru>Меньше лозунгов, больше доказательств</span><span data-en>Fewer slogans, more proof</span></button></li>
+      <li><button type="button"><b><span data-ru>11 декабря</span><span data-en>December 11</span></b> <span data-ru>Отзыв заказчика на первом экране</span><span data-en>A client's words on the first screen</span></button></li>
+      <li><button type="button"><b><span data-ru>25 декабря</span><span data-en>December 25</span></b> <span data-ru>Светлый мир из клавиш</span><span data-en>A bright world of keycaps</span></button></li>
+    </ol>
+  </figure>
+</section>
+
+<dl class="s-facts">
+  <div><dt><span data-ru>правок с первой версии, больше одной в день</span><span data-en>changes since the first version, more than one a day</span></dt><dd>269</dd></div>
+  <div><dt><span data-ru>на новый мир: 23, 24 и 25 декабря</span><span data-en>for the new world: December 23, 24 and 25</span></dt><dd><span data-ru>3 дня</span><span data-en>3 days</span></dd></div>
+  <div><dt><span data-ru>проверок главной страницы в браузере перед каждой публикацией</span><span data-en>browser checks of the home page before every release</span></dt><dd>83</dd></div>
+</dl>
+
+<section class="s-part s-two">
+  <h2><span data-ru>Почему пришлось переделать</span><span data-en>Why it had to change</span></h2>
+  <div class="c-text">
+    <p><span data-ru>Старый сайт выглядел солидно, но говорил только с программистами. Хозяин кафе открывал его и видел чёрный экран, красные буквы и слова вроде «бэкенд» и «прод».</span><span data-en>The old site looked serious but spoke only to programmers. A cafe owner opened it and saw a black screen, red letters and words like “backend” and “prod”.</span></p>
+    <p><span data-ru>Поэтому каждая работа теперь рассказана дважды: простыми словами и отдельно для инженеров. Переключатель один, факты одни и те же.</span><span data-en>So every work is now told twice: in plain words and separately for engineers. One switch, the same facts.</span></p>
+    <p><span data-ru>А ещё сайт был похож на сотни других сайтов разработчиков. Я продаю сайты, которые запоминаются, и своим собственным доказывал обратное.</span><span data-en>It also looked like hundreds of other developer sites. I sell sites people remember, and my own was proving the opposite.</span></p>
+  </div>
+</section>
+
+<section class="s-part s-two">
+  <h2><span data-ru>Почему клавиши</span><span data-en>Why keycaps</span></h2>
+  <div class="c-text">
+    <p><span data-ru>У меня есть приложение, которое чинит раскладку: набрали «ghbdtn», получили «привет». Из этой мелочи вырос весь мир. Заголовок сайта сначала появляется не в той раскладке и сам себя исправляет, а буквы из поля падают в пейзаж клавишами.</span><span data-en>I have an app that fixes the keyboard layout: you type with the wrong one and it corrects the word. The whole world grew out of that small thing. The headline first appears in the wrong layout and corrects itself, and the letters you type fall into the landscape as keycaps.</span></p>
+    <p><span data-ru>Дальше клавиша стала языком сайта. Клавиша включает ночь. На девяти клавишах живут услуги. За 4961 клавишей в тёмном поле стоят кошельки трейдеров, которых проверила моя программа.</span><span data-en>From there the keycap became the language of the site. A key switches the night on. The services live on nine keys. Behind 4,961 keys in a dark field are the traders' wallets my software has checked.</span></p>
+    <figure class="c-shot"><video muted loop playsinline preload="none" poster="/scene/day.webp" width="1920" height="1080" data-loop="/scene/day.mp4" data-aria-ru="Живой пейзаж из клавиш на первом экране" data-aria-en="The living landscape of keycaps on the first screen" aria-label="The living landscape of keycaps on the first screen"></video></figure>
+  </div>
+</section>
+
+<section class="s-part s-two">
+  <h2><span data-ru>Что ломалось по пути</span><span data-en>What broke on the way</span></h2>
+  <ul class="s-does">
+    <li><h3><span data-ru>Прыгал не тот</span><span data-en>The wrong one jumped</span></h3><p><span data-ru>Наводишь на букву «П», а подпрыгивает призрак. Он стоял рядом, но его невидимый край закрывал клавишу. Нашёл с одного сообщения «призрак дрожит на привете».</span><span data-en>You point at a letter and the ghost jumps instead. It stood nearby, but its invisible edge covered the key. One message, “the ghost trembles at hello”, was enough to find it.</span></p></li>
+    <li><h3><span data-ru>Настоящий айфон ниже, чем кажется</span><span data-en>A real iPhone is shorter than it seems</span></h3><p><span data-ru>В проверках экран был высотой 844 точки, а Safari со своими панелями оставляет 664. Заголовок лёг прямо на призраков. Теперь каждая сцена проверяется и на низком экране.</span><span data-en>In my checks the screen was 844 points high, but Safari with its bars leaves 664. The headline landed right on the ghosts. Now every scene is checked on a low screen too.</span></p></li>
+    <li><h3><span data-ru>Ролики дёргались</span><span data-en>The loops twitched</span></h3><p><span data-ru>Нейросеть рисует красивое движение, но конец не совпадает с началом. Написал программу, которая выравнивает скорость, сшивает петлю и вырезает фон.</span><span data-en>AI draws beautiful motion, but the end never meets the beginning. I wrote a program that evens out the speed, closes the loop and cuts out the background.</span></p></li>
+    <li><h3><span data-ru>Без анимации слова слипались</span><span data-en>Without animation the words collided</span></h3><p><span data-ru>Кто отключил движение в настройках телефона, видел заголовок поверх заголовка. Поправил, и теперь это отдельная проверка.</span><span data-en>People who turn motion off in their phone settings saw one headline on top of another. Fixed, and now it is a check of its own.</span></p></li>
+  </ul>
+</section>
+
+<section class="s-part s-two">
+  <h2><span data-ru>Как это устроено</span><span data-en>How it is built</span></h2>
+  <ul class="s-does">
+    <li><h3><span data-ru>Страница</span><span data-en>The page</span></h3><p><span data-ru>React и TypeScript, но посетитель получает готовый HTML: текст виден ещё до загрузки программы.</span><span data-en>React and TypeScript, but the visitor gets finished HTML: the text is there before the program loads.</span></p></li>
+    <li><h3><span data-ru>Сцены</span><span data-en>The scenes</span></h3><p><span data-ru>Картинки и движение нарисовала Gemini по моим описаниям. Падающие буквы, поле кошельков, призраки, ночь и «один день программы» написаны кодом и отвечают на касание.</span><span data-en>Gemini drew the pictures and the motion from my descriptions. The falling letters, the field of wallets, the ghosts, the night and “one day of the software” are code and answer to a touch.</span></p></li>
+    <li><h3><span data-ru>Вес</span><span data-en>The weight</span></h3><p><span data-ru>Ролик на клавише весит от 100 до 420 килобайт и загружается, только когда до него долистали. Просите экономить трафик? Останутся картинки.</span><span data-en>A loop on a key weighs 100 to 420 kilobytes and loads only when you scroll to it. Asked your browser to save data? You get still pictures.</span></p></li>
+    <li><h3><span data-ru>ИИ и я</span><span data-en>AI and me</span></h3><p><span data-ru>Код пишу вместе с Claude и не скрываю этого. Что строить, что выбросить и когда хватит, решаю сам, а каждую правку подтверждает проверка в браузере.</span><span data-en>I write the code together with Claude and do not hide it. What to build, what to throw away and when to stop is my call, and every change is confirmed by a check in a browser.</span></p></li>
+  </ul>
+</section>
+
+<section class="s-keys">
+  <h2><span data-ru>Хотите такой же, но про ваше дело?</span><span data-en>Want one like this about your business?</span></h2>
+  <p class="s-lede"><span data-ru>Сцену и героев придумаю под вас. Простой сайт, который вы правите сами, тоже делаю.</span><span data-en>I will make up a scene and characters for you. I also make simple sites you edit yourself.</span></p>
+  <p class="s-go"><a class="btn" href="/websites/" data-href-ru="/ru/websites/" data-href-en="/websites/" data-cta="case-portfolio-websites"><span data-ru>Посмотреть сайты и цены</span><span data-en>See websites and prices</span></a><a class="btn btn--quiet" href="/" data-href-ru="/ru/" data-href-en="/" data-cta="case-portfolio-home"><span data-ru>На главную, в мир из клавиш</span><span data-en>Home, to the world of keycaps</span></a></p>
+</section>
+</main>
+
+<footer class="s-foot">
+  <nav><a href="/" data-href-ru="/ru/" data-href-en="/"><span data-ru>Главная</span><span data-en>Home</span></a><a href="/websites/" data-href-ru="/ru/websites/" data-href-en="/websites/"><span data-ru>Сайты</span><span data-en>Websites</span></a><a href="/proof/" data-href-ru="/ru/proof/" data-href-en="/proof/"><span data-ru>Открытый код</span><span data-en>Open source</span></a><a href="https://github.com/Sanexxxx777/Sanexxxx777.github.io" target="_blank" rel="noopener"><span data-ru>Исходный код сайта</span><span data-en>Source of this site</span></a></nav>
+</footer>
+<script src="/cases/portfolio/time.js"></script>
+<!-- lang-switch -->
+</body>
+</html>

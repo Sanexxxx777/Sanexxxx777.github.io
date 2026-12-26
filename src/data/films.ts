@@ -66,18 +66,6 @@ export const films: Film[] = [
     hasEn: true,
   },
   {
-    id: "vpn25",
-    title: { ru: "VPN 25", en: "VPN 25" },
-    kind: { ru: "своя работа", en: "my own build" },
-    lang: "ru",
-    seconds: 15,
-    desc: {
-      ru: "Сервис, который мы построили и держим: регистрация, кабинет, ключ, продление. Ролик показывает работу, а не продаёт подписку, поэтому цен в нём нет. Экраны сняты с живого сайта.",
-      en: "A service we built and run: registration, an account area, the key, renewal. The film shows the work rather than selling a subscription, so it carries no prices. Screens captured from the live site.",
-    },
-    style: { ru: "протяжка без единого реза", en: "one continuous pull, no cuts" },
-  },
-  {
     id: "agi",
     title: { ru: "Agent Graph Inspector", en: "Agent Graph Inspector" },
     kind: { ru: "инструмент, открытый код", en: "tool, open source" },

@@ -1,130 +1,256 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- By hand. lastmod = the day the text of the page changed. scripts/check-sitemap.mjs fails the build when a page is missing here. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://shulgin.is-a.dev/</loc>
-    <lastmod>2026-10-07</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/" />
   </url>
   <url>
     <loc>https://shulgin.is-a.dev/ru/</loc>
-    <lastmod>2026-10-07</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/store/</loc>
-    <lastmod>2026-07-17</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://shulgin.is-a.dev/trading-software/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/trading-software/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/trading-software/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/trading-software/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/store/en/</loc>
-    <lastmod>2026-07-17</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://shulgin.is-a.dev/ru/trading-software/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/trading-software/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/trading-software/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/trading-software/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/store/mascot/</loc>
-    <lastmod>2026-07-17</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://shulgin.is-a.dev/telegram-bots-crm/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/telegram-bots-crm/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/telegram-bots-crm/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/telegram-bots-crm/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/store/prosto/</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://shulgin.is-a.dev/ru/telegram-bots-crm/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/telegram-bots-crm/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/telegram-bots-crm/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/telegram-bots-crm/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/store/prosto/en/</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://shulgin.is-a.dev/ai-code-repair/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/ai-code-repair/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/ai-code-repair/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/ai-code-repair/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/ru/ai-code-repair/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/ai-code-repair/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/ai-code-repair/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/ai-code-repair/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/websites/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/websites/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/websites/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/websites/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/ru/websites/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/websites/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/websites/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/websites/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/ai-agents/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/ai-agents/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/ru/ai-agents/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/ai-agents/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/cases/portfolio/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/cases/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/cases/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/cases/portfolio/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/ru/cases/portfolio/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/cases/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/cases/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/cases/portfolio/" />
   </url>
   <url>
     <loc>https://shulgin.is-a.dev/proof/</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/proof/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/proof/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/proof/" />
   </url>
   <url>
     <loc>https://shulgin.is-a.dev/ru/proof/</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/proof/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/ru/proof/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/proof/" />
   </url>
   <url>
+    <loc>https://shulgin.is-a.dev/hire/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/hire/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/hire/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/hire/en/" />
+  </url>
+  <url>
     <loc>https://shulgin.is-a.dev/hire/</loc>
-    <lastmod>2026-10-06</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/hire/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/hire/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/hire/en/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/cv/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/cv/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/cv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/cv/en/" />
   </url>
   <url>
     <loc>https://shulgin.is-a.dev/cv/</loc>
-    <lastmod>2026-10-19</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/cv/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/cv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/cv/en/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/video/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/video/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/video/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/video/en/" />
   </url>
   <url>
     <loc>https://shulgin.is-a.dev/video/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/video/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/video/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/video/en/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/check/</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://shulgin.is-a.dev/store/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/flood/</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://shulgin.is-a.dev/store/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/burn/</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://shulgin.is-a.dev/store/en/qwerty/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/en/qwerty/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/qwerty/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/qwerty/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/curated-claude-code/</loc>
-    <lastmod>2026-09-07</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://shulgin.is-a.dev/store/qwerty/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/en/qwerty/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/qwerty/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/qwerty/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/privacy/</loc>
-    <lastmod>2026-09-10</lastmod>
-    <changefreq>yearly</changefreq>
+    <loc>https://shulgin.is-a.dev/store/prosto/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/prosto/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/prosto/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/prosto/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/studio/</loc>
-    <lastmod>2026-10-07</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://shulgin.is-a.dev/store/prosto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/prosto/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/prosto/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/prosto/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/agent-graph-inspector/demo.html</loc>
-    <lastmod>2026-10-07</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://shulgin.is-a.dev/store/factory/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/factory/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/factory/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/factory/" />
   </url>
   <url>
     <loc>https://shulgin.is-a.dev/store/factory/</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/factory/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/factory/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/factory/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/store/agents/</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://shulgin.is-a.dev/store/case-audit/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/case-audit/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/case-audit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/case-audit/" />
   </url>
   <url>
-    <loc>https://shulgin.is-a.dev/game/</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://shulgin.is-a.dev/store/case-audit/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/case-audit/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/case-audit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/case-audit/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/store/case-demo/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/case-demo/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/case-demo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/case-demo/" />
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/store/case-demo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shulgin.is-a.dev/store/case-demo/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shulgin.is-a.dev/store/case-demo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shulgin.is-a.dev/store/case-demo/" />
   </url>
   <url>
     <loc>https://shulgin.is-a.dev/cases/agent-graph-inspector/</loc>
-    <lastmod>2026-10-19</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/check/</loc>
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/studio/</loc>
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/curated-claude-code/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/agent-graph-inspector/demo.html</loc>
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/store/mascot/</loc>
+  </url>
+  <url>
+    <loc>https://shulgin.is-a.dev/store/agents/</loc>
   </url>
 </urlset>

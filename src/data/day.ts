@@ -15,6 +15,7 @@ export const day = {
   with: b("по вашим правилам", "by your rules"), without: b("без правил", "without rules"),
   again: b("Показать день ещё раз", "Play the day again"),
   want: b("Обсудить такой софт", "Talk about software like this"),
+  yours: [b("Работает на вашем сервере", "Runs on your server"), b("Ключи от кошелька у вас", "You keep the wallet keys"), b("Исходный код ваш", "The source code is yours"), b("Кнопка «Стоп» в Telegram", "A stop button in Telegram")],
   fair: b("День учебный, сделки придуманы. Правила такие же, как в моих рабочих ботах. В удачный день они срежут и часть прибыли.", "A training day with invented deals. The rules are the ones my working bots follow. On a lucky day they cut some of the profit too."),
   ask: b("Нужен торговый софт. На одну монету не больше {cap}, не покупать, если цена ушла на {slip}, стоп на день {stop}. Ещё важно: ", "I need trading software. No more than {cap} on one coin, no buying if the price moved by {slip}, a daily stop at {stop}. Also important: "),
   /* the leader's deed */
