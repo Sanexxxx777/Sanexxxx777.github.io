@@ -103,6 +103,8 @@ p { text-wrap: pretty; }
 /* the headline arrives in the wrong keyboard layout and is corrected word by word */
 .hw { position: relative; display: inline-block; border-radius: 0.12em; animation: hw-true 0.01s linear calc(0.75s + var(--i) * 0.11s) both, hw-mark 0.7s var(--out) calc(0.75s + var(--i) * 0.11s) both; }
 .hw::after { content: attr(data-w); position: absolute; left: 0; top: 0; white-space: nowrap; color: var(--ink); font-weight: 420; opacity: 0; animation: hw-wrong 0.01s linear calc(0.75s + var(--i) * 0.11s) both; }
+/* Russian letters are wider than the English words they stand for: smaller, so that neighbours never touch */
+html[lang="en"] .hw::after { font-size: 0.71em; letter-spacing: -0.045em; top: 0.215em; }
 @keyframes hw-true { from { color: transparent; } }
 @keyframes hw-wrong { from { opacity: 1; } to { opacity: 0; } }
 @keyframes hw-mark { 0% { background-color: transparent; } 1% { background-color: var(--mark); } 55% { background-color: var(--mark); } 100% { background-color: transparent; } }

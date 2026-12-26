@@ -6,8 +6,8 @@
    Per language:
    - <html lang>; on the other language every head tag with data-<lang>-content takes that value
      (<title>: its text)
-   - the other language's elements are dropped; a bare <span data-xx> is unwrapped, anything else
-     only loses data-xx
+   - the other language's elements are dropped, the rest only lose data-xx (the span stays:
+     the styles of these pages count on it)
    - href + data-href-ru + data-href-en, aria-label + data-aria-*, data-src/data-src-en and the poster
      of a film card resolve to the page's language
    - <!-- lang-hop -->, <!-- lang-links -->, <!-- lang-switch -->, <!-- counter --> become the shared snippets
@@ -55,7 +55,7 @@ function build(src, page, lang) {
       if (l !== lang) return "";
       if (page.glue && l === "ru") inner = glue(inner);
       const attrs = (pre + post).trim();
-      return attrs ? `<span ${attrs}>${inner}</span>` : inner;
+      return attrs ? `<span ${attrs}>${inner}</span>` : `<span>${inner}</span>`;
     })
     .replace(BLOCK, (_, tag, pre, l, post, inner) => (l === lang ? `<${tag}${pre}${post}>${inner}</${tag}>` : ""))
     .replace(HREF, (_, ru, en) => ` href="${lang === "ru" ? ru : en}"`)

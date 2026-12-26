@@ -145,3 +145,17 @@ def test_story_slider(open_page):
     pg.wait_for_function("document.querySelector('#time input').value === '2'")
     still = open_page("/ru/cases/portfolio/", width=390, reduced=True).page
     assert still.locator("#time input").input_value() == "4", "no ride without motion"
+
+
+def test_page_styles_survive_the_language_split(open_page):
+    """The split once dropped bare spans, and the promises on the order page ran into one sentence."""
+    for path in ("/hire/", "/hire/en/"):
+        tops = open_page(path, width=390).page.evaluate("[...document.querySelectorAll('.facts span')].map(e => Math.round(e.getBoundingClientRect().top))")
+        assert len(set(tops)) == 3, (path, tops)
+    assert open_page("/cv/", width=390).page.locator(".contacts span").count() >= 4
+
+
+def test_story_shows_its_own_language(open_page):
+    for path, sign in (("/cases/portfolio/", True), ("/ru/cases/portfolio/", False)):
+        names = open_page(path, width=1440).page.evaluate("[...document.querySelectorAll('.c-frames img')].map(i => i.src.split('/').pop())")
+        assert len(names) == 5 and all(("-en" in n) == sign for n in names[1:]), names

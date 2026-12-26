@@ -7,7 +7,7 @@ import { proofHref } from "../i18n/dict";
 export const home = {
   role: { ru: "ИИ и бэкенд-инженер", en: "AI and backend engineer" },
   open: { ru: "Открыт к найму и заказам, GMT+10", en: "Available for roles and projects, GMT+10" },
-  h1: { ru: "Делаю сайты, ботов и\u00a0программы, которые работают\u00a0сами", en: "I build websites, bots and software that run on their own" },
+  h1: { ru: "Делаю сайты, ботов и\u00a0программы, которые работают\u00a0сами", en: "I\u00a0build websites, bots and software that run on their own" },
 
   task_label: { ru: "Что нужно сделать?", en: "What do you need done?" },
   task_ph: { ru: "Клиенты пишут вечером, а отвечать некому", en: "Clients write in the evening and nobody is there to answer" },

@@ -151,6 +151,18 @@ def test_headline_is_clean_without_animation(open_page):
 PACKAGES = {"site": "Landing Page", "bot": "Telegram Bot", "leads": "Workflow Automation", "reports": "Data Scraping", "posts": "Content Factory", "repair": "Vibe Code Rescue"}
 
 
+@pytest.mark.parametrize("path,width", [("/", 1440), ("/", 390), ("/ru/", 1440), ("/ru/", 390)])
+def test_wrong_layout_words_never_touch(open_page, path, width):
+    """For the first second the headline is typed in the other layout; Russian letters are wider and once ran into each other."""
+    pg = open_page(path, width=width, height=800).page
+    gaps = pg.evaluate("""() => { const h = document.querySelector('.hero h1'), w = [...h.querySelectorAll('.hw')], r = document.createRange();
+        return w.slice(0, -1).map((e, i) => { const n = w[i + 1].getBoundingClientRect(), b = e.getBoundingClientRect(); if (Math.abs(n.top - b.top) > 4) return 99;
+          const s = document.createElement('span'), c = getComputedStyle(e, '::after'); s.textContent = e.dataset.w;
+          s.style.cssText = `position:absolute;white-space:nowrap;font-size:${c.fontSize};font-weight:${c.fontWeight};letter-spacing:${c.letterSpacing}`; h.append(s);
+          const x = s.getBoundingClientRect().width; s.remove(); return Math.round(n.left - b.left - x) }) }""")
+    assert min(gaps) >= 2, gaps
+
+
 def test_home_prices_match_the_order_page(open_page):
     pg = open_page("/hire/en/").page
     cards = pg.locator(".pkg").evaluate_all("es => es.map(e => e.textContent)")
